@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>투자·배당 복리 계산기 (DRIP·세금 비교) | SmartLedger Tools</title>
+<meta name="description" content="초기 투자금과 월 적립금, 연 기대 수익률·배당 수익률, 투자 기간을 넣으면 배당 재투자(DRIP)와 세금(비과세 ISA·연금 vs 일반과세 15.4%)을 반영한 세후 자산을 계산합니다. 연도별 성장 차트와 물가상승률 반영 실질가치까지. 무료·회원가입 없음·브라우저에서만 계산.">
+<meta name="keywords" content="복리 계산기, 적립식 복리 계산기, 배당 재투자 계산기, DRIP 계산기, 배당주 복리, ISA 세금 비교, 일반과세 15.4%, 물가상승률 실질가치, 투자 계산기">
+<link rel="canonical" href="https://smartledger-tools.github.io/compound-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartLedger Tools">
+<meta property="og:title" content="투자·배당 복리 계산기 (DRIP·세금 비교)">
+<meta property="og:description" content="초기 투자금·월 적립금·수익률·배당 재투자·세금(비과세 vs 15.4%)을 반영한 세후 자산을 연도별 차트로. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://smartledger-tools.github.io/compound-calc/">
+<meta property="og:image" content="https://smartledger-tools.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="투자·배당 복리 계산기 (DRIP·세금 비교)">
+<meta name="twitter:description" content="배당 재투자(DRIP)와 비과세 vs 일반과세(15.4%)를 반영한 세후 자산을 연도별 차트로 계산. 무료·회원가입 없음.">
+<meta name="twitter:image" content="https://smartledger-tools.github.io/assets/og-image.png">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M20 42l8-20 8 20M20 42l8-20 8 20' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40 26h6M43 26v16' stroke='%23bfdbfe' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://smartledger-tools.github.io/compound-calc/#app",
+      "name": "투자·배당 복리 계산기 (DRIP·세금 비교)",
+      "url": "https://smartledger-tools.github.io/compound-calc/",
+      "description": "초기 투자금과 월 추가 적립금, 연 기대 수익률·배당 수익률, 투자 기간(1~40년)을 입력하면 배당 재투자(DRIP)와 세금(비과세 ISA·연금 vs 일반과세 15.4%), 물가상승률을 반영한 세후 자산을 연도별 차트와 표로 계산하는 무료 웹 계산기.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser (iOS, Android, Windows, macOS)",
+      "browserRequirements": "JavaScript enabled",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "초기 투자금과 월 추가 적립금(원·만원 단위 전환) 적립식 복리 계산",
+        "연 기대 수익률·배당 수익률 분리 입력과 배당 재투자(DRIP) On/Off",
+        "월 복리·연 복리 선택, 투자 기간 1~40년",
+        "비과세(ISA·연금 개념) vs 일반과세(15.4% 배당·이자소득세) 세금 비교",
+        "물가상승률(인플레이션) 반영 실질가치",
+        "연도별 자산 성장 차트와 연도별 상세 표"
+      ],
+      "publisher": { "@type": "Organization", "name": "SmartLedger Tools", "url": "https://smartledger-tools.github.io/" },
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://smartledger-tools.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "투자·배당 복리 계산기", "item": "https://smartledger-tools.github.io/compound-calc/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "복리 계산기에서 세금(비과세 vs 일반과세 15.4%)은 어떻게 반영되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "비과세(ISA·연금 개념)는 운용 수익에 세금을 매기지 않고, 일반과세는 매년 발생하는 수익(이자·배당·평가이익 실현분)에 15.4%(소득세 14% + 지방소득세 1.4%)를 과세한 뒤 세후 수익을 재투자한다고 단순화했습니다. 실제 과세는 상품마다 다릅니다. 예금 이자와 국내 배당은 지급 시 15.4% 원천징수, 국내 상장주식 매매차익은 대주주가 아닌 경우 비과세, 해외주식·해외 ETF는 양도소득세 22%(연 250만 원 공제), ISA는 일반형 순이익 200만 원(서민형 400만 원)까지 비과세 후 초과분 9.9% 분리과세, 연금저축·IRP는 과세이연 후 연금 수령 시 연금소득세가 붙습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당 재투자(DRIP)를 켜면 어떻게 달라지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "켜면 배당금에서 세금을 뗀 뒤 바로 재투자해 복리로 다시 불어납니다. 끄면 배당금을 세후 현금으로 받아 누적 배당금으로 따로 보여 주고, 자산은 기대 수익률(시세차익)로만 성장합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "월 복리와 연 복리는 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "월 복리는 연 수익률을 12로 나눈 수익률을 매달 적용하고 적립금도 매달 말에 넣습니다. 연 복리는 매년 말에 그 해 적립금(월 적립금 × 12)을 더하고 연 수익률을 1년에 한 번 적용합니다. 같은 수익률이면 월 복리가 조금 더 크게 나옵니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "물가상승률(인플레이션)을 반영한 실질가치는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "N년 뒤 세후 자산을 (1 + 물가상승률)^N으로 나눈 '오늘 돈 가치'입니다. 예를 들어 물가가 연 2.5% 오르면 10년 뒤 1,000만 원은 오늘 가치로 약 781만 원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 투자금·수익률 정보가 저장되거나 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 이용자 브라우저 안에서만 이뤄지며 서버로 전송되거나 저장되지 않습니다. 화면에 입력한 금액도 브라우저 메모리에서만 쓰이고 창을 닫으면 사라집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --surface-2:#f8fafc; --text:#0f172a; --muted:#64748b;
+  --border:#e2e8f0; --accent:#2563eb; --accent-2:#1d4ed8; --accent-soft:#eff6ff; --accent-line:#bfdbfe;
+  --good:#059669; --good-soft:#ecfdf5; --warn:#b45309; --warn-soft:#fffbeb; --bad:#dc2626; --bad-soft:#fef2f2;
+  --chart-principal:#cbd5e1; --chart-gain:#2563eb; --chart-pretax:#94a3b8; --chart-real:#059669;
+  --shadow:0 12px 30px -14px rgba(15,23,42,.22); --radius:18px;
+  color-scheme: light;
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --surface:#111c30; --surface-2:#0f1829; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#22304a; --accent:#60a5fa; --accent-2:#93c5fd; --accent-soft:#15263f; --accent-line:#1e3a5f;
+  --good:#34d399; --good-soft:#10251f; --warn:#fbbf24; --warn-soft:#2a2110; --bad:#f87171; --bad-soft:#2b1515;
+  --chart-principal:#334155; --chart-gain:#60a5fa; --chart-pretax:#64748b; --chart-real:#34d399;
+  --shadow:0 14px 32px -16px rgba(0,0,0,.65);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s;padding-bottom:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-size:1.05rem}
+.brand:hover{text-decoration:none}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#1e40af);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.95rem;box-shadow:0 4px 10px -3px rgba(37,99,235,.55)}
+nav.top{display:flex;align-items:center;gap:4px}
+nav.top a,nav.top button{font-size:.88rem;color:var(--muted);background:transparent;border:0;padding:8px 10px;border-radius:10px;cursor:pointer;text-decoration:none}
+nav.top a:hover,nav.top button:hover{background:var(--surface);color:var(--text)}
+nav.top a[aria-current="page"]{color:var(--accent);font-weight:700}
+.intro{padding:30px 0 14px}
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(1.55rem,3.6vw,2.2rem);line-height:1.28;letter-spacing:-.03em;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);margin:0;max-width:780px;font-size:.98rem}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.unit-switch{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:3px;gap:2px}
+.unit-switch button{border:0;background:transparent;color:var(--muted);font-size:.86rem;font-weight:700;padding:7px 14px;border-radius:9px;cursor:pointer}
+.unit-switch button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 10px -4px rgba(37,99,235,.6)}
+.toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ghost-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.84rem;font-weight:600;padding:8px 12px;border-radius:10px;cursor:pointer}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+.top-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:20px;align-items:start;padding:10px 0 4px}
+.inputs-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.result-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 20px 18px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head h2{font-size:1.02rem;letter-spacing:-.01em;margin:0}
+.step{font-size:.74rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.field{padding:12px 0 14px;border-top:1px solid var(--border)}
+.field:first-of-type{border-top:0;padding-top:2px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.field-top label,.lbl{font-weight:700;font-size:.93rem}
+.lbl small,label small{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:4px}
+.money-input{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:11px;padding:4px 10px 4px 4px;transition:border-color .15s}
+.money-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.money-input input{border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:1rem;text-align:right;width:150px;padding:5px 4px;outline:none;font-variant-numeric:tabular-nums}
+.money-input .unit-label{font-size:.82rem;color:var(--muted);min-width:26px;text-align:left}
+.pct-input{display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:11px;padding:4px 10px 4px 4px;transition:border-color .15s}
+.pct-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.pct-input input{border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:1rem;text-align:right;width:66px;padding:5px 4px;outline:none;font-variant-numeric:tabular-nums}
+.pct-input .unit-label{font-size:.82rem;color:var(--muted)}
+.pct-input input:disabled,input[type="range"]:disabled{opacity:.5;cursor:not-allowed}
+#inflField[data-off="1"]{opacity:.5}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--fill,0%),var(--border) var(--fill,0%),var(--border) 100%);outline:none;margin:6px 0 4px;cursor:pointer}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--accent);box-shadow:0 2px 6px rgba(15,23,42,.25);cursor:grab}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--accent);box-shadow:0 2px 6px rgba(15,23,42,.25);cursor:grab}
+.range-scale{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:-2px}
+.hint{font-size:.8rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.hint b{color:var(--text)}
+.hint.warn{color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.88rem;font-weight:700;padding:7px 14px;border-radius:10px;cursor:pointer;transition:all .12s}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chipbtn.preset{font-size:.8rem;font-weight:600;padding:6px 11px}
+.year-out{font-size:1.15rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.result-card{position:sticky;top:78px;padding:22px 22px 20px;border-color:var(--accent-line)}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.res-badge{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.res-note{font-size:.76rem;color:var(--muted)}
+.res-amount{font-size:clamp(1.9rem,4.6vw,2.5rem);font-weight:900;letter-spacing:-.035em;line-height:1.15;font-variant-numeric:tabular-nums;margin:4px 0 2px;color:var(--accent);word-break:keep-all}
+.res-sub{font-size:.85rem;color:var(--muted);margin-bottom:14px;line-height:1.55}
+.res-sub b{color:var(--text)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:9px 11px}
+.kpi span{display:block;font-size:.74rem;color:var(--muted);margin-bottom:1px}
+.kpi b{font-size:.96rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi[data-off="1"]{display:none}
+.warnbox{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.warnbox .alert{font-size:.82rem;font-weight:600;padding:9px 11px;border-radius:11px;background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 25%,transparent)}
+.compare-card h2{font-size:1.02rem;margin:0 0 4px}
+.compare-card .sub{font-size:.8rem;color:var(--muted);margin:0 0 6px}
+.cmp-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);font-size:.88rem;margin-top:8px}
+.cmp-row.active{border-color:var(--accent);background:var(--accent-soft)}
+.cmp-row .cmp-k{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
+.cmp-row .cmp-v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-row.total{background:var(--good-soft);border-color:transparent}
+.cmp-row.total .cmp-v{color:var(--good)}
+.cmp-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.cmp-dot.taxfree{background:var(--good)}
+.cmp-dot.general{background:var(--warn)}
+.insights-card h2{font-size:1.02rem;margin:0 0 4px}
+.insights-card .sub{font-size:.8rem;color:var(--muted);margin:0 0 10px}
+.insights{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.insights li{border-radius:13px;padding:11px 12px 11px 40px;position:relative;font-size:.86rem;line-height:1.5;background:var(--surface-2);border:1px solid var(--border)}
+.insights li::before{position:absolute;left:12px;top:11px;font-size:1rem;line-height:1.2}
+.insights li.good{background:var(--good-soft);border-color:transparent}
+.insights li.good::before{content:"💡"}
+.insights li.warn{background:var(--warn-soft);border-color:transparent}
+.insights li.warn::before{content:"⚠️"}
+.insights li.info::before{content:"ℹ️"}
+.insights li.ok::before{content:"✅"}
+.insights .it{font-weight:800;display:block;margin-bottom:2px;letter-spacing:-.01em}
+.insights .ib{color:var(--muted)}
+.insights li.good .ib,.insights li.warn .ib{color:inherit;opacity:.85}
+.chart-card{margin-top:20px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:0 0 8px;padding:0;font-size:.8rem;color:var(--muted)}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend .sw-principal{background:var(--chart-principal)}
+.legend .sw-gain{background:var(--chart-gain);opacity:.55}
+.legend .ln{width:18px;height:0;border-top:2.5px solid var(--chart-gain);display:inline-block}
+.legend .ln-pretax{border-top:2px dashed var(--chart-pretax)}
+.legend .ln-real{border-top:2px dotted var(--chart-real)}
+.chart-wrap{position:relative;margin-top:4px}
+#growthChart{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
+.ch-grid line{stroke:var(--border);stroke-width:1;stroke-dasharray:2 4}
+.ch-axis{fill:var(--muted);font-size:12px}
+.ch-area-principal{fill:var(--chart-principal);opacity:.55}
+.ch-area-gain{fill:var(--chart-gain);opacity:.28}
+.ch-line-after{fill:none;stroke:var(--chart-gain);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ch-line-pretax{fill:none;stroke:var(--chart-pretax);stroke-width:1.8;stroke-dasharray:5 4}
+.ch-line-real{fill:none;stroke:var(--chart-real);stroke-width:1.8;stroke-dasharray:1.5 4;stroke-linecap:round}
+.chart-tip{position:absolute;top:6px;min-width:170px;max-width:240px;background:var(--surface);border:1px solid var(--accent-line);border-radius:11px;padding:8px 10px;font-size:.78rem;box-shadow:0 10px 24px -12px rgba(15,23,42,.45);pointer-events:none;line-height:1.5;z-index:5}
+.chart-tip[hidden]{display:none}
+.chart-tip b{display:block;font-size:.82rem;margin-bottom:2px}
+.chart-tip .tip-row{display:flex;justify-content:space-between;gap:10px}
+.chart-tip .tip-row span:first-child{color:var(--muted)}
+details.breakdown{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+details.breakdown summary{cursor:pointer;font-weight:800;font-size:.9rem;list-style:none;display:flex;align-items:center;justify-content:space-between;color:var(--accent)}
+details.breakdown summary::-webkit-details-marker{display:none}
+details.breakdown summary::after{content:"▾";font-size:.8rem;transition:transform .15s}
+details.breakdown[open] summary::after{transform:rotate(180deg)}
+.table-scroll{overflow-x:auto;margin-top:10px}
+.year-table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+.year-table th,.year-table td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.year-table th{background:var(--surface-2);color:var(--muted);font-weight:700}
+.year-table th:first-child,.year-table td:first-child{text-align:left}
+.year-table td.num{font-weight:700}
+.year-table tr.highlight td{background:var(--accent-soft);color:var(--accent);font-weight:800}
+.disclaimer{font-size:.76rem;color:var(--muted);line-height:1.55;margin:14px 0 0}
+.cta-line{margin:22px 0 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;border-color:var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
+.cta-line .cta-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0;flex:1 1 320px}
+.cta-line .cta-tag{font-size:.74rem;font-weight:800;color:var(--accent)}
+.cta-line p{margin:0;font-size:.88rem}
+.cta-line .cta-mini{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;padding:9px 15px;border-radius:11px;white-space:nowrap}
+.cta-line .cta-mini:hover{background:var(--accent-2);text-decoration:none}
+.cta-line .cta-note{flex-basis:100%;font-size:.76rem;color:var(--muted);margin:0 !important}
+.prose{margin:18px 0 0}
+.prose h2{font-size:1.18rem;letter-spacing:-.02em;margin:0 0 6px}
+.prose h2:not(:first-child){margin-top:26px}
+.prose .sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-list details{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:0}
+.faq-list summary{cursor:pointer;font-weight:700;font-size:.93rem;padding:13px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";color:var(--accent);font-weight:800}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list details p{margin:0 16px 14px;color:var(--muted);font-size:.88rem}
+.notes{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;font-size:.86rem;color:var(--muted)}
+.notes ul{margin:8px 0 0;padding-left:18px}
+.notes li{margin-bottom:5px}
+.notes b{color:var(--text)}
+.notes h3{font-size:.92rem;color:var(--text);margin:14px 0 4px}
+.notes h3:first-child{margin-top:0}
+footer.site{margin-top:30px;border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:.84rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer.site a{color:var(--muted)}
+.mobile-bar{display:none}
+@media (max-width:960px){
+  .top-grid{grid-template-columns:1fr}
+  .result-card{position:static}
+  .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1.5px solid var(--accent-line);border-radius:14px;padding:11px 16px;box-shadow:0 14px 30px -10px rgba(15,23,42,.4);font-size:.86rem;font-weight:700}
+  .mobile-bar b{font-size:1.05rem;color:var(--accent);font-variant-numeric:tabular-nums}
+  body{padding-bottom:76px}
+  .cta-line{flex-direction:column;align-items:stretch}
+  .cta-line .cta-mini{justify-content:center}
+}
+@media (max-width:640px){
+  .intro{padding:22px 0 10px}
+  nav.top a.hide-sm{display:none}
+  .money-input input{width:124px}
+  .card{padding:17px 16px 15px}
+  .result-card{padding:19px 17px 17px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi span{font-size:.7rem}
+  .kpi b{font-size:.9rem}
+  .cmp-row{font-size:.82rem}
+}
+@media print{
+  header.site, .toolbar, .mobile-bar, .cta-line, footer.site .wrap nav, .legend{display:none !important}
+  body{background:#fff;color:#000;padding-bottom:0}
+  .card{box-shadow:none;border-color:#cbd5e1}
+  .top-grid{display:block}
+  .result-card{position:static}
+  .result-col{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo" aria-hidden="true">₩</span>SmartLedger Tools</a>
+    <nav class="top" aria-label="주요 메뉴">
+      <a href="./" aria-current="page">복리 계산기</a>
+      <a class="hide-sm" href="../privacy.html">개인정보처리방침</a>
+      <button type="button" id="themeToggle" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div class="crumb"><a href="../">홈</a> › 투자·배당 복리 계산기</div>
+    <span class="eyebrow">배당 재투자(DRIP) · 세금 비교 · 물가 반영</span>
+    <h1>투자·배당 <em>복리 계산기</em> — 세금 비교까지</h1>
+    <p class="lede">초기 투자금에 매달 얼마를 더 넣고, 연 수익률·배당 수익률을 얼마나 오래 굴리면 얼마가 될까요? <b>배당 재투자(DRIP)</b>, <b>비과세(ISA·연금) vs 일반과세(15.4%)</b>, <b>물가상승률</b>을 반영한 세후 자산을 연도별 차트와 표로 보여 드립니다. 모든 계산은 이 브라우저 안에서만 이뤄지며 입력값은 서버로 전송되지 않습니다.</p>
+    <div class="toolbar">
+      <div class="unit-switch" role="group" aria-label="금액 입력 단위">
+        <button type="button" data-unit="won" aria-pressed="true">원 단위</button>
+        <button type="button" data-unit="manwon" aria-pressed="false">만원 단위</button>
+      </div>
+      <div class="right">
+        <button type="button" class="ghost-btn" id="resetBtn">초기화</button>
+        <button type="button" class="ghost-btn" id="printBtn">결과 인쇄·PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-grid">
+    <!-- ===================== 입력 ===================== -->
+    <div class="inputs-col">
+
+      <section class="card" aria-labelledby="sec1">
+        <div class="card-head"><h2 id="sec1">1. 투자 계획</h2><span class="step">원금·적립</span></div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="f-initial">초기 투자금 (일시납)</label>
+            <div class="money-input">
+              <input id="f-initial" data-field="initial" type="text" inputmode="decimal" autocomplete="off" value="10,000,000">
+              <span class="unit-label" data-unit-label>원</span>
+            </div>
+          </div>
+          <input type="range" data-range="initial" min="0" max="300000000" step="1000000" value="10000000" aria-label="초기 투자금 슬라이더">
+          <div class="range-scale"><span>0</span><span>1억</span><span>2억</span><span>3억</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="f-monthly">월 추가 적립금 <small>매월 말 적립</small></label>
+            <div class="money-input">
+              <input id="f-monthly" data-field="monthly" type="text" inputmode="decimal" autocomplete="off" value="500,000">
+              <span class="unit-label" data-unit-label>원</span>
+            </div>
+          </div>
+          <input type="range" data-range="monthly" min="0" max="3000000" step="100000" value="500000" aria-label="월 추가 적립금 슬라이더">
+          <div class="range-scale"><span>0</span><span>100만</span><span>200만</span><span>300만</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="f-years">투자 기간</label>
+            <b class="year-out" id="yearsOut">20년</b>
+          </div>
+          <input type="range" id="f-years" data-range="years" min="1" max="40" step="1" value="20" aria-label="투자 기간 슬라이더">
+          <div class="range-scale"><span>1년</span><span>10년</span><span>20년</span><span>30년</span><span>40년</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec2">
+        <div class="card-head"><h2 id="sec2">2. 수익률·배당·복리</h2><span class="step">성장 가정</span></div>
+
+        <div class="field">
+          <div class="field-top"><span class="lbl">빠른 설정 <small>자주 쓰는 가정으로 채우기</small></span></div>
+          <div class="chips">
+            <button type="button" class="chipbtn preset" data-preset="sp500">지수 ETF (연 8%)</button>
+            <button type="button" class="chipbtn preset" data-preset="dividend">배당주 (성장 4% + 배당 3%)</button>
+            <button type="button" class="chipbtn preset" data-preset="deposit">예금·채권 (연 3.5%)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="f-annualReturn">연 기대 수익률 (시세차익) <small>주가·펀드 평가이익 가정</small></label>
+            <div class="pct-input">
+              <input id="f-annualReturn" data-pct="annualReturn" type="text" inputmode="decimal" autocomplete="off" value="6">
+              <span class="unit-label">%</span>
+            </div>
+          </div>
+          <input type="range" data-range="annualReturn" min="0" max="15" step="0.1" value="6" aria-label="연 기대 수익률 슬라이더">
+          <div class="range-scale"><span>0%</span><span>5%</span><span>10%</span><span>15%</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="f-dividendYield">연 배당 수익률 <small>배당금·이자 수익 가정</small></label>
+            <div class="pct-input">
+              <input id="f-dividendYield" data-pct="dividendYield" type="text" inputmode="decimal" autocomplete="off" value="2">
+              <span class="unit-label">%</span>
+            </div>
+          </div>
+          <input type="range" data-range="dividendYield" min="0" max="10" step="0.1" value="2" aria-label="연 배당 수익률 슬라이더">
+          <div class="range-scale"><span>0%</span><span>3%</span><span>6%</span><span>10%</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblDrip">배당 재투자 (DRIP)</span></div>
+          <div class="chips" role="group" aria-labelledby="lblDrip">
+            <button type="button" class="chipbtn" data-drip="1" aria-pressed="true">재투자 함 (DRIP)</button>
+            <button type="button" class="chipbtn" data-drip="0" aria-pressed="false">현금으로 받음</button>
+          </div>
+          <p class="hint">재투자하면 배당금(세후)이 바로 다시 복리로 불어나고, 현금으로 받으면 배당금은 재투자하지 않고 따로 누적합니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblCompound">복리 주기</span></div>
+          <div class="chips" role="group" aria-labelledby="lblCompound">
+            <button type="button" class="chipbtn" data-compound="monthly" aria-pressed="true">월 복리</button>
+            <button type="button" class="chipbtn" data-compound="annual" aria-pressed="false">연 복리</button>
+          </div>
+          <p class="hint" id="rateHint"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec3">
+        <div class="card-head"><h2 id="sec3">3. 세금·물가상승률</h2><span class="step">세후 가치</span></div>
+
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblTax">세금 모드</span></div>
+          <div class="chips" role="group" aria-labelledby="lblTax">
+            <button type="button" class="chipbtn" data-taxmode="taxfree" aria-pressed="false">비과세 (ISA·연금)</button>
+            <button type="button" class="chipbtn" data-taxmode="general" aria-pressed="true">일반과세 15.4%</button>
+          </div>
+          <p class="hint" id="taxHint"></p>
+        </div>
+
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblInflate">물가상승률 반영 <small>실질가치 보기</small></span></div>
+          <div class="chips" role="group" aria-labelledby="lblInflate">
+            <button type="button" class="chipbtn" data-inflate="0" aria-pressed="true">반영 안 함</button>
+            <button type="button" class="chipbtn" data-inflate="1" aria-pressed="false">물가 반영</button>
+          </div>
+        </div>
+
+        <div class="field" id="inflField" data-off="1">
+          <div class="field-top">
+            <label for="f-inflation">연 물가상승률 (인플레이션)</label>
+            <div class="pct-input">
+              <input id="f-inflation" data-pct="inflation" type="text" inputmode="decimal" autocomplete="off" value="2.5">
+              <span class="unit-label">%</span>
+            </div>
+          </div>
+          <input type="range" data-range="inflation" min="0" max="6" step="0.1" value="2.5" aria-label="연 물가상승률 슬라이더">
+          <p class="hint">물가 반영을 켜면 N년 뒤 세후 자산을 (1 + 물가상승률)<sup>N</sup>으로 나눈 <b>오늘 돈 가치</b>를 함께 보여 드립니다. 예: 물가 연 2.5%면 10년 뒤 1,000만 원은 오늘 가치 약 781만 원.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== 결과 ===================== -->
+    <aside class="result-col" aria-label="계산 결과">
+      <section class="result-card card" aria-live="polite" id="resultCard">
+        <div class="res-head">
+          <span class="res-badge" id="resBadge">세후 최종 자산</span>
+          <span class="res-note" id="resNote">20년 후 · 월 복리</span>
+        </div>
+        <div class="res-amount" id="resAmount">0원</div>
+        <div class="res-sub" id="resSub"></div>
+        <div class="kpis">
+          <div class="kpi"><span>총 납입 원금</span><b id="kpiPrincipal">–</b></div>
+          <div class="kpi"><span>세전 수익</span><b id="kpiGainPreTax">–</b></div>
+          <div class="kpi"><span>누적 납부 세금</span><b id="kpiTax">–</b></div>
+          <div class="kpi"><span>세후 수익</span><b id="kpiGainAfterTax">–</b></div>
+          <div class="kpi"><span>원금 대비 배수</span><b id="kpiMultiple">–</b></div>
+          <div class="kpi" id="kpiRealWrap" data-off="1"><span>실질가치 (물가 반영)</span><b id="kpiReal">–</b></div>
+        </div>
+        <div class="warnbox" id="warnBox"></div>
+      </section>
+
+      <section class="card compare-card" aria-labelledby="compareTitle">
+        <h2 id="compareTitle">세금 모드 비교</h2>
+        <p class="sub">같은 조건에서 비과세(ISA·연금 개념)와 일반과세(15.4%) 최종 자산 차이입니다.</p>
+        <div id="compareBox"></div>
+      </section>
+
+      <section class="card insights-card" aria-labelledby="insightsTitle">
+        <h2 id="insightsTitle">복리·절세 포인트</h2>
+        <p class="sub">지금 입력값 기준으로 더 늘릴 수 있는 방법을 자동으로 찾아 드립니다.</p>
+        <ul class="insights" id="insights"></ul>
+        <p class="disclaimer">이 계산기는 입력한 수익률·세율을 가정한 <b>참고용 시뮬레이션</b>이며 투자 권유·수익 보장이 아닙니다. 실제 수익률과 세금은 시장 상황·상품·소득 구간에 따라 달라집니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="mobile-bar" id="mobileBar" aria-hidden="true"><span>세후 최종 자산</span><b id="mobileAmount">0원</b></div>
+
+  <!-- ===================== 차트·표 ===================== -->
+  <section class="card chart-card" aria-labelledby="chartTitle">
+    <div class="card-head"><h2 id="chartTitle">연도별 자산 성장</h2><span class="step">원금 누적 vs 세후 자산</span></div>
+    <ul class="legend" id="chartLegend"></ul>
+    <div class="chart-wrap" id="chartWrap">
+      <svg id="growthChart" viewBox="0 0 680 330" role="img" aria-label="연도별 원금 누적과 세후 자산 성장 차트"></svg>
+      <div class="chart-tip" id="chartTip" hidden></div>
+    </div>
+    <p class="hint" id="chartHint">차트를 마우스로 가리키거나 터치하면 연도별 금액을 볼 수 있습니다. 아래 표에서 전체 연도를 숫자로 확인하세요.</p>
+    <details class="breakdown" id="tableDetails">
+      <summary>연도별 상세 표 보기</summary>
+      <div class="table-scroll">
+        <table class="year-table" id="yearTable">
+          <thead id="yearTableHead"></thead>
+          <tbody id="yearTableBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== CTA (1줄 카드) ===================== -->
+  <section class="cta-line card" aria-labelledby="ctaTitle">
+    <div class="cta-main">
+      <span class="cta-tag">운영자 자료 · 배당·FIRE 기록</span>
+      <p id="ctaTitle">매달 배당금과 순자산, FIRE 목표를 자동으로 기록하고 싶다면 <b>Dividend &amp; FIRE Tracker</b>(Gumroad)를 참고해 보세요. 이 계산기는 앞으로도 무료입니다.</p>
+    </div>
+    <a class="cta-mini" href="https://loyalty81.gumroad.com/l/dividend-fire-tracker" target="_blank" rel="noopener sponsored">상품 보기 →</a>
+    <p class="cta-note">※ 운영자가 Gumroad에서 판매하는 유료 스프레드시트 안내입니다. 구매 여부는 자유이며 계산 결과에는 영향이 없습니다. 관련 글은 블로그 <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">smart-ledger.tistory.com</a>에서도 볼 수 있습니다.</p>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="prose" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details>
+        <summary>복리 계산기에서 세금(비과세 vs 일반과세 15.4%)은 어떻게 반영되나요?</summary>
+        <p>비과세(ISA·연금 개념)는 운용 수익에 세금을 매기지 않고, 일반과세는 매년 발생하는 수익(이자·배당·평가이익 실현분)에 15.4%(소득세 14% + 지방소득세 1.4%)를 과세한 뒤 세후 수익을 재투자한다고 단순화했습니다. 실제 과세는 상품마다 다릅니다. 예금 이자와 국내 배당은 지급 시 15.4% 원천징수, 국내 상장주식 매매차익은 대주주가 아닌 경우 비과세, 해외주식·해외 ETF는 양도소득세 22%(연 250만 원 공제), ISA는 일반형 순이익 200만 원(서민형 400만 원)까지 비과세 후 초과분 9.9% 분리과세, 연금저축·IRP는 과세이연 후 연금 수령 시 연금소득세가 붙습니다.</p>
+      </details>
+      <details>
+        <summary>배당 재투자(DRIP)를 켜면 어떻게 달라지나요?</summary>
+        <p>켜면 배당금에서 세금을 뗀 뒤 바로 재투자해 복리로 다시 불어납니다. 끄면 배당금을 세후 현금으로 받아 누적 배당금으로 따로 보여 주고, 자산은 기대 수익률(시세차익)로만 성장합니다.</p>
+      </details>
+      <details>
+        <summary>월 복리와 연 복리는 무엇이 다른가요?</summary>
+        <p>월 복리는 연 수익률을 12로 나눈 수익률을 매달 적용하고 적립금도 매달 말에 넣습니다. 연 복리는 매년 말에 그 해 적립금(월 적립금 × 12)을 더하고 연 수익률을 1년에 한 번 적용합니다. 같은 수익률이면 월 복리가 조금 더 크게 나옵니다.</p>
+      </details>
+      <details>
+        <summary>물가상승률(인플레이션)을 반영한 실질가치는 어떻게 계산하나요?</summary>
+        <p>N년 뒤 세후 자산을 (1 + 물가상승률)^N으로 나눈 '오늘 돈 가치'입니다. 예를 들어 물가가 연 2.5% 오르면 10년 뒤 1,000만 원은 오늘 가치로 약 781만 원입니다.</p>
+      </details>
+      <details>
+        <summary>입력한 투자금·수익률 정보가 저장되거나 전송되나요?</summary>
+        <p>아니요. 모든 계산은 이용자 브라우저 안에서만 이뤄지며 서버로 전송되거나 저장되지 않습니다. 화면에 입력한 금액도 브라우저 메모리에서만 쓰이고 창을 닫으면 사라집니다.</p>
+      </details>
+    </div>
+
+    <h2>계산 기준과 한계</h2>
+    <p class="sub">2026년 12월 24일 기준 · 일반과세 15.4%(소득세 14% + 지방소득세 1.4%) 기준</p>
+    <div class="notes">
+      <h3>반영한 항목</h3>
+      <ul>
+        <li><b>적립 방식</b>: 초기 투자금에 매월 말 월 적립금을 더합니다. <b>월 복리</b>는 연 수익률을 12로 나눈 수익률을 매달 적용하고, <b>연 복리</b>는 매년 말에 그 해 적립금(월 적립금 × 12)을 더하고 연 수익률을 1년에 한 번 적용합니다.</li>
+        <li><b>수익률</b>: 연 기대 수익률(시세차익)과 연 배당 수익률을 분리해 입력합니다. 배당 재투자(DRIP)를 켜면 배당금을 세후 즉시 재투자(수익률과 합산해 같은 복리 주기로 적용)하고, 끄면 배당금을 세후 현금으로 따로 누적합니다.</li>
+        <li><b>세금 비교</b>: 비과세(ISA·연금 개념)는 세금 0%, 일반과세는 매년 발생한 수익에 15.4%(소득세 14% + 지방소득세 1.4%)를 과세한 뒤 세후 수익을 재투자한다고 단순화했습니다.</li>
+        <li><b>물가상승률</b>: 실질가치 = N년 뒤 세후 자산 ÷ (1 + 연 물가상승률)<sup>N</sup>.</li>
+      </ul>
+      <h3>반영하지 않은 항목(단순화)</h3>
+      <ul>
+        <li>매년 수익률이 일정하다고 가정합니다. 실제 시장의 변동성·하락장·수익률 순서 위험은 반영하지 않습니다.</li>
+        <li>ISA 비과세 한도(일반형 순이익 200만 원·서민형 400만 원) 초과분 9.9% 분리과세, 연금계좌 과세이연과 연금소득세(3.3~5.5%), 해외주식·해외 ETF 양도소득세 22%(연 250만 원 공제), 금융소득종합과세(연 2,000만 원 초과), 국내 상장주식 매매차익 비과세(대주주 외) 등 상품별 실제 과세는 반영하지 않았습니다.</li>
+        <li>펀드·ETF 수수료, 매매 수수료, 세금의 중도 인출·이월, 배당 지급 주기(분기·연 1회 등), 적립금 인상, 추가 일시납은 반영하지 않았습니다.</li>
+        <li>배당소득은 지급 시 15.4% 원천징수(금융소득 종합과세 대상 제외)를 가정했습니다.</li>
+      </ul>
+      <h3>참고</h3>
+      <ul>
+        <li>15.4%는 국내 예금 이자·배당소득의 원천징수 세율(소득세 14% + 지방소득세 1.4%)입니다.</li>
+        <li>이 계산기는 투자 권유나 수익 보장이 아닌 참고용 시뮬레이션입니다. 실제 투자 판단은 본인 책임이며, 세금·상품 조건은 금융회사·세무 전문가와 확인하세요.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 SmartLedger Tools · 참고용 시뮬레이션이며 투자 권유·수익 보장이 아닙니다.</span>
+    <span><a href="../">홈</a> · <a href="../yearend-tax-2026/">연말정산 계산기</a> · <a href="./">복리 계산기</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">블로그</a></span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+ *  CALC_CORE_START  — 투자·배당 복리 계산 코어 (순수 함수, DOM 의존 없음)
+ * ========================================================================= */
+var COMPOUND_RULES = {
+  taxFreeRate: 0,
+  generalTaxRate: 0.154,   /* 소득세 14% + 지방소득세 1.4% */
+  minYears: 1,
+  maxYears: 40
+};
+
+function cToAmount(v) {
+  var n = Number(v);
+  if (!isFinite(n) || n < 0) return 0;
+  return n;
+}
+function cClamp(v, min, max) {
+  var n = Number(v);
+  if (!isFinite(n)) return min;
+  if (n < min) return min;
+  if (n > max) return max;
+  return n;
+}
+function hasNum(v) {
+  return !(v === undefined || v === null || v === '' || !isFinite(Number(v)));
+}
+
+/* 입력 정규화 — 비율은 소수(0.06), 기간은 정수(1~40)로 변환 */
+function normalizeCompoundInput(input) {
+  input = input || {};
+  return {
+    initial: cToAmount(input.initial),
+    monthly: cToAmount(input.monthly),
+    annualReturn: cClamp(hasNum(input.annualReturn) ? input.annualReturn : 0, 0, 30) / 100,
+    dividendYield: cClamp(hasNum(input.dividendYield) ? input.dividendYield : 0, 0, 20) / 100,
+    years: Math.round(cClamp(hasNum(input.years) ? input.years : 20, COMPOUND_RULES.minYears, COMPOUND_RULES.maxYears)),
+    compound: input.compound === 'annual' ? 'annual' : 'monthly',
+    drip: input.drip === undefined ? true : !!input.drip,
+    taxMode: input.taxMode === 'taxfree' ? 'taxfree' : 'general',
+    inflationOn: !!input.inflationOn,
+    inflation: cClamp(hasNum(input.inflation) ? input.inflation : 2.5, 0, 20) / 100
+  };
+}
+
+/*
+ * 시뮬레이션:
+ * - 월 복리: 매월 (기초 잔액 × 기간수익률) → 세금 차감 → 잔액 반영 → 월 적립금 더하기
+ * - 연 복리: 매년 (기초 잔액 × 연수익률) → 세금 차감 → 잔액 반영 → 그 해 적립금(월×12) 더하기
+ * - DRIP on  : 배당 수익률을 기대 수익률과 합산해 재투자
+ * - DRIP off : 배당금은 세후 현금으로 누적(재투자 안 함), 잔액은 기대 수익률로만 성장
+ */
+function simulateCompound(n, taxRate) {
+  var years = n.years, monthly = n.monthly;
+  var r = n.annualReturn, d = n.dividendYield, drip = n.drip;
+  var monthlyComp = n.compound === 'monthly';
+  var perYear = monthlyComp ? 12 : 1;
+  var pr = r / perYear, pd = d / perYear;
+
+  var balance = n.initial;
+  var cumDividends = 0;
+  var cumTax = 0;
+  var cumPrincipal = n.initial;
+  var rows = [{
+    year: 0, principal: n.initial, balance: n.initial,
+    dividends: 0, asset: n.initial, taxPaid: 0
+  }];
+
+  for (var y = 1; y <= years; y++) {
+    if (monthlyComp) {
+      for (var m = 0; m < 12; m++) {
+        var base = balance;
+        if (drip) {
+          var earn = base * (pr + pd);
+          var tax = earn * taxRate;
+          balance = base + earn - tax;
+          cumTax += tax;
+        } else {
+          var earnP = base * pr;
+          var taxP = earnP * taxRate;
+          balance = base + earnP - taxP;
+          cumTax += taxP;
+          var div = base * pd;
+          var taxD = div * taxRate;
+          cumTax += taxD;
+          cumDividends += div - taxD;
+        }
+        balance += monthly;
+        cumPrincipal += monthly;
+      }
+    } else {
+      var baseY = balance;
+      if (drip) {
+        var earnY = baseY * (r + d);
+        var taxY = earnY * taxRate;
+        balance = baseY + earnY - taxY;
+        cumTax += taxY;
+      } else {
+        var earnPY = baseY * r;
+        var taxPY = earnPY * taxRate;
+        balance = baseY + earnPY - taxPY;
+        cumTax += taxPY;
+        var divY = baseY * d;
+        var taxDY = divY * taxRate;
+        cumTax += taxDY;
+        cumDividends += divY - taxDY;
+      }
+      var yearly = monthly * 12;
+      balance += yearly;
+      cumPrincipal += yearly;
+    }
+    rows.push({
+      year: y,
+      principal: cumPrincipal,
+      balance: balance,
+      dividends: cumDividends,
+      asset: balance + cumDividends,
+      taxPaid: cumTax
+    });
+  }
+
+  return {
+    rows: rows,
+    finalBalance: balance,
+    finalDividends: cumDividends,
+    finalAsset: balance + cumDividends,
+    totalPrincipal: cumPrincipal,
+    cumTax: cumTax
+  };
+}
+
+/* 메인 계산 — 세전 / 비과세 / 일반과세 시나리오와 절세 효과 */
+function calculateCompound(input) {
+  var n = normalizeCompoundInput(input);
+  var preTax = simulateCompound(n, 0);
+  var taxFree = preTax;
+  var general = simulateCompound(n, COMPOUND_RULES.generalTaxRate);
+  var selected = n.taxMode === 'taxfree' ? taxFree : general;
+  var inflationFactor = Math.pow(1 + n.inflation, n.years);
+  var totalPrincipal = preTax.totalPrincipal;
+  var preTaxGain = preTax.finalAsset - totalPrincipal;
+  var afterTaxGain = selected.finalAsset - totalPrincipal;
+  var savings = taxFree.finalAsset - general.finalAsset;
+  var realAsset = n.inflationOn ? selected.finalAsset / inflationFactor : null;
+
+  return {
+    input: n,
+    preTax: preTax,
+    taxFree: taxFree,
+    general: general,
+    selected: selected,
+    taxMode: n.taxMode,
+    totalPrincipal: totalPrincipal,
+    preTaxGain: preTaxGain,
+    afterTaxGain: afterTaxGain,
+    taxPaid: selected.cumTax,
+    taxDrag: preTax.finalAsset - selected.finalAsset,
+    savings: savings,
+    inflationFactor: inflationFactor,
+    realAsset: realAsset,
+    multiple: totalPrincipal > 0 ? selected.finalAsset / totalPrincipal : 0,
+    finalAsset: selected.finalAsset
+  };
+}
+
+/* 금액·비율 표기 도우미 ------------------------------------------------ */
+function commifyInt(v) {
+  return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function fmtWonC(n) {
+  var v = Math.round(Number(n) || 0);
+  var sign = v < 0 ? '-' : '';
+  return sign + commifyInt(Math.abs(v)) + '원';
+}
+function fmtShort(n) {
+  var v = Number(n) || 0;
+  var sign = v < 0 ? '-' : '';
+  var abs = Math.abs(v);
+  if (abs < 10000) return sign + commifyInt(Math.round(abs)) + '원';
+  var eok = Math.floor(abs / 100000000);
+  var man = Math.round((abs - eok * 100000000) / 10000);
+  if (man === 10000) { eok += 1; man = 0; }
+  if (eok > 0) return sign + eok + '억' + (man > 0 ? ' ' + commifyInt(man) + '만' : '') + ' 원';
+  return sign + commifyInt(man) + '만 원';
+}
+function fmtPct1(v) {
+  return (Math.round(v * 10) / 10) + '%';
+}
+
+/* 복리·절세 인사이트 ---------------------------------------------------- */
+function cloneCompoundInput(input) {
+  input = input || {};
+  return {
+    initial: input.initial,
+    monthly: input.monthly,
+    annualReturn: input.annualReturn,
+    dividendYield: input.dividendYield,
+    years: input.years,
+    compound: input.compound,
+    drip: input.drip,
+    taxMode: input.taxMode,
+    inflationOn: input.inflationOn,
+    inflation: input.inflation
+  };
+}
+
+function buildCompoundInsights(input, r) {
+  input = input || {};
+  var out = [];
+  var n = r.input;
+
+  if (n.initial <= 0 && n.monthly <= 0) {
+    out.push({ kind: 'info', title: '초기 투자금이나 월 적립금을 입력해 주세요', body: '금액을 넣으면 세후 최종 자산과 절세 포인트를 계산해 드립니다.' });
+    return out;
+  }
+
+  /* 1) 세금 비교 */
+  if (r.savings > 0.5) {
+    out.push({
+      kind: 'good',
+      title: 'ISA·연금 활용 시 일반과세보다 ' + fmtShort(r.savings) + ' 더',
+      body: '같은 조건에서 일반과세(15.4%) 최종 자산은 ' + fmtShort(r.general.finalAsset) + ', 비과세(ISA·연금 개념)는 ' + fmtShort(r.taxFree.finalAsset) + '입니다. 세금과 복리 손실을 합쳐 ' + fmtShort(r.savings) + ' 차이입니다.'
+    });
+  } else {
+    out.push({ kind: 'info', title: '세금 차이 없음', body: '수익이 발생하지 않아 비과세와 일반과세의 최종 자산 차이가 없습니다.' });
+  }
+
+  /* 2) 월 10만 원 추가 적립 */
+  var addInput = cloneCompoundInput(input);
+  addInput.monthly = n.monthly + 100000;
+  var addR = calculateCompound(addInput);
+  var addDelta = addR.selected.finalAsset - r.selected.finalAsset;
+  if (addDelta > 0.5) {
+    out.push({
+      kind: 'good',
+      title: '월 10만 원 더 적립하면 ' + n.years + '년 뒤 +' + fmtShort(addDelta),
+      body: '월 적립금을 ' + fmtShort(n.monthly) + ' → ' + fmtShort(n.monthly + 100000) + '으로 늘렸을 때의 세후 자산 차이입니다(세금 모드 기준, 추가 원금 ' + fmtShort(100000 * 12 * n.years) + ' 포함).'
+    });
+  }
+
+  /* 3) 배당 재투자(DRIP) */
+  if (n.dividendYield > 0) {
+    var flip = cloneCompoundInput(input);
+    flip.drip = !n.drip;
+    var flipR = calculateCompound(flip);
+    var dripDelta = Math.abs(flipR.selected.finalAsset - r.selected.finalAsset);
+    if (dripDelta > 0.5) {
+      if (n.drip) {
+        out.push({
+          kind: 'ok',
+          title: '배당 재투자(DRIP) 효과 +' + fmtShort(dripDelta),
+          body: '배당을 현금으로 받으면(세후) 최종 자산 ' + fmtShort(flipR.selected.finalAsset) + ', 재투자하면 ' + fmtShort(r.selected.finalAsset) + '입니다. 배당금 재투자가 복리로 다시 불어납니다.'
+        });
+      } else {
+        out.push({
+          kind: 'good',
+          title: '배당 재투자(DRIP)를 켜면 +' + fmtShort(dripDelta),
+          body: '지금은 배당을 현금으로 받는 설정입니다. 재투자하면 최종 자산이 ' + fmtShort(r.selected.finalAsset) + ' → ' + fmtShort(flipR.selected.finalAsset) + '으로 늘어납니다.'
+        });
+      }
+    }
+  }
+
+  /* 4) 기간 연장 */
+  if (n.years < COMPOUND_RULES.maxYears) {
+    var plus = Math.min(5, COMPOUND_RULES.maxYears - n.years);
+    var longInput = cloneCompoundInput(input);
+    longInput.years = n.years + plus;
+    var longR = calculateCompound(longInput);
+    var longDelta = longR.selected.finalAsset - r.selected.finalAsset;
+    if (longDelta > 0.5) {
+      out.push({
+        kind: 'good',
+        title: plus + '년 더 굴리면 +' + fmtShort(longDelta),
+        body: n.years + '년 → ' + (n.years + plus) + '년으로 늘렸을 때의 세후 자산 차이입니다. 복리는 기간이 길수록 뒤로 갈수록 커집니다.'
+      });
+    }
+  }
+
+  /* 5) 원금 대비 배수 */
+  if (r.totalPrincipal > 0 && r.multiple > 1.05 && r.selected.finalAsset > 0) {
+    out.push({
+      kind: 'ok',
+      title: '원금의 ' + r.multiple.toFixed(2) + '배 — 수익 비중 ' + Math.round(r.afterTaxGain / r.selected.finalAsset * 100) + '%',
+      body: '총 납입 원금 ' + fmtShort(r.totalPrincipal) + ' 중 세후 수익은 ' + fmtShort(r.afterTaxGain) + '입니다.'
+    });
+  }
+
+  /* 6) 물가상승률 반영 */
+  if (n.inflationOn && r.realAsset !== null) {
+    out.push({
+      kind: 'info',
+      title: '물가 ' + fmtPct1(n.inflation * 100) + ' 반영 실질가치 ' + fmtShort(r.realAsset),
+      body: n.years + '년 뒤 ' + fmtShort(r.selected.finalAsset) + '은 오늘 돈 가치로 ' + fmtShort(r.realAsset) + '에 해당합니다(물가 연 ' + fmtPct1(n.inflation * 100) + ' 상승 가정).'
+    });
+  }
+
+  return out;
+}
+/* =========================================================================
+ *  CALC_CORE_END
+ * ========================================================================= */
+
+(function () {
+  'use strict';
+
+  /* ---------- 상태 ---------- */
+  var DEFAULTS = {
+    initial: 10000000,
+    monthly: 500000,
+    annualReturn: 6,
+    dividendYield: 2,
+    years: 20,
+    compound: 'monthly',
+    drip: true,
+    taxMode: 'general',
+    inflationOn: false,
+    inflation: 2.5,
+    unit: 'won'
+  };
+  var PRESETS = {
+    sp500: { annualReturn: 6.7, dividendYield: 1.3, drip: true },
+    dividend: { annualReturn: 4, dividendYield: 3, drip: true },
+    deposit: { annualReturn: 3.5, dividendYield: 0, drip: true }
+  };
+  var state = {};
+  function resetState() {
+    for (var k in DEFAULTS) { if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) state[k] = DEFAULTS[k]; }
+  }
+  resetState();
+  var lastResult = null;
+  var chartData = null;
+
+  var MONEY_FIELDS = ['initial', 'monthly'];
+  var PCT_FIELDS = ['annualReturn', 'dividendYield', 'inflation'];
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ---------- 숫자 포맷/파싱 ---------- */
+  function commify(str) {
+    var parts = String(str).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function formatMoneyValue(amount) {
+    if (amount === null || amount === undefined) return '';
+    if (state.unit === 'manwon') {
+      var man = Math.round((Number(amount) / 10000) * 100) / 100;
+      return commify(String(man));
+    }
+    return commify(String(Math.round(Number(amount))));
+  }
+  function parseMoneyText(str) {
+    if (str === null || str === undefined) return null;
+    var cleaned = String(str).replace(/[^0-9.]/g, '');
+    if (cleaned === '' || cleaned === '.') return null;
+    var num = parseFloat(cleaned);
+    if (!isFinite(num) || num < 0) return null;
+    return state.unit === 'manwon' ? Math.round(num * 10000) : Math.round(num);
+  }
+  function formatPctValue(v) {
+    if (v === null || v === undefined || !isFinite(Number(v))) return '';
+    return String(Math.round(Number(v) * 100) / 100);
+  }
+  function parsePctText(str) {
+    if (str === null || str === undefined) return null;
+    var cleaned = String(str).replace(/[^0-9.]/g, '');
+    if (cleaned === '' || cleaned === '.') return null;
+    var num = parseFloat(cleaned);
+    if (!isFinite(num) || num < 0) return null;
+    return num;
+  }
+
+  /* ---------- 슬라이더 채움 색 ---------- */
+  function paintRange(el) {
+    var min = Number(el.min) || 0;
+    var max = Number(el.max) || 100;
+    var val = Number(el.value) || 0;
+    var fill = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--fill', Math.max(0, Math.min(100, fill)) + '%');
+  }
+
+  /* ---------- 입력 표시 동기화 ---------- */
+  function renderInputValues() {
+    MONEY_FIELDS.forEach(function (f) {
+      var el = $('[data-field="' + f + '"]');
+      if (el) el.value = formatMoneyValue(state[f]);
+      var rng = $('[data-range="' + f + '"]');
+      if (rng) {
+        var v = Math.min(Number(rng.max), Math.max(Number(rng.min), Math.round(state[f])));
+        rng.value = String(v);
+        paintRange(rng);
+      }
+    });
+    PCT_FIELDS.forEach(function (f) {
+      var el = $('[data-pct="' + f + '"]');
+      if (el) el.value = formatPctValue(state[f]);
+      var rng = $('[data-range="' + f + '"]');
+      if (rng) {
+        var v = Math.min(Number(rng.max), Math.max(Number(rng.min), Number(state[f])));
+        rng.value = String(v);
+        paintRange(rng);
+      }
+    });
+    var yRng = $('[data-range="years"]');
+    if (yRng) { yRng.value = String(state.years); paintRange(yRng); }
+    var yOut = $('#yearsOut');
+    if (yOut) yOut.textContent = state.years + '년';
+
+    $$('[data-unit-label]').forEach(function (el) { el.textContent = state.unit === 'manwon' ? '만원' : '원'; });
+    $$('[data-unit]').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-unit') === state.unit)); });
+    $$('[data-drip]').forEach(function (btn) { btn.setAttribute('aria-pressed', String((btn.getAttribute('data-drip') === '1') === state.drip)); });
+    $$('[data-compound]').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-compound') === state.compound)); });
+    $$('[data-taxmode]').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-taxmode') === state.taxMode)); });
+    $$('[data-inflate]').forEach(function (btn) { btn.setAttribute('aria-pressed', String((btn.getAttribute('data-inflate') === '1') === state.inflationOn)); });
+
+    var inflInput = $('[data-pct="inflation"]');
+    var inflRange = $('[data-range="inflation"]');
+    if (inflInput) inflInput.disabled = !state.inflationOn;
+    if (inflRange) inflRange.disabled = !state.inflationOn;
+    var inflField = $('#inflField');
+    if (inflField) inflField.setAttribute('data-off', state.inflationOn ? '0' : '1');
+  }
+
+  /* ---------- 차트 크기 ---------- */
+  function getChartSize() {
+    var wrap = $('#chartWrap');
+    var w = (wrap && wrap.clientWidth) ? wrap.clientWidth : 680;
+    w = Math.max(300, Math.min(1000, w));
+    var narrow = w < 480;
+    return { W: w, H: narrow ? 290 : 330, padL: narrow ? 46 : 58, padR: narrow ? 10 : 16, padT: 14, padB: 30 };
+  }
+  function niceCeil(v) {
+    if (!(v > 0)) return 1;
+    var exp = Math.floor(Math.log10(v));
+    var base = Math.pow(10, exp);
+    var f = v / base;
+    var cands = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    for (var i = 0; i < cands.length; i++) {
+      if (f <= cands[i] + 1e-12) return cands[i] * base;
+    }
+    return 10 * base;
+  }
+  function fmtAxis(v) {
+    if (v >= 100000000) {
+      var e = v / 100000000;
+      return (Math.round(e * 100) / 100) + '억';
+    }
+    if (v >= 10000) return commifyInt(Math.round(v / 10000)) + '만';
+    return commifyInt(Math.round(v));
+  }
+
+  /* ---------- 차트 렌더 ---------- */
+  function renderChart(r) {
+    var svg = $('#growthChart');
+    if (!svg) return;
+    var n = r.input, sel = r.selected, pre = r.preTax;
+    var sz = getChartSize();
+    var W = sz.W, H = sz.H, padL = sz.padL, padR = sz.padR, padT = sz.padT, padB = sz.padB;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var years = n.years;
+
+    var principal = [], after = [], before = [], real = [];
+    for (var i = 0; i <= years; i++) {
+      var rowSel = sel.rows[i], rowPre = pre.rows[i];
+      principal.push(rowSel.principal);
+      after.push(rowSel.asset);
+      before.push(rowPre.asset);
+      real.push(n.inflationOn ? rowSel.asset / Math.pow(1 + n.inflation, i) : null);
+    }
+    var maxVal = 0;
+    for (i = 0; i <= years; i++) {
+      if (before[i] > maxVal) maxVal = before[i];
+      if (after[i] > maxVal) maxVal = after[i];
+      if (real[i] !== null && real[i] > maxVal) maxVal = real[i];
+    }
+    if (!(maxVal > 0)) maxVal = 10000;
+    var yMax = niceCeil(maxVal * 1.04);
+
+    function X(i) { return padL + (years > 0 ? (i / years) * plotW : 0); }
+    function Y(v) { return padT + plotH - (Math.max(0, v) / yMax) * plotH; }
+    function linePath(arr) {
+      var d = '';
+      for (var k = 0; k <= years; k++) {
+        d += (k === 0 ? 'M' : 'L') + X(k).toFixed(1) + ' ' + Y(arr[k]).toFixed(1) + ' ';
+      }
+      return d;
+    }
+
+    var s = '';
+    /* 가로 그리드 + y축 라벨 (4등분) */
+    for (var g = 0; g <= 4; g++) {
+      var val = yMax * g / 4;
+      var yy = Y(val);
+      s += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '"/>';
+      s += '<text class="ch-axis" x="' + (padL - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end">' + fmtAxis(val) + '</text>';
+    }
+    /* 원금 누적 영역 */
+    var areaP = 'M' + X(0).toFixed(1) + ' ' + Y(0).toFixed(1) + ' ';
+    for (i = 0; i <= years; i++) areaP += 'L' + X(i).toFixed(1) + ' ' + Y(principal[i]).toFixed(1) + ' ';
+    areaP += 'L' + X(years).toFixed(1) + ' ' + Y(0).toFixed(1) + ' Z';
+    s += '<path class="ch-area-principal" d="' + areaP + '"/>';
+    /* 세후 수익 영역 (원금 위 ~ 세후 자산) */
+    var areaG = '';
+    for (i = 0; i <= years; i++) areaG += (i === 0 ? 'M' : 'L') + X(i).toFixed(1) + ' ' + Y(principal[i]).toFixed(1) + ' ';
+    for (i = years; i >= 0; i--) areaG += 'L' + X(i).toFixed(1) + ' ' + Y(after[i]).toFixed(1) + ' ';
+    areaG += 'Z';
+    s += '<path class="ch-area-gain" d="' + areaG + '"/>';
+    /* 선: 세전 자산(일반과세일 때만) · 실질가치 · 세후 자산 */
+    if (n.taxMode === 'general' && r.savings > 0.5) s += '<path class="ch-line-pretax" d="' + linePath(before) + '"/>';
+    if (n.inflationOn) s += '<path class="ch-line-real" d="' + linePath(real) + '"/>';
+    s += '<path class="ch-line-after" d="' + linePath(after) + '"/>';
+
+    /* x축 라벨 */
+    var step = years <= 8 ? 1 : years <= 16 ? 2 : years <= 30 ? 5 : 10;
+    var ticks = [0];
+    for (var t = step; t < years; t += step) ticks.push(t);
+    if (years > 0) ticks.push(years);
+    for (i = 0; i < ticks.length; i++) {
+      var tv = ticks[i];
+      s += '<text class="ch-axis" x="' + X(tv).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle">' + (tv === 0 ? '0' : tv + '년') + '</text>';
+    }
+
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = s;
+
+    /* 범례 */
+    var lg = '<li><i class="sw sw-principal"></i>원금 누적</li>';
+    lg += '<li><i class="sw sw-gain"></i>세후 수익</li>';
+    lg += '<li><i class="ln ln-after"></i>' + (n.taxMode === 'taxfree' ? '세후 자산 (= 세전)' : '세후 자산') + '</li>';
+    if (n.taxMode === 'general' && r.savings > 0.5) lg += '<li><i class="ln ln-pretax"></i>세전 자산</li>';
+    if (n.inflationOn) lg += '<li><i class="ln ln-real"></i>실질가치 (물가 반영)</li>';
+    var legend = $('#chartLegend');
+    if (legend) legend.innerHTML = lg;
+
+    chartData = {
+      W: W, padL: padL, plotW: plotW, years: years,
+      principal: principal, after: after, before: before, real: real,
+      n: n, r: r
+    };
+  }
+
+  /* ---------- 연도별 표 ---------- */
+  function renderTable(r) {
+    var head = $('#yearTableHead'), body = $('#yearTableBody');
+    if (!head || !body) return;
+    var n = r.input, sel = r.selected, pre = r.preTax;
+    var showDiv = !n.drip && n.dividendYield > 1e-9;
+    var h = '<tr><th>연차</th><th>원금 누적</th><th>세전 자산</th><th>세후 자산</th><th>누적 세금</th>' +
+      (showDiv ? '<th>누적 배당금(현금)</th>' : '') +
+      (n.inflationOn ? '<th>실질가치</th>' : '') + '</tr>';
+    head.innerHTML = h;
+    var rows = '';
+    for (var y = 1; y <= n.years; y++) {
+      var srow = sel.rows[y], prow = pre.rows[y];
+      var realVal = n.inflationOn ? srow.asset / Math.pow(1 + n.inflation, y) : null;
+      rows += '<tr' + (y === n.years ? ' class="highlight"' : '') + '>' +
+        '<td>' + y + '년</td>' +
+        '<td>' + fmtShort(srow.principal) + '</td>' +
+        '<td>' + fmtShort(prow.asset) + '</td>' +
+        '<td class="num">' + fmtShort(srow.asset) + '</td>' +
+        '<td>' + fmtShort(srow.taxPaid) + '</td>' +
+        (showDiv ? '<td>' + fmtShort(srow.dividends) + '</td>' : '') +
+        (n.inflationOn ? '<td>' + fmtShort(realVal) + '</td>' : '') +
+        '</tr>';
+    }
+    body.innerHTML = rows;
+  }
+
+  /* ---------- 결과 렌더 ---------- */
+  function renderResult(r) {
+    var n = r.input, sel = r.selected;
+
+    $('#resBadge').textContent = n.taxMode === 'taxfree' ? '세후 최종 자산 · 비과세' : '세후 최종 자산 · 일반과세';
+    $('#resNote').textContent = n.years + '년 후 · ' + (n.compound === 'monthly' ? '월 복리' : '연 복리');
+    $('#resAmount').textContent = fmtShort(sel.finalAsset);
+    $('#resSub').innerHTML = '총 원금 <b>' + fmtShort(r.totalPrincipal) + '</b> · 세전 수익 <b>' + fmtShort(r.preTaxGain) + '</b>' +
+      (sel.cumTax > 0.5 ? ' · 납부 세금 <b>' + fmtShort(sel.cumTax) + '</b>' : '') +
+      (!n.drip && n.dividendYield > 0 ? ' · 현금 배당 <b>' + fmtShort(sel.finalDividends) + '</b>' : '');
+
+    $('#kpiPrincipal').textContent = fmtShort(r.totalPrincipal);
+    $('#kpiGainPreTax').textContent = fmtShort(r.preTaxGain);
+    $('#kpiTax').textContent = fmtShort(r.taxPaid);
+    $('#kpiGainAfterTax').textContent = fmtShort(r.afterTaxGain);
+    $('#kpiMultiple').textContent = r.multiple > 0 ? r.multiple.toFixed(2) + '배' : '–';
+
+    var realWrap = $('#kpiRealWrap');
+    if (realWrap) realWrap.setAttribute('data-off', (n.inflationOn && r.realAsset !== null) ? '0' : '1');
+    $('#kpiReal').textContent = (n.inflationOn && r.realAsset !== null) ? fmtShort(r.realAsset) : '–';
+
+    /* 모바일 하단 바 */
+    var bar = $('#mobileBar');
+    if (bar) bar.className = 'mobile-bar';
+    $('#mobileAmount').textContent = fmtShort(sel.finalAsset);
+
+    /* 경고/안내 박스 */
+    var warns = [];
+    if (n.initial <= 0 && n.monthly <= 0) warns.push('초기 투자금이나 월 적립금을 입력해 주세요.');
+    if (n.annualReturn === 0 && n.dividendYield === 0) warns.push('연 기대 수익률과 배당 수익률이 모두 0%라 자산이 늘지 않습니다.');
+    $('#warnBox').innerHTML = warns.map(function (w) { return '<div class="alert">' + w + '</div>'; }).join('');
+
+    /* 세금 모드 비교 */
+    var active = n.taxMode;
+    var cmp = '';
+    cmp += '<div class="cmp-row' + (active === 'taxfree' ? ' active' : '') + '"><span class="cmp-k"><i class="cmp-dot taxfree"></i>비과세 (ISA·연금)</span><span class="cmp-v">' + fmtShort(r.taxFree.finalAsset) + '</span></div>';
+    cmp += '<div class="cmp-row' + (active === 'general' ? ' active' : '') + '"><span class="cmp-k"><i class="cmp-dot general"></i>일반과세 (15.4%)</span><span class="cmp-v">' + fmtShort(r.general.finalAsset) + '</span></div>';
+    cmp += '<div class="cmp-row total"><span class="cmp-k">ISA·연금 활용 절세 효과 (최종 자산 차이)</span><span class="cmp-v">+' + fmtShort(r.savings) + '</span></div>';
+    $('#compareBox').innerHTML = cmp;
+
+    /* 인사이트 */
+    var insights = buildCompoundInsights(state, r);
+    $('#insights').innerHTML = insights.map(function (it) {
+      return '<li class="' + it.kind + '"><span class="it">' + it.title + '</span><span class="ib">' + it.body + '</span></li>';
+    }).join('');
+
+    /* 힌트 */
+    var totalRate = (n.annualReturn + n.dividendYield) * 100;
+    $('#rateHint').innerHTML = '연 기대 수익률 <b>' + fmtPct1(n.annualReturn * 100) + '</b> + 배당 수익률 <b>' + fmtPct1(n.dividendYield * 100) + '</b> = 연 <b>' + fmtPct1(totalRate) + '</b> 가정 · ' +
+      (n.drip ? '배당 재투자(DRIP) 시 두 수익률을 합산해 복리로 적용' : '배당은 재투자하지 않아 잔액은 기대 수익률로만 성장하고 배당은 현금으로 누적') +
+      ' · ' + (n.compound === 'monthly' ? '월 복리(연 수익률 ÷ 12를 매월 적용)' : '연 복리(매년 말 1회 적용, 그 해 적립금은 연말에 합산)') +
+      ' · 위 빠른 설정은 장기 평균을 단순화한 예시이며 수익률을 보장하지 않습니다.';
+
+    $('#taxHint').innerHTML = n.taxMode === 'general'
+      ? '일반과세: 매년 발생하는 수익에 <b>15.4%</b>(소득세 14% + 지방소득세 1.4%) 과세 · 이 조건에서 누적 납부 세금 <b>' + fmtShort(sel.cumTax) + '</b>, 세전 대비 최종 자산 <b>' + fmtShort(r.taxDrag) + '</b> 감소'
+      : '비과세(ISA·연금 개념): 운용 수익에 세금 0%. 같은 조건의 일반과세(15.4%)보다 최종 자산 <b>+' + fmtShort(r.savings) + '</b> 유리합니다.';
+  }
+
+  /* ---------- 전체 갱신 ---------- */
+  function refresh(rewriteInputs) {
+    if (rewriteInputs) renderInputValues();
+    var r = calculateCompound(state);
+    lastResult = r;
+    renderResult(r);
+    renderChart(r);
+    renderTable(r);
+  }
+
+  /* ---------- 차트 툴팁 ---------- */
+  function bindChartTip() {
+    var svg = $('#growthChart'), tip = $('#chartTip'), wrap = $('#chartWrap');
+    if (!svg || !tip || !wrap || !svg.addEventListener) return;
+    function handle(evt) {
+      if (!chartData) return;
+      var rect = svg.getBoundingClientRect();
+      if (!rect || !rect.width) return;
+      var x = evt.clientX - rect.left;
+      var vx = (x / rect.width) * chartData.W;
+      var frac = (vx - chartData.padL) / chartData.plotW;
+      var idx = Math.round(frac * chartData.years);
+      if (idx < 0) idx = 0;
+      if (idx > chartData.years) idx = chartData.years;
+      var n = chartData.n;
+      var html = '<b>' + (idx === 0 ? '출발' : idx + '년차') + '</b>';
+      html += '<div class="tip-row"><span>원금 누적</span><span>' + fmtShort(chartData.principal[idx]) + '</span></div>';
+      html += '<div class="tip-row"><span>세후 자산</span><span>' + fmtShort(chartData.after[idx]) + '</span></div>';
+      if (n.taxMode === 'general') html += '<div class="tip-row"><span>세전 자산</span><span>' + fmtShort(chartData.before[idx]) + '</span></div>';
+      if (n.inflationOn) html += '<div class="tip-row"><span>실질가치</span><span>' + fmtShort(chartData.real[idx]) + '</span></div>';
+      tip.innerHTML = html;
+      tip.hidden = false;
+      var wrapRect = wrap.getBoundingClientRect();
+      var left = x - 95;
+      var maxLeft = Math.max(0, wrapRect.width - 190);
+      if (left < 0) left = 0;
+      if (left > maxLeft) left = maxLeft;
+      tip.style.left = left + 'px';
+    }
+    svg.addEventListener('pointermove', handle);
+    svg.addEventListener('pointerdown', handle);
+    svg.addEventListener('pointerleave', function () { tip.hidden = true; });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $$('[data-field]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var f = el.getAttribute('data-field');
+      var parsed = parseMoneyText(el.value);
+      state[f] = parsed === null ? 0 : parsed;
+      var rng = $('[data-range="' + f + '"]');
+      if (rng) {
+        var v = Math.min(Number(rng.max), Math.max(Number(rng.min), Math.round(state[f])));
+        rng.value = String(v);
+        paintRange(rng);
+      }
+      refresh(false);
+    });
+    el.addEventListener('blur', function () { refresh(true); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+  });
+
+  $$('[data-pct]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var f = el.getAttribute('data-pct');
+      var parsed = parsePctText(el.value);
+      state[f] = parsed === null ? 0 : parsed;
+      var rng = $('[data-range="' + f + '"]');
+      if (rng) {
+        var v = Math.min(Number(rng.max), Math.max(Number(rng.min), state[f]));
+        rng.value = String(v);
+        paintRange(rng);
+      }
+      refresh(false);
+    });
+    el.addEventListener('blur', function () { refresh(true); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+  });
+
+  $$('[data-range]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var f = el.getAttribute('data-range');
+      var val = Number(el.value);
+      if (f === 'years') state.years = Math.round(val);
+      else state[f] = val;
+      refresh(true);
+    });
+  });
+
+  $$('[data-drip]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.drip = btn.getAttribute('data-drip') === '1';
+      refresh(true);
+    });
+  });
+  $$('[data-compound]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.compound = btn.getAttribute('data-compound');
+      refresh(true);
+    });
+  });
+  $$('[data-taxmode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.taxMode = btn.getAttribute('data-taxmode');
+      refresh(true);
+    });
+  });
+  $$('[data-inflate]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.inflationOn = btn.getAttribute('data-inflate') === '1';
+      refresh(true);
+    });
+  });
+  $$('[data-unit]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.unit = btn.getAttribute('data-unit');
+      refresh(true);
+    });
+  });
+  $$('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = PRESETS[btn.getAttribute('data-preset')];
+      if (!p) return;
+      for (var k in p) { if (Object.prototype.hasOwnProperty.call(p, k)) state[k] = p[k]; }
+      refresh(true);
+    });
+  });
+
+  $('#resetBtn').addEventListener('click', function () { resetState(); refresh(true); });
+  $('#printBtn').addEventListener('click', function () { window.print(); });
+
+  /* ---------- 테마 ---------- */
+  var THEME_KEY = 'slt-theme';
+  var root = document.documentElement;
+  var themeBtn = $('#themeToggle');
+  function applyTheme(t) {
+    if (t === 'dark') { root.setAttribute('data-theme', 'dark'); themeBtn.textContent = '☀️'; }
+    else { root.removeAttribute('data-theme'); themeBtn.textContent = '🌙'; }
+  }
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  if (!savedTheme) {
+    savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(savedTheme);
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  /* ---------- 리사이즈 ---------- */
+  if (window.addEventListener) {
+    window.addEventListener('resize', function () {
+      if (lastResult) {
+        renderChart(lastResult);
+        renderTable(lastResult);
+      }
+    });
+  }
+
+  /* ---------- 초기 렌더 ---------- */
+  bindChartTip();
+  refresh(true);
+})();
+</script>
+</body>
+</html>

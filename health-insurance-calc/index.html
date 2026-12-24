@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026·2027 건강보험료 계산기 (직장·지역·임의계속·피부양자) | SmartLedger Tools</title>
+<meta name="description" content="2026·2027년 요율(건강보험료율 7.19%, 장기요양보험료율 0.9448%→0.9994%)로 직장가입자 본인·회사부담 보험료, 지역가입자 소득·재산 보험료, 퇴직 후 임의계속가입 vs 지역가입 비교, 피부양자 탈락 체크를 한 화면에서 계산합니다. 무료·회원가입 없음·브라우저에서만 계산.">
+<meta name="keywords" content="건강보험료 계산기, 2026 건강보험료율, 2027 건강보험료율, 직장가입자 건강보험료, 지역가입자 건강보험료, 재산 보험료, 장기요양보험료, 임의계속가입, 피부양자 조건, 피부양자 탈락, 7.19%, 211.5원">
+<link rel="canonical" href="https://smartledger-tools.github.io/health-insurance-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartLedger Tools">
+<meta property="og:title" content="2026·2027 건강보험료 계산기 (직장·지역·임의계속·피부양자)">
+<meta property="og:description" content="직장 월급·지역 소득·재산 과세표준을 넣으면 2026·2027년 요율로 건강보험료와 장기요양보험료를 계산합니다. 퇴직 후 임의계속가입 비교와 피부양자 자격 체크까지. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://smartledger-tools.github.io/health-insurance-calc/">
+<meta property="og:image" content="https://smartledger-tools.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026·2027 건강보험료 계산기 (직장·지역·임의계속·피부양자)">
+<meta name="twitter:description" content="직장·지역 건강보험료, 퇴직 후 임의계속가입 비교, 피부양자 자격 체크를 무료로. 입력값은 브라우저에서만 계산됩니다.">
+<meta name="twitter:image" content="https://smartledger-tools.github.io/assets/og-image.png">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M20 42l8-20 8 20M20 42l8-20 8 20' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40 26h6M43 26v16' stroke='%23bfdbfe' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://smartledger-tools.github.io/health-insurance-calc/#app",
+      "name": "2026·2027 건강보험료 계산기 (직장·지역·임의계속·피부양자)",
+      "url": "https://smartledger-tools.github.io/health-insurance-calc/",
+      "description": "2026·2027년 건강보험료율(7.19%)과 장기요양보험료율(0.9448%→0.9994%)을 반영해 직장가입자 본인·회사부담 보험료, 지역가입자 소득·재산 보험료, 퇴직 후 임의계속가입 vs 지역가입 비교, 피부양자 자격 요건을 계산하는 무료 웹 계산기.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser (iOS, Android, Windows, macOS)",
+      "browserRequirements": "JavaScript enabled",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "직장가입자 보수월액 기준 본인·회사부담 건강보험료와 장기요양보험료 계산",
+        "보수 외 소득(연 2,000만 원 초과분) 추가 보험료 시뮬레이션",
+        "지역가입자 소득월액·재산세 과세표준(1억 원 기본공제, 60등급 점수표) 보험료 계산",
+        "퇴직 후 임의계속가입(50% 경감) vs 지역가입 보험료 36개월 비교",
+        "피부양자 소득·사업소득·재산 요건 자가진단 체크리스트",
+        "2026년·2027년 요율 전환"
+      ],
+      "publisher": { "@type": "Organization", "name": "SmartLedger Tools", "url": "https://smartledger-tools.github.io/" },
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://smartledger-tools.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "건강보험료 계산기", "item": "https://smartledger-tools.github.io/health-insurance-calc/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년과 2027년 건강보험료율·장기요양보험료율은 각각 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 건강보험료율은 직장·지역 모두 7.19%(2025년 7.09%에서 인상)이고 장기요양보험료율은 0.9448%(건강보험료의 13.14%)입니다. 2027년은 건강보험료율이 7.19%로 동결되고 지역 재산부과점수당 금액도 211.5원으로 유지되며, 장기요양보험료율은 0.9994%(건강보험료의 13.90%)로 오릅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "직장가입자 건강보험료는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "보수월액 × 7.19%가 전체 보험료이고, 가입자와 회사가 절반(각 3.595%)씩 부담합니다. 본인 건강보험료 = 보수월액 × 7.19% × 50%(원 단위 절사), 장기요양보험료 = 건강보험료 × 13.14%(2026년) 또는 13.90%(2027년). 보수월액보험료는 전체 기준 월 20,160원(본인 10,080원)이 하한, 월 9,183,480원(본인 4,591,740원)이 상한입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "지역가입자 재산보험료의 1억 원 공제와 등급표는 어떻게 적용되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "재산세 과세표준(주택·토지·건축물 등)과 무주택 세대의 전월세 평가액을 합한 금액에서 1억 원을 공제한 뒤, 남은 금액을 60개 등급 점수표에 넣어 점수 × 211.5원으로 재산보험료를 계산합니다. 2024년 2월부터 자동차는 재산보험료 부과 대상에서 빠졌습니다. 소득보험료는 소득월액(연 소득 ÷ 12) × 7.19%이고 소득월액 28만 원 이하이면 하한 20,160원이 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직 후 임의계속가입과 지역가입 중 어느 쪽이 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직 전 18개월 중 직장가입 기간이 통산 1년 이상이면 퇴직 다음 날부터 최대 36개월까지 임의계속가입을 신청할 수 있습니다. 보험료는 퇴직 전 12개월 평균 보수월액 × 7.19%에 50% 경감을 적용해 재직 때 본인부담과 비슷한 수준이며, 퇴직 후 소득과 재산이 많을수록 지역가입보다 유리합니다. 최초 지역보험료 고지서 납부기한 + 2개월 이내에 신청해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "피부양자 자격이 유지되는 소득·재산 요건은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "모든 소득(사업·금융·연금·근로·기타) 합계가 연 2,000만 원 이하여야 하고, 사업소득이 없어야 합니다. 다만 사업자등록이 없으면 사업소득 500만 원 이하까지 사업소득이 없는 것으로 보며, 주택임대소득이 있으면 제외됩니다. 재산은 재산세 과세표준 합계가 5억 4천만 원 이하이거나, 5억 4천만 원 초과~9억 원 이하이면서 연 소득 1,000만 원 이하이어야 합니다. 기혼자는 부부 모두 요건을 충족해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 월급·소득·재산 정보가 저장되거나 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 이용자 브라우저 안에서만 이뤄지며 서버로 전송되거나 저장되지 않습니다. 화면에 입력한 금액도 브라우저 메모리에서만 쓰이고 창을 닫으면 사라집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --surface-2:#f8fafc; --text:#0f172a; --muted:#64748b;
+  --border:#e2e8f0; --accent:#2563eb; --accent-2:#1d4ed8; --accent-soft:#eff6ff; --accent-line:#bfdbfe;
+  --good:#059669; --good-soft:#ecfdf5; --warn:#b45309; --warn-soft:#fffbeb; --bad:#dc2626; --bad-soft:#fef2f2;
+  --shadow:0 12px 30px -14px rgba(15,23,42,.22); --radius:18px;
+  color-scheme: light;
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --surface:#111c30; --surface-2:#0f1829; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#22304a; --accent:#60a5fa; --accent-2:#93c5fd; --accent-soft:#15263f; --accent-line:#1e3a5f;
+  --good:#34d399; --good-soft:#10251f; --warn:#fbbf24; --warn-soft:#2a2110; --bad:#f87171; --bad-soft:#2b1515;
+  --shadow:0 14px 32px -16px rgba(0,0,0,.65);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s;padding-bottom:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-size:1.05rem}
+.brand:hover{text-decoration:none}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#1e40af);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.95rem;box-shadow:0 4px 10px -3px rgba(37,99,235,.55)}
+nav.top{display:flex;align-items:center;gap:4px}
+nav.top a,nav.top button{font-size:.88rem;color:var(--muted);background:transparent;border:0;padding:8px 10px;border-radius:10px;cursor:pointer;text-decoration:none}
+nav.top a:hover,nav.top button:hover{background:var(--surface);color:var(--text)}
+nav.top a[aria-current="page"]{color:var(--accent);font-weight:700}
+.intro{padding:30px 0 14px}
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(1.55rem,3.6vw,2.2rem);line-height:1.28;letter-spacing:-.03em;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);margin:0;max-width:800px;font-size:.98rem}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.unit-switch{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:3px;gap:2px}
+.unit-switch button{border:0;background:transparent;color:var(--muted);font-size:.86rem;font-weight:700;padding:7px 14px;border-radius:9px;cursor:pointer}
+.unit-switch button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 10px -4px rgba(37,99,235,.6)}
+.toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ghost-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.84rem;font-weight:600;padding:8px 12px;border-radius:10px;cursor:pointer}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px;margin:16px 0 6px;width:fit-content;max-width:100%}
+.tabs button{border:0;background:transparent;color:var(--muted);font-size:.9rem;font-weight:700;padding:9px 15px;border-radius:11px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 10px -4px rgba(37,99,235,.6)}
+.top-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:20px;align-items:start;padding:10px 0 4px}
+.inputs-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.result-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 20px 18px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head h2{font-size:1.02rem;letter-spacing:-.01em;margin:0}
+.step{font-size:.74rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.field{padding:12px 0 14px;border-top:1px solid var(--border)}
+.field:first-of-type{border-top:0;padding-top:2px}
+.field:last-child{padding-bottom:2px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.field-top label,.lbl{font-weight:700;font-size:.93rem}
+.lbl small,label small{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:4px}
+.money-input{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:11px;padding:4px 10px 4px 4px;transition:border-color .15s}
+.money-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.money-input input{border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:1rem;text-align:right;width:160px;padding:5px 4px;outline:none;font-variant-numeric:tabular-nums}
+.money-input .unit-label{font-size:.82rem;color:var(--muted);min-width:26px;text-align:left}
+.hint{font-size:.8rem;color:var(--muted);margin:6px 0 0;line-height:1.55}
+.hint b{color:var(--text)}
+.hint.warn{color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.88rem;font-weight:700;padding:7px 14px;border-radius:10px;cursor:pointer;transition:all .12s}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chipbtn.preset{font-size:.8rem;font-weight:600;padding:6px 11px}
+.result-card{position:sticky;top:78px;padding:22px 22px 20px;border-color:var(--accent-line)}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.res-badge{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.res-badge.good{background:var(--good-soft);color:var(--good)}
+.res-badge.bad{background:var(--bad-soft);color:var(--bad)}
+.res-note{font-size:.76rem;color:var(--muted)}
+.res-amount{font-size:clamp(1.7rem,4.2vw,2.35rem);font-weight:900;letter-spacing:-.035em;line-height:1.18;font-variant-numeric:tabular-nums;margin:4px 0 2px;color:var(--accent);word-break:keep-all}
+.res-amount.good{color:var(--good)}
+.res-amount.bad{color:var(--bad)}
+.res-sub{font-size:.85rem;color:var(--muted);margin-bottom:14px;line-height:1.55}
+.res-sub b{color:var(--text)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:9px 11px;min-width:0}
+.kpi span{display:block;font-size:.74rem;color:var(--muted);margin-bottom:1px}
+.kpi b{font-size:.94rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em;word-break:break-word}
+.warnbox{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.warnbox .alert{font-size:.82rem;font-weight:600;padding:9px 11px;border-radius:11px;background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 25%,transparent)}
+.warnbox .alert.info{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.warnbox .alert.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.compare-card h2{font-size:1.02rem;margin:0 0 4px}
+.compare-card .sub{font-size:.8rem;color:var(--muted);margin:0 0 6px}
+.cmp-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);font-size:.86rem;margin-top:8px}
+.cmp-row.active{border-color:var(--accent);background:var(--accent-soft)}
+.cmp-row .cmp-k{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600;min-width:0}
+.cmp-row .cmp-v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-row.total{background:var(--good-soft);border-color:transparent}
+.cmp-row.total .cmp-v{color:var(--good)}
+.cmp-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.cmp-dot.vol{background:var(--accent)}
+.cmp-dot.reg{background:var(--warn)}
+details.breakdown{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+details.breakdown summary{cursor:pointer;font-weight:800;font-size:.9rem;list-style:none;display:flex;align-items:center;justify-content:space-between;color:var(--accent)}
+details.breakdown summary::-webkit-details-marker{display:none}
+details.breakdown summary::after{content:"▾";font-size:.8rem;transition:transform .15s}
+details.breakdown[open] summary::after{transform:rotate(180deg)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:.84rem}
+.kv:last-child{border-bottom:0}
+.kv-k{color:var(--muted);flex:0 1 auto}
+.kv-v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.kv-v.strong{color:var(--accent)}
+.chk-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);font-size:.86rem}
+.chk .mk{font-weight:900;flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.76rem;color:#fff;margin-top:2px}
+.chk.ok .mk{background:var(--good)}
+.chk.fail{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
+.chk.fail .mk{background:var(--bad)}
+.chk .ct b{display:block;margin-bottom:1px}
+.chk .ct span{color:var(--muted);font-size:.8rem}
+.chk.fail .ct span{color:inherit;opacity:.85}
+.disclaimer{font-size:.76rem;color:var(--muted);line-height:1.55;margin:14px 0 0}
+.cta-line{margin:22px 0 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;border-color:var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
+.cta-line .cta-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0;flex:1 1 320px}
+.cta-line .cta-tag{font-size:.74rem;font-weight:800;color:var(--accent)}
+.cta-line p{margin:0;font-size:.88rem}
+.cta-line .cta-mini{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;padding:9px 15px;border-radius:11px;white-space:nowrap}
+.cta-line .cta-mini:hover{background:var(--accent-2);text-decoration:none}
+.cta-line .cta-note{flex-basis:100%;font-size:.76rem;color:var(--muted);margin:0 !important}
+.xlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 0}
+.xlink{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.xlink:hover{border-color:var(--accent);text-decoration:none}
+.xlink b{font-size:.92rem}
+.xlink span{font-size:.78rem;color:var(--muted)}
+.prose{margin:18px 0 0}
+.prose h2{font-size:1.18rem;letter-spacing:-.02em;margin:0 0 6px}
+.prose h2:not(:first-child){margin-top:26px}
+.prose .sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-list details{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:0}
+.faq-list summary{cursor:pointer;font-weight:700;font-size:.93rem;padding:13px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";color:var(--accent);font-weight:800}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list details p{margin:0 16px 14px;color:var(--muted);font-size:.88rem}
+.notes{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:18px 20px;font-size:.86rem;color:var(--muted)}
+.notes ul{margin:8px 0 0;padding-left:18px}
+.notes li{margin-bottom:5px}
+.notes b{color:var(--text)}
+.notes h3{font-size:.92rem;color:var(--text);margin:14px 0 4px}
+.notes h3:first-child{margin-top:0}
+.table-scroll{overflow-x:auto;margin-top:8px}
+.year-table{border-collapse:collapse;width:100%;font-size:.8rem;font-variant-numeric:tabular-nums}
+.year-table th,.year-table td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.year-table th{background:var(--surface-2);color:var(--muted);font-weight:700}
+.year-table th:first-child,.year-table td:first-child{text-align:left}
+.rate-table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
+.rate-table th,.rate-table td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left}
+.rate-table th{background:var(--surface-2);color:var(--muted);font-weight:700}
+footer.site{margin-top:30px;border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:.84rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer.site a{color:var(--muted)}
+.mobile-bar{display:none}
+@media (max-width:960px){
+  .top-grid{grid-template-columns:1fr}
+  .result-card{position:static}
+  .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1.5px solid var(--accent-line);border-radius:14px;padding:11px 16px;box-shadow:0 14px 30px -10px rgba(15,23,42,.4);font-size:.86rem;font-weight:700}
+  .mobile-bar b{font-size:1.02rem;color:var(--accent);font-variant-numeric:tabular-nums}
+  body{padding-bottom:76px}
+  .cta-line{flex-direction:column;align-items:stretch}
+  .cta-line .cta-mini{justify-content:center}
+}
+@media (max-width:640px){
+  .intro{padding:22px 0 10px}
+  nav.top a.hide-sm{display:none}
+  .money-input input{width:128px}
+  .card{padding:17px 16px 15px}
+  .result-card{padding:19px 17px 17px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi span{font-size:.7rem}
+  .kpi b{font-size:.88rem}
+  .cmp-row{font-size:.82rem}
+  .tabs button{font-size:.84rem;padding:8px 11px}
+}
+@media print{
+  header.site, .toolbar, .mobile-bar, .cta-line, footer.site .wrap nav, .tabs{display:none !important}
+  body{background:#fff;color:#000;padding-bottom:0}
+  .card{box-shadow:none;border-color:#cbd5e1}
+  .top-grid{display:block}
+  .result-card{position:static}
+  .result-col{margin-top:16px}
+  .tab-panel[hidden] + .result-col [hidden]{display:none !important}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo" aria-hidden="true">₩</span>SmartLedger Tools</a>
+    <nav class="top" aria-label="주요 메뉴">
+      <a href="../">전체 계산기</a>
+      <a class="hide-sm" href="../privacy.html">개인정보처리방침</a>
+      <button type="button" id="themeToggle" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div class="crumb"><a href="../">홈</a> › 건강보험료 계산기</div>
+    <span class="eyebrow">2026·2027년 요율 · 직장·지역·임의계속·피부양자</span>
+    <h1>건강보험료 <em>계산기</em> — 직장·지역·임의계속·피부양자</h1>
+    <p class="lede">월급을 넣으면 직장가입자 본인·회사부담 <b>건강보험료</b>와 <b>장기요양보험료</b>를, 소득과 재산을 넣으면 지역가입자 보험료를 계산합니다. 퇴직 후 <b>임의계속가입 vs 지역가입</b> 비교와 <b>피부양자 자격 체크</b>까지 한 화면에서 확인하세요. 모든 계산은 이 브라우저 안에서만 이뤄지며 입력값은 서버로 전송되지 않습니다.</p>
+    <div class="toolbar">
+      <div class="unit-switch" role="group" aria-label="적용 연도">
+        <button type="button" data-year="2026" aria-pressed="true">2026년</button>
+        <button type="button" data-year="2027" aria-pressed="false">2027년</button>
+      </div>
+      <div class="right">
+        <button type="button" class="ghost-btn" id="resetBtn">초기화</button>
+        <button type="button" class="ghost-btn" id="printBtn">결과 인쇄·PDF</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="계산 모드">
+      <button type="button" role="tab" data-tab="work" aria-selected="true" aria-controls="panel-work">직장가입자</button>
+      <button type="button" role="tab" data-tab="region" aria-selected="false" aria-controls="panel-region">지역가입자</button>
+      <button type="button" role="tab" data-tab="vol" aria-selected="false" aria-controls="panel-vol">임의계속 비교 · 피부양자 체크</button>
+    </div>
+  </div>
+
+  <div class="top-grid">
+    <!-- ===================== 입력 ===================== -->
+    <div class="inputs-col">
+
+      <!-- 직장가입자 -->
+      <div class="tab-panel" id="panel-work" role="tabpanel">
+        <section class="card" aria-labelledby="secW1">
+          <div class="card-head"><h2 id="secW1">1. 직장가입자 보수월액</h2><span class="step">본인·회사 절반</span></div>
+          <div class="field">
+            <div class="field-top"><span class="lbl">빠른 설정 <small>자주 쓰는 조건으로 채우기</small></span></div>
+            <div class="chips">
+              <button type="button" class="chipbtn preset" data-preset="work-350">월 350만 원</button>
+              <button type="button" class="chipbtn preset" data-preset="work-500">월 500만 원</button>
+              <button type="button" class="chipbtn preset" data-preset="work-700">월 700만 원</button>
+              <button type="button" class="chipbtn preset" data-preset="work-500-extra">월 500만 + 보수외 3천만</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-monthlyPay">보수월액 (비과세 제외 월급) <small>상여금은 연간 합계 ÷ 12</small></label>
+              <div class="money-input">
+                <input id="f-monthlyPay" data-field="monthlyPay" type="text" inputmode="numeric" autocomplete="off" value="3,500,000">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">보수월액 = 1년간 받은 보수(비과세 제외) ÷ 근무 월수. 건강보험료는 <b>보수월액 × 7.19%</b>를 가입자와 회사가 절반씩 부담합니다. 장기요양보험료는 건강보험료에 <b>13.14%</b>(2026년)·<b>13.90%</b>(2027년)를 곱합니다.</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="secW2">
+          <div class="card-head"><h2 id="secW2">2. 보수 외 소득 (선택)</h2><span class="step">연 2,000만 원 초과분</span></div>
+          <div class="field">
+            <div class="field-top"><span class="lbl" id="lblExtra">소득 유형</span></div>
+            <div class="chips" role="group" aria-labelledby="lblExtra">
+              <button type="button" class="chipbtn" data-extratype="full" aria-pressed="true">사업·금융·임대 등 (100%)</button>
+              <button type="button" class="chipbtn" data-extratype="half" aria-pressed="false">근로·연금 (50%)</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-extraAnnual">연간 보수 외 소득 <small>없으면 0</small></label>
+              <div class="money-input">
+                <input id="f-extraAnnual" data-field="extraAnnual" type="text" inputmode="numeric" autocomplete="off" value="0">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">월급 외 소득(사업·이자·배당·임대·기타, 근로·연금)이 연 <b>2,000만 원</b>을 넘으면 초과분에 대해 <b>소득월액보험료</b>가 추가됩니다. 초과분 ÷ 12 × 7.19%로 계산하며 <b>본인 전액 부담</b>입니다(월 상한 4,591,740원). 공단 기준 다음 해 11월분부터 부과·연말정산으로 정산됩니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- 지역가입자 -->
+      <div class="tab-panel" id="panel-region" role="tabpanel" hidden>
+        <section class="card" aria-labelledby="secR1">
+          <div class="card-head"><h2 id="secR1">1. 지역가입자 소득·재산</h2><span class="step">소득 + 재산</span></div>
+          <div class="field">
+            <div class="field-top"><span class="lbl">빠른 설정 <small>자주 쓰는 조건으로 채우기</small></span></div>
+            <div class="chips">
+              <button type="button" class="chipbtn preset" data-preset="region-0">소득 0 · 재산 0</button>
+              <button type="button" class="chipbtn preset" data-preset="region-3600-3eok">소득 3,600만 · 과표 3억</button>
+              <button type="button" class="chipbtn preset" data-preset="region-5000-5eok">소득 5,000만 · 과표 5억</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-annualIncome">연간 소득금액 <small>소득월액 = ÷ 12</small></label>
+              <div class="money-input">
+                <input id="f-annualIncome" data-field="annualIncome" type="text" inputmode="numeric" autocomplete="off" value="36,000,000">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">사업소득은 필요경비를 뺀 <b>소득금액</b>, 이자·배당·기타소득은 100% 반영됩니다. 근로·연금소득은 50%만 반영되고, 이자·배당은 합계 연 1,000만 원 이하면 빠집니다. 소득월액이 28만 원(연 336만 원) 이하이면 소득보험료는 하한 <b>20,160원</b>입니다.</p>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-propertyTaxBase">재산세 과세표준 합계 <small>1억 원 자동 공제</small></label>
+              <div class="money-input">
+                <input id="f-propertyTaxBase" data-field="propertyTaxBase" type="text" inputmode="numeric" autocomplete="off" value="300,000,000">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">주택·토지·건축물 등의 <b>재산세 과세표준</b>(공시가격 × 공정시장가액비율)을 합해 입력하세요. 무주택 세대의 전월세는 (보증금 + 월세 × 40) × 30%를 재산에 더합니다. <b>자동차는 2024년 2월부터 부과 대상에서 빠졌습니다.</b> 1억 원을 공제한 뒤 남은 금액을 60등급 점수표에 넣어 점수 × 211.5원으로 계산합니다. 정확한 과세표준은 재산세 고지서에서 확인하세요.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- 임의계속 + 피부양자 -->
+      <div class="tab-panel" id="panel-vol" role="tabpanel" hidden>
+        <section class="card" aria-labelledby="secV1">
+          <div class="card-head"><h2 id="secV1">임의계속가입 비교</h2><span class="step">퇴직 후 36개월</span></div>
+          <div class="field">
+            <div class="field-top"><span class="lbl">빠른 설정 <small>퇴직 후 조건으로 채우기</small></span></div>
+            <div class="chips">
+              <button type="button" class="chipbtn preset" data-preset="vol-350">평균 월 350만 · 소득 0</button>
+              <button type="button" class="chipbtn preset" data-preset="vol-500">평균 월 500만 · 소득 0</button>
+              <button type="button" class="chipbtn preset" data-preset="vol-500-prop5">평균 월 500만 · 재산 5억</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-avgPay">퇴직 전 12개월 평균 보수월액</label>
+              <div class="money-input">
+                <input id="f-avgPay" data-field="avgPay" type="text" inputmode="numeric" autocomplete="off" value="3,500,000">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">임의계속가입 보험료는 평균 보수월액 × 7.19%에 <b>50% 경감</b>을 적용해 재직 때 본인부담과 비슷한 수준입니다. 장기요양보험료가 붙고, 보수 외 소득이 연 2,000만 원을 넘으면 추가 보험료가 더해집니다.</p>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-postIncome">퇴직 후 연간 소득금액 <small>지역가입 전환 시 소득</small></label>
+              <div class="money-input">
+                <input id="f-postIncome" data-field="postIncome" type="text" inputmode="numeric" autocomplete="off" value="0">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">임의계속가입에서는 이 금액 중 <b>연 2,000만 원 초과분</b>만 보수 외 소득 보험료로 붙고, 지역가입으로 전환하면 <b>전액</b>이 소득 기준이 됩니다.</p>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-postProperty">퇴직 후 재산세 과세표준 합계 <small>지역가입 비교용</small></label>
+              <div class="money-input">
+                <input id="f-postProperty" data-field="postProperty" type="text" inputmode="numeric" autocomplete="off" value="0">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">임의계속가입은 재산과 무관하게 평균 보수월액으로만 정해지고, 지역가입은 재산 1억 원 공제 후 점수로 재산보험료가 붙습니다.</p>
+          </div>
+          <div class="warnbox" id="volRuleBox"></div>
+        </section>
+
+        <section class="card" aria-labelledby="secD1" style="margin-top:16px">
+          <div class="card-head"><h2 id="secD1">피부양자 자격 체크</h2><span class="step">소득·사업·재산</span></div>
+          <div class="field">
+            <div class="field-top"><span class="lbl">빠른 설정</span></div>
+            <div class="chips">
+              <button type="button" class="chipbtn preset" data-preset="dep-ok">소득 1,500만 · 재산 4억</button>
+              <button type="button" class="chipbtn preset" data-preset="dep-income">소득 2,500만</button>
+              <button type="button" class="chipbtn preset" data-preset="dep-biz">사업자등록 있음</button>
+              <button type="button" class="chipbtn preset" data-preset="dep-property">재산 7억 · 소득 1,500만</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-depIncome">연간 소득 합계 <small>사업·금융·연금·근로·기타</small></label>
+              <div class="money-input">
+                <input id="f-depIncome" data-field="depIncome" type="text" inputmode="numeric" autocomplete="off" value="15,000,000">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">기준: 모든 소득 합계 <b>연 2,000만 원 이하</b>. 연금소득은 과세 대상 연금액, 근로소득은 비과세를 뺀 금액 기준입니다.</p>
+          </div>
+          <div class="field">
+            <div class="field-top"><span class="lbl" id="lblBizReg">사업자등록 여부</span></div>
+            <div class="chips" role="group" aria-labelledby="lblBizReg">
+              <button type="button" class="chipbtn" data-bizreg="0" aria-pressed="true">사업자등록 없음</button>
+              <button type="button" class="chipbtn" data-bizreg="1" aria-pressed="false">사업자등록 있음</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-depBizIncome">연간 사업소득 <small>없으면 0</small></label>
+              <div class="money-input">
+                <input id="f-depBizIncome" data-field="depBizIncome" type="text" inputmode="numeric" autocomplete="off" value="0">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">사업자등록자가 사업소득이 있으면 탈락합니다. 사업자등록이 없으면 사업소득 <b>500만 원 이하</b>까지는 사업소득이 없는 것으로 봅니다(주택임대소득은 제외).</p>
+          </div>
+          <div class="field">
+            <div class="field-top"><span class="lbl" id="lblRental">주택임대소득</span></div>
+            <div class="chips" role="group" aria-labelledby="lblRental">
+              <button type="button" class="chipbtn" data-rental="0" aria-pressed="true">없음</button>
+              <button type="button" class="chipbtn" data-rental="1" aria-pressed="false">있음</button>
+            </div>
+            <p class="hint">주택임대소득이 있으면 사업자등록 유무와 관계없이 피부양자에서 제외됩니다.</p>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="f-depProperty">재산세 과세표준 합계 <small>토지·건축물·주택·선박·항공기</small></label>
+              <div class="money-input">
+                <input id="f-depProperty" data-field="depProperty" type="text" inputmode="numeric" autocomplete="off" value="400,000,000">
+                <span class="unit-label">원</span>
+              </div>
+            </div>
+            <p class="hint">기준: 재산세 과세표준 합계 <b>5억 4천만 원 이하</b>, 또는 5억 4천만 원 초과~9억 원 이하이면서 연 소득 1,000만 원 이하. 형제자매는 1억 8천만 원 이하입니다.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===================== 결과 ===================== -->
+    <aside class="result-col" aria-label="계산 결과">
+
+      <!-- 직장 결과 -->
+      <section class="result-card card" id="res-work" aria-live="polite">
+        <div class="res-head">
+          <span class="res-badge" id="workBadge">직장가입자 · 본인부담 월 합계</span>
+          <span class="res-note" id="workNote">2026년 요율</span>
+        </div>
+        <div class="res-amount" id="workAmount">0원</div>
+        <div class="res-sub" id="workSub"></div>
+        <div class="kpis">
+          <div class="kpi"><span>본인 건강보험료</span><b id="kpiWHealth">–</b></div>
+          <div class="kpi"><span>본인 장기요양보험료</span><b id="kpiWLtc">–</b></div>
+          <div class="kpi"><span>회사 건강보험료</span><b id="kpiWEmpHealth">–</b></div>
+          <div class="kpi"><span>회사 장기요양보험료</span><b id="kpiWEmpLtc">–</b></div>
+          <div class="kpi"><span>월 합계 (본인)</span><b id="kpiWMonthly">–</b></div>
+          <div class="kpi"><span>월 총액 (본인+회사)</span><b id="kpiWTotal">–</b></div>
+          <div class="kpi"><span>연간 본인 부담</span><b id="kpiWAnnual">–</b></div>
+          <div class="kpi"><span>보수 외 소득 추가 (월)</span><b id="kpiWExtra">–</b></div>
+        </div>
+        <div class="warnbox" id="workWarn"></div>
+        <details class="breakdown" id="workDetails">
+          <summary>계산 내역 자세히 보기</summary>
+          <div id="workRows"></div>
+        </details>
+        <p class="disclaimer">2026·2027년 요율 기준 <b>참고용 모의 계산</b>입니다. 실제 고지액은 공단이 확인한 보수·소득·재산 자료와 연말정산·경감·10원 단위 절사에 따라 달라질 수 있습니다.</p>
+      </section>
+
+      <!-- 지역 결과 -->
+      <section class="result-card card" id="res-region" aria-live="polite" hidden>
+        <div class="res-head">
+          <span class="res-badge" id="regionBadge">지역가입자 · 월 예상 보험료</span>
+          <span class="res-note" id="regionNote">2026년 요율</span>
+        </div>
+        <div class="res-amount" id="regionAmount">0원</div>
+        <div class="res-sub" id="regionSub"></div>
+        <div class="kpis">
+          <div class="kpi"><span>소득분 건강보험료</span><b id="kpiRIncome">–</b></div>
+          <div class="kpi"><span>재산분 건강보험료</span><b id="kpiRProperty">–</b></div>
+          <div class="kpi"><span>건강보험료 합계</span><b id="kpiRHealth">–</b></div>
+          <div class="kpi"><span>장기요양보험료</span><b id="kpiRLtc">–</b></div>
+          <div class="kpi"><span>월 합계</span><b id="kpiRMonthly">–</b></div>
+          <div class="kpi"><span>연간 합계 (×12)</span><b id="kpiRAnnual">–</b></div>
+          <div class="kpi"><span>재산 등급 · 점수</span><b id="kpiRGrade">–</b></div>
+          <div class="kpi"><span>재산 공제 후 금액</span><b id="kpiRDeducted">–</b></div>
+        </div>
+        <div class="warnbox" id="regionWarn"></div>
+        <details class="breakdown" id="regionDetails">
+          <summary>계산 내역 자세히 보기</summary>
+          <div id="regionRows"></div>
+        </details>
+        <p class="disclaimer">지역가입자 보험료는 세대 단위 소득·재산을 합산해 부과되며, 소득 종류별 반영 비율·세대 구성·경감·정산에 따라 실제 고지액과 달라질 수 있습니다. 참고용 모의 계산입니다.</p>
+      </section>
+
+      <!-- 임의계속 결과 -->
+      <section class="result-card card" id="res-vol" aria-live="polite" hidden>
+        <div class="res-head">
+          <span class="res-badge" id="volBadge">임의계속가입 vs 지역가입</span>
+          <span class="res-note" id="volNote">2026년 요율 · 36개월 비교</span>
+        </div>
+        <div class="res-amount" id="volAmount">–</div>
+        <div class="res-sub" id="volSub"></div>
+        <div class="kpis">
+          <div class="kpi"><span>임의계속 월 합계</span><b id="kpiVVol">–</b></div>
+          <div class="kpi"><span>지역가입 월 합계</span><b id="kpiVReg">–</b></div>
+          <div class="kpi"><span>임의계속 36개월</span><b id="kpiVVol36">–</b></div>
+          <div class="kpi"><span>지역가입 36개월</span><b id="kpiVReg36">–</b></div>
+          <div class="kpi"><span>월 차이</span><b id="kpiVDiff">–</b></div>
+          <div class="kpi"><span>36개월 차이</span><b id="kpiVDiff36">–</b></div>
+        </div>
+        <div id="volCompare" style="margin-top:12px"></div>
+        <div class="warnbox" id="volWarn"></div>
+        <details class="breakdown" id="volDetails">
+          <summary>임의계속 보험료 계산 내역</summary>
+          <div id="volRows"></div>
+        </details>
+        <p class="disclaimer">임의계속가입은 퇴직 전 18개월 중 직장가입 기간이 통산 1년 이상이어야 하고, 퇴직 다음 날부터 최대 36개월까지 신청할 수 있습니다. 실제 자격과 고지액은 공단 결정에 따릅니다.</p>
+      </section>
+
+      <!-- 피부양자 결과 -->
+      <section class="result-card card" id="res-dep" aria-live="polite" hidden>
+        <div class="res-head">
+          <span class="res-badge" id="depBadge">피부양자 자격 체크</span>
+          <span class="res-note">소득·사업·재산 요건</span>
+        </div>
+        <div class="res-amount" id="depAmount">–</div>
+        <div class="res-sub" id="depSub"></div>
+        <ul class="chk-list" id="depList"></ul>
+        <div class="warnbox" id="depWarn"></div>
+        <p class="disclaimer">이 체크는 소득·사업소득·재산 요건만 간단히 살펴보는 자가진단입니다. 부양요건(배우자·직계존속·직계비속 등), 기혼자 부부 모두 충족, 공단의 소득 정산·자격 확인에 따라 달라질 수 있습니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="mobile-bar" id="mobileBar" aria-hidden="true"><span id="mobileLabel">본인부담 월 합계</span><b id="mobileAmount">0원</b></div>
+
+  <!-- ===================== 요율·등급표 ===================== -->
+  <section class="card" style="margin-top:20px" aria-labelledby="ratesTitle">
+    <div class="card-head"><h2 id="ratesTitle">2026·2027년 건강보험료율 한눈에 보기</h2><span class="step">기준 확인</span></div>
+    <div class="table-scroll">
+      <table class="rate-table">
+        <thead><tr><th>항목</th><th>2026년</th><th>2027년</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>건강보험료율 (직장·지역)</td><td><b>7.19%</b></td><td><b>7.19%</b> (동결)</td><td>2026년도 보험료율 기준 안내(공단, 2025.12.26), 2027년 건정심 의결(2026.9.8)</td></tr>
+          <tr><td>직장가입자 본인·회사 부담</td><td>각 3.595% (50%)</td><td>각 3.595% (50%)</td><td>국민건강보험법 시행령</td></tr>
+          <tr><td>장기요양보험료율 (소득 대비)</td><td><b>0.9448%</b></td><td><b>0.9994%</b></td><td>2027년 국무회의 의결(2026.12.22)</td></tr>
+          <tr><td>장기요양보험료 (건강보험료 대비)</td><td><b>13.14%</b></td><td><b>13.90%</b></td><td>0.9448 ÷ 7.19, 0.9994 ÷ 7.19 반올림</td></tr>
+          <tr><td>지역 재산보험료 부과점수당 금액</td><td><b>211.5원</b></td><td><b>211.5원</b> (동결)</td><td>공단 안내·건정심 의결</td></tr>
+          <tr><td>재산 기본공제</td><td>1억 원</td><td>1억 원</td><td>국민건강보험법 시행령 제42조</td></tr>
+          <tr><td>월 보험료 하한 (직장 보수월액·지역)</td><td>20,160원</td><td>20,160원</td><td>월별 보험료액 상한·하한 고시(제2025-222호)</td></tr>
+          <tr><td>월 보험료 상한 (직장 보수월액 총액 / 지역·보수외)</td><td>9,183,480원 / 4,591,740원</td><td>9,183,480원 / 4,591,740원</td><td>같은 고시 (2027년분 미고시, 현행 유지 가정)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="breakdown" id="gradeDetails">
+      <summary>지역가입자 재산등급표 (공제 후 금액 · 60등급)</summary>
+      <div class="table-scroll">
+        <table class="year-table" id="gradeTable">
+          <thead><tr><th>등급</th><th>재산금액 (1억 원 공제 후, 만 원)</th><th>점수</th><th>월 재산보험료 (원)</th></tr></thead>
+          <tbody id="gradeTableBody"></tbody>
+        </table>
+      </div>
+      <p class="hint">근거: 국민건강보험법 시행령 별표 4(재산보험료부과점수 산정방법). 월 재산보험료는 점수 × 211.5원(10원 미만 절사).</p>
+    </details>
+    <p class="hint">기준일 2026년 12월 24일. 2027년 건강보험료율·점수당 금액은 2026년 9월 8일 건정심에서 7.19%·211.5원 동결이 의결됐고, 장기요양보험료율은 2026년 12월 22일 국무회의에서 0.9994%로 의결되어 2027년 1월분부터 적용됩니다. 2027년 보험료 상·하한 고시는 아직 개정 전이라 2026년 값이 유지된다고 가정했습니다.</p>
+  </section>
+
+  <!-- ===================== CTA (1줄 카드) ===================== -->
+  <section class="cta-line card" aria-labelledby="ctaTitle">
+    <div class="cta-main">
+      <span class="cta-tag">운영자 자료 · 연말정산·절세</span>
+      <p id="ctaTitle">직장·지역 보험료와 함께 연말정산 환급액까지 정리하고 싶다면 <b>2027 연말정산 절세 가이드 + 환급액 자동계산기 키트</b>(크몽)를 참고해 보세요. 이 계산기는 앞으로도 무료입니다.</p>
+    </div>
+    <a class="cta-mini" href="https://kmong.com/gig/933999" target="_blank" rel="noopener sponsored">크몽에서 자세히 보기 →</a>
+    <p class="cta-note">※ 운영자가 크몽에서 판매하는 유료 디지털 상품 안내입니다. 구매 여부는 자유이며 계산 결과에는 영향이 없습니다. 관련 글은 블로그 <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">smart-ledger.tistory.com</a>에서도 볼 수 있습니다.</p>
+  </section>
+
+  <!-- ===================== 다른 계산기 ===================== -->
+  <section class="prose" aria-labelledby="moreTitle" style="margin-top:22px">
+    <h2 id="moreTitle">함께 쓰면 좋은 계산기</h2>
+    <p class="sub">SmartLedger Tools의 다른 무료 계산기입니다. 입력값은 모두 브라우저에서만 계산합니다.</p>
+    <div class="xlinks">
+      <a class="xlink" href="../freelancer-tax-calc/"><b>프리랜서 3.3%·종합소득세 계산기 →</b><span>3.3% 원천징수 환급·추가납부와 월 실수령액</span></a>
+      <a class="xlink" href="../yearend-tax-2026/"><b>2026년 귀속 연말정산 환급 계산기 →</b><span>카드·연금·월세·의료비로 예상 환급액</span></a>
+      <a class="xlink" href="../compound-calc/"><b>투자·배당 복리 계산기 →</b><span>DRIP·세금 비교·물가 반영 세후 자산</span></a>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="prose" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details>
+        <summary>2026년과 2027년 건강보험료율·장기요양보험료율은 각각 얼마인가요?</summary>
+        <p>2026년 건강보험료율은 직장·지역 모두 7.19%(2025년 7.09%에서 인상)이고 장기요양보험료율은 0.9448%(건강보험료의 13.14%)입니다. 2027년은 건강보험료율이 7.19%로 동결되고 지역 재산부과점수당 금액도 211.5원으로 유지되며, 장기요양보험료율은 0.9994%(건강보험료의 13.90%)로 오릅니다.</p>
+      </details>
+      <details>
+        <summary>직장가입자 건강보험료는 어떻게 계산하나요?</summary>
+        <p>보수월액 × 7.19%가 전체 보험료이고, 가입자와 회사가 절반(각 3.595%)씩 부담합니다. 본인 건강보험료 = 보수월액 × 7.19% × 50%(원 단위 절사), 장기요양보험료 = 건강보험료 × 13.14%(2026년) 또는 13.90%(2027년). 보수월액보험료는 전체 기준 월 20,160원(본인 10,080원)이 하한, 월 9,183,480원(본인 4,591,740원)이 상한입니다.</p>
+      </details>
+      <details>
+        <summary>지역가입자 재산보험료의 1억 원 공제와 등급표는 어떻게 적용되나요?</summary>
+        <p>재산세 과세표준(주택·토지·건축물 등)과 무주택 세대의 전월세 평가액을 합한 금액에서 1억 원을 공제한 뒤, 남은 금액을 60개 등급 점수표에 넣어 점수 × 211.5원으로 재산보험료를 계산합니다. 2024년 2월부터 자동차는 재산보험료 부과 대상에서 빠졌습니다. 소득보험료는 소득월액(연 소득 ÷ 12) × 7.19%이고 소득월액 28만 원 이하이면 하한 20,160원이 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>퇴직 후 임의계속가입과 지역가입 중 어느 쪽이 유리한가요?</summary>
+        <p>퇴직 전 18개월 중 직장가입 기간이 통산 1년 이상이면 퇴직 다음 날부터 최대 36개월까지 임의계속가입을 신청할 수 있습니다. 보험료는 퇴직 전 12개월 평균 보수월액 × 7.19%에 50% 경감을 적용해 재직 때 본인부담과 비슷한 수준이며, 퇴직 후 소득과 재산이 많을수록 지역가입보다 유리합니다. 최초 지역보험료 고지서 납부기한 + 2개월 이내에 신청해야 합니다.</p>
+      </details>
+      <details>
+        <summary>피부양자 자격이 유지되는 소득·재산 요건은 무엇인가요?</summary>
+        <p>모든 소득(사업·금융·연금·근로·기타) 합계가 연 2,000만 원 이하여야 하고, 사업소득이 없어야 합니다. 다만 사업자등록이 없으면 사업소득 500만 원 이하까지 사업소득이 없는 것으로 보며, 주택임대소득이 있으면 제외됩니다. 재산은 재산세 과세표준 합계가 5억 4천만 원 이하이거나, 5억 4천만 원 초과~9억 원 이하이면서 연 소득 1,000만 원 이하이어야 합니다. 기혼자는 부부 모두 요건을 충족해야 합니다.</p>
+      </details>
+      <details>
+        <summary>입력한 월급·소득·재산 정보가 저장되거나 전송되나요?</summary>
+        <p>아니요. 모든 계산은 이용자 브라우저 안에서만 이뤄지며 서버로 전송되거나 저장되지 않습니다. 화면에 입력한 금액도 브라우저 메모리에서만 쓰이고 창을 닫으면 사라집니다.</p>
+      </details>
+    </div>
+
+    <h2>계산 기준과 한계</h2>
+    <p class="sub">2026년 12월 24일 기준 · 2026년 확정 요율과 2027년 확정·의결 요율을 반영했습니다.</p>
+    <div class="notes">
+      <h3>반영한 항목</h3>
+      <ul>
+        <li><b>직장가입자</b>: 본인·회사 각 보수월액 × 7.19% × 50%(원 단위 절사, 본인 기준 하한 10,080원·상한 4,591,740원). 장기요양보험료 = 건강보험료 × 13.14%(2026년)·13.90%(2027년), 10원 미만 절사. 보수 외 소득은 연 2,000만 원 초과분 ÷ 12 × 7.19%(상한 4,591,740원)와 그 장기요양보험료.</li>
+        <li><b>지역가입자</b>: 소득보험료 = max(소득월액, 28만 원) × 7.19%(하한 20,160원) + 재산보험료 = 재산세 과세표준 합계 − 1억 원 → 60등급 점수 × 211.5원(10원 미만 절사). 건강보험료 합계는 20,160원~4,591,740원 범위로 제한. 장기요양보험료 = 건강보험료 × 13.14%·13.90%.</li>
+        <li><b>임의계속가입</b>: 평균 보수월액 × 7.19% × 50% 경감(하한 10,080원·상한 4,591,740원) + 장기요양 + 보수 외 소득(연 2,000만 원 초과분) 보험료. 지역가입 전환 시 보험료와 월·36개월 단위로 비교.</li>
+        <li><b>피부양자 체크</b>: 소득 합계 연 2,000만 원 이하, 사업소득 없음(사업자등록 없으면 500만 원 이하 예외, 주택임대소득 제외), 재산세 과세표준 5.4억 원 이하(5.4억 초과~9억 원은 연 소득 1,000만 원 이하) — 국민건강보험법 시행규칙 별표 1의2(2025.4.23 개정).</li>
+      </ul>
+      <h3>반영하지 않은 항목(단순화)</h3>
+      <ul>
+        <li>세대 단위 합산(지역가입자는 세대원 소득·재산을 합산), 경감·면제(저소득·농어촌·장애인 등), 피부양자·임의계속 자격의 부양요건과 공단의 개별 결정</li>
+        <li>지역가입자 소득 반영 시기(전년도 소득의 11월~다음 해 10월 반영 등)와 소득 종류별 평가율(근로·연금 50%, 이자·배당 1,000만 원 이하 제외)의 개별 적용, 보수월액 재산정(매년 4월)과 정산</li>
+        <li>전월세 평가액((보증금 + 월세 × 40) × 30%)·주택금융부채 공제 등 재산 과세표준 산정 세부, 2027년 보험료 상·하한 고시(현행 유지 가정)</li>
+        <li>임의계속가입 기간 중 소득·재산 변동과 36개월 이후 지역가입 전환, 임의계속 보수 외 소득의 근로·연금 50% 평가</li>
+        <li>외국인 지역가입자, 지역가입자 최저보험료·정산, 장기요양보험료의 감경 등</li>
+      </ul>
+      <h3>참고</h3>
+      <ul>
+        <li>출처: 국민건강보험공단 「2026년도 보험료율 기준 안내」(2025.12.26)·「2026년도 보험료율 인상 안내」(건강보험 7.19%, 장기요양 0.9448%, 점수당 211.5원), 보건복지부 2026년 제15차 건정심 의결(2026.9.8, 2027년 7.19%·211.5원 동결), 「노인장기요양보험법 시행령」 일부개정령 국무회의 의결(2026.12.22, 2027년 0.9994%·13.90%), 「월별 건강보험료액의 상한과 하한에 관한 고시」(보건복지부고시 제2025-222호), 국민건강보험법 시행령 별표 4·시행규칙 별표 1의2.</li>
+        <li>이 계산기는 법률·세무 자문이 아닌 참고용 모의 계산입니다. 실제 고지액·자격은 국민건강보험공단(1577-1000)과 공식 모의계산, 고지서로 확인하세요.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 SmartLedger Tools · 참고용 모의 계산이며 실제 고지액과 다를 수 있습니다.</span>
+    <span><a href="../">홈</a> · <a href="../health-insurance-calc/">건강보험료 계산기</a> · <a href="../freelancer-tax-calc/">프리랜서 세금 계산기</a> · <a href="../yearend-tax-2026/">연말정산 계산기</a> · <a href="../compound-calc/">복리 계산기</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">블로그</a></span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+ *  CALC_CORE_START  — 건강보험료 계산 코어 (순수 함수, DOM 의존 없음)
+ *  기준일 2026-12-24
+ *  - 2026년: 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건강보험료의 13.14%),
+ *    지역 재산 부과점수당 211.5원, 재산 기본공제 1억 원
+ *    출처: 국민건강보험공단 「2026년도 보험료율 기준 안내」(2025.12.26), 4대사회보험 정보연계센터
+ *  - 2027년: 건강보험료율 7.19%·점수당 211.5원 동결(2026.9.8 건정심),
+ *    장기요양보험료율 0.9994%(건강보험료의 13.90%, 2026.12.22 국무회의 의결)
+ *  - 상한·하한: 「월별 건강보험료액의 상한과 하한에 관한 고시」(제2025-222호)
+ *    직장 보수월액보험료 총액 9,183,480원(본인 4,591,740원), 지역·보수외 4,591,740원,
+ *    하한 20,160원(직장 본인 10,080원)
+ *  - 재산등급: 국민건강보험법 시행령 별표 4 (60등급)
+ *  - 피부양자: 국민건강보험법 시행규칙 별표 1의2 (2025.4.23 개정)
+ * ========================================================================= */
+var HI_RULES = {
+  '2026': {
+    label: '2026년',
+    healthRate: 0.0719,
+    ltcRate: 0.009448,
+    ltcRatio: 0.1314,          /* 건강보험료 × 13.14% (0.9448 ÷ 7.19, 공단 안내 반올림) */
+    pointValue: 211.5,
+    propertyDeduct: 100000000, /* 재산 기본공제 1억 원 */
+    minHealthTotal: 20160,
+    minEmployeeHealth: 10080,
+    maxEmployeeHealth: 4591740,
+    maxWorkplaceHealthTotal: 9183480,
+    maxRegionalHealth: 4591740,
+    maxExtraHealth: 4591740,
+    incomeFloorMonthly: 280000,
+    extraIncomeThreshold: 20000000,
+    voluntaryMonths: 36
+  },
+  '2027': {
+    label: '2027년',
+    healthRate: 0.0719,
+    ltcRate: 0.009994,
+    ltcRatio: 0.1390,          /* 건강보험료 × 13.90% (0.9994 ÷ 7.19, 반올림) */
+    pointValue: 211.5,
+    propertyDeduct: 100000000,
+    minHealthTotal: 20160,
+    minEmployeeHealth: 10080,
+    maxEmployeeHealth: 4591740,
+    maxWorkplaceHealthTotal: 9183480,
+    maxRegionalHealth: 4591740,
+    maxExtraHealth: 4591740,
+    incomeFloorMonthly: 280000,
+    extraIncomeThreshold: 20000000,
+    voluntaryMonths: 36
+  }
+};
+
+/* 재산등급표 [상한(만 원), 점수] — 국민건강보험법 시행령 별표 4 (1억 원 공제 후 금액) */
+var HI_PROPERTY_GRADES = [
+  [450, 22], [900, 44], [1350, 66], [1800, 97], [2250, 122],
+  [2700, 146], [3150, 171], [3600, 195], [4050, 219], [4500, 244],
+  [5020, 268], [5590, 294], [6220, 320], [6930, 344], [7710, 365],
+  [8590, 386], [9570, 412], [10700, 439], [11900, 465], [13300, 490],
+  [14800, 516], [16400, 535], [18300, 559], [20400, 586], [22700, 611],
+  [25300, 637], [28100, 659], [31300, 681], [34900, 706], [38800, 731],
+  [43200, 757], [48100, 785], [53600, 812], [59700, 841], [66500, 881],
+  [74000, 921], [82400, 961], [91800, 1001], [103000, 1041], [114000, 1091],
+  [127000, 1141], [142000, 1191], [158000, 1241], [176000, 1291], [196000, 1341],
+  [218000, 1391], [242000, 1451], [270000, 1511], [300000, 1571], [330000, 1641],
+  [363000, 1711], [399300, 1781], [439230, 1851], [483153, 1921], [531468, 1991],
+  [584615, 2061], [643077, 2131], [707385, 2201], [778124, 2271], [Infinity, 2341]
+];
+
+var HI_DEPENDENT_LIMITS = {
+  incomeLimit: 20000000,     /* 모든 소득 합계 연 2,000만 원 이하 */
+  bizSmallLimit: 5000000,    /* 사업자등록 없으면 사업소득 연 500만 원 이하 예외 */
+  propertyLimit: 540000000,  /* 재산세 과세표준 합계 5.4억 원 이하 */
+  propertyMidLimit: 900000000, /* 5.4억 초과~9억 원 이하이면 연 소득 1,000만 원 이하 */
+  midIncomeLimit: 10000000
+};
+
+function hiToAmount(v) {
+  var n = Number(v);
+  if (!isFinite(n) || n < 0) return 0;
+  return n;
+}
+function hiClamp(v, min, max) {
+  if (v < min) return min;
+  if (v > max) return max;
+  return v;
+}
+function hiFloor10(v) {
+  return Math.floor((v + 1e-6) / 10) * 10;
+}
+function hiRule(year) {
+  return HI_RULES[String(year) === '2027' ? '2027' : '2026'];
+}
+
+/* 재산등급 조회: 공제 후 재산(원) → { grade, points, upper(만 원) } */
+function hiPropertyGrade(deducted) {
+  if (!(deducted > 0)) return { grade: 0, points: 0, upper: 0 };
+  var man = deducted / 10000;
+  for (var i = 0; i < HI_PROPERTY_GRADES.length; i++) {
+    if (man <= HI_PROPERTY_GRADES[i][0] + 1e-9) {
+      return { grade: i + 1, points: HI_PROPERTY_GRADES[i][1], upper: HI_PROPERTY_GRADES[i][0] };
+    }
+  }
+  return { grade: 60, points: 2341, upper: Infinity };
+}
+
+/* 1) 직장가입자: 보수월액 + 보수 외 소득 */
+function calcWorkplace(input) {
+  input = input || {};
+  var R = hiRule(input.year);
+  var pay = hiToAmount(input.monthlyPay);
+  var extraType = input.extraType === 'half' ? 'half' : 'full';
+  var extraAnnual = hiToAmount(input.extraAnnual);
+
+  var rawEmp = Math.floor(pay * R.healthRate * 0.5 + 1e-6);
+  var empHealth = pay <= 0 ? 0 : hiClamp(rawEmp, R.minEmployeeHealth, R.maxEmployeeHealth);
+  var employerHealth = empHealth;
+  var empLtc = hiFloor10(empHealth * R.ltcRatio);
+  var employerLtc = empLtc;
+  var empMonthly = empHealth + empLtc;
+  var employerMonthly = employerHealth + employerLtc;
+  var totalMonthly = empMonthly + employerMonthly;
+
+  var extraEvaluated = extraType === 'half' ? extraAnnual * 0.5 : extraAnnual;
+  var extraExcess = Math.max(0, extraEvaluated - R.extraIncomeThreshold);
+  var extraMonthlyBase = extraExcess / 12;
+  var extraHealth = Math.min(R.maxExtraHealth, Math.floor(extraMonthlyBase * R.healthRate + 1e-6));
+  var extraLtc = hiFloor10(extraHealth * R.ltcRatio);
+  var extraMonthly = extraHealth + extraLtc;
+
+  var capState = '';
+  if (pay > 0 && rawEmp > R.maxEmployeeHealth) capState = 'max';
+  else if (pay > 0 && rawEmp < R.minEmployeeHealth) capState = 'min';
+
+  return {
+    year: String(input.year) === '2027' ? '2027' : '2026',
+    rules: R,
+    monthlyPay: pay,
+    empHealth: empHealth,
+    employerHealth: employerHealth,
+    empLtc: empLtc,
+    employerLtc: employerLtc,
+    empMonthly: empMonthly,
+    employerMonthly: employerMonthly,
+    totalMonthly: totalMonthly,
+    annualEmployee: empMonthly * 12,
+    annualTotal: totalMonthly * 12,
+    capState: capState,
+    extraType: extraType,
+    extraAnnual: extraAnnual,
+    extraEvaluated: extraEvaluated,
+    extraExcess: extraExcess,
+    extraHealth: extraHealth,
+    extraLtc: extraLtc,
+    extraMonthly: extraMonthly,
+    extraAnnualPremium: extraMonthly * 12,
+    grandMonthly: empMonthly + extraMonthly
+  };
+}
+
+/* 2) 지역가입자: 소득월액 + 재산 과세표준(1억 원 공제 → 60등급 점수) */
+function calcRegional(input) {
+  input = input || {};
+  var R = hiRule(input.year);
+  var annualIncome = hiToAmount(input.annualIncome);
+  var propertyTaxBase = hiToAmount(input.propertyTaxBase);
+
+  var monthlyIncome = annualIncome / 12;
+  var incomeBase = Math.max(monthlyIncome, R.incomeFloorMonthly);
+  var incomeHealth = Math.max(R.minHealthTotal, Math.floor(incomeBase * R.healthRate + 1e-6));
+  var floorApplied = monthlyIncome <= R.incomeFloorMonthly;
+
+  var deducted = Math.max(0, propertyTaxBase - R.propertyDeduct);
+  var g = hiPropertyGrade(deducted);
+  var propertyHealth = hiFloor10(g.points * R.pointValue);
+
+  var rawTotal = incomeHealth + propertyHealth;
+  var health = rawTotal;
+  var capState = '';
+  if (health > R.maxRegionalHealth) { health = R.maxRegionalHealth; capState = 'max'; }
+  if (health < R.minHealthTotal) { health = R.minHealthTotal; capState = 'min'; }
+
+  var ltc = hiFloor10(health * R.ltcRatio);
+  var monthly = health + ltc;
+
+  return {
+    year: String(input.year) === '2027' ? '2027' : '2026',
+    rules: R,
+    annualIncome: annualIncome,
+    monthlyIncome: monthlyIncome,
+    incomeBase: incomeBase,
+    incomeHealth: incomeHealth,
+    floorApplied: floorApplied,
+    propertyTaxBase: propertyTaxBase,
+    propertyDeducted: deducted,
+    grade: g.grade,
+    points: g.points,
+    propertyHealth: propertyHealth,
+    health: health,
+    ltc: ltc,
+    monthly: monthly,
+    annual: monthly * 12,
+    capState: capState
+  };
+}
+
+/* 3) 임의계속가입 vs 지역가입 비교 (36개월) */
+function calcVoluntary(input) {
+  input = input || {};
+  var R = hiRule(input.year);
+  var avgPay = hiToAmount(input.avgPay);
+  var postIncome = hiToAmount(input.postIncome);
+  var postProperty = hiToAmount(input.postProperty);
+
+  var raw = Math.floor(avgPay * R.healthRate * 0.5 + 1e-6); /* 50% 경감 → 재직 본인부담 수준 */
+  var health = avgPay <= 0 ? 0 : hiClamp(raw, R.minEmployeeHealth, R.maxEmployeeHealth);
+  var ltc = hiFloor10(health * R.ltcRatio);
+
+  var excess = Math.max(0, postIncome - R.extraIncomeThreshold);
+  var extraHealth = Math.min(R.maxExtraHealth, Math.floor((excess / 12) * R.healthRate + 1e-6));
+  var extraLtc = hiFloor10(extraHealth * R.ltcRatio);
+  var extraMonthly = extraHealth + extraLtc;
+  var volMonthly = health + ltc + extraMonthly;
+
+  var reg = calcRegional({ year: input.year, annualIncome: postIncome, propertyTaxBase: postProperty });
+  var diffMonthly = volMonthly - reg.monthly; /* <0 이면 임의계속이 저렴 */
+  var cheaper = diffMonthly < 0 ? 'voluntary' : (diffMonthly > 0 ? 'regional' : 'same');
+
+  var capState = '';
+  if (avgPay <= 0) capState = 'zero';
+  else if (raw > R.maxEmployeeHealth) capState = 'max';
+  else if (raw < R.minEmployeeHealth) capState = 'min';
+
+  return {
+    year: String(input.year) === '2027' ? '2027' : '2026',
+    rules: R,
+    avgPay: avgPay,
+    postIncome: postIncome,
+    postProperty: postProperty,
+    months: R.voluntaryMonths,
+    voluntary: {
+      health: health,
+      ltc: ltc,
+      extraHealth: extraHealth,
+      extraLtc: extraLtc,
+      extraMonthly: extraMonthly,
+      monthly: volMonthly,
+      total36: volMonthly * R.voluntaryMonths,
+      capState: capState,
+      reducedRate: R.healthRate * 0.5
+    },
+    regional: reg,
+    diffMonthly: diffMonthly,
+    diff36: diffMonthly * R.voluntaryMonths,
+    absDiffMonthly: Math.abs(diffMonthly),
+    absDiff36: Math.abs(diffMonthly) * R.voluntaryMonths,
+    cheaper: cheaper
+  };
+}
+
+/* 4) 피부양자 자격 체크 (소득·사업소득·재산 요건) */
+function checkDependent(input) {
+  input = input || {};
+  var L = HI_DEPENDENT_LIMITS;
+  var income = hiToAmount(input.income);
+  var bizIncome = hiToAmount(input.bizIncome);
+  var property = hiToAmount(input.propertyTaxBase);
+  var hasBizReg = !!input.hasBizReg;
+  var rental = !!input.rental;
+
+  var incomeOk = income <= L.incomeLimit;
+
+  var bizOk, bizDetail;
+  if (rental) {
+    bizOk = false;
+    bizDetail = '주택임대소득이 있으면 사업자등록 유무와 관계없이 제외';
+  } else if (hasBizReg) {
+    bizOk = bizIncome <= 0;
+    bizDetail = bizOk ? '사업자등록 있음 · 사업소득 0원' : '사업자등록자로 사업소득이 있음';
+  } else {
+    bizOk = bizIncome <= L.bizSmallLimit;
+    bizDetail = bizOk ? '사업자등록 없음 · 사업소득 500만 원 이하' : '사업자등록은 없으나 사업소득이 연 500만 원 초과';
+  }
+
+  var propOk, propDetail;
+  if (property <= L.propertyLimit) {
+    propOk = true;
+    propDetail = '재산세 과세표준 5억 4천만 원 이하';
+  } else if (property <= L.propertyMidLimit) {
+    propOk = income <= L.midIncomeLimit;
+    propDetail = propOk ? '재산 5.4억 초과~9억 이하 + 연 소득 1,000만 원 이하' : '재산 5.4억 초과~9억 이하인데 연 소득이 1,000만 원 초과';
+  } else {
+    propOk = false;
+    propDetail = '재산세 과세표준이 9억 원을 초과';
+  }
+
+  var reasons = [];
+  if (!incomeOk) reasons.push('연 소득 합계가 2,000만 원 초과');
+  if (!bizOk) reasons.push(bizDetail);
+  if (!propOk) reasons.push(propDetail);
+
+  return {
+    eligible: incomeOk && bizOk && propOk,
+    incomeOk: incomeOk,
+    bizOk: bizOk,
+    propertyOk: propOk,
+    income: income,
+    bizIncome: bizIncome,
+    hasBizReg: hasBizReg,
+    rental: rental,
+    propertyTaxBase: property,
+    reasons: reasons,
+    items: [
+      { key: 'income', label: '소득 요건', ok: incomeOk, detail: '모든 소득 합계 연 ' + Math.round(income) + '원 (기준 2,000만 원 이하)' },
+      { key: 'biz', label: '사업소득 요건', ok: bizOk, detail: bizDetail },
+      { key: 'property', label: '재산 요건', ok: propOk, detail: propDetail + ' (재산세 과표 ' + Math.round(property) + '원)' }
+    ]
+  };
+}
+
+/* 숫자 포맷 (코어에서도 사용) */
+function hiCommify(n) {
+  var neg = n < 0;
+  var s = String(Math.abs(Math.round(n)));
+  var out = '';
+  for (var i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 === 0) out += ',';
+    out += s.charAt(i);
+  }
+  return (neg ? '-' : '') + out;
+}
+function hiFmtWon(n) {
+  return hiCommify(n) + '원';
+}
+function hiFmtCompact(n) {
+  var neg = n < 0;
+  var v = Math.abs(Math.round(n));
+  if (v >= 100000000) {
+    var eok = Math.floor(v / 100000000);
+    var man = Math.round((v % 100000000) / 10000);
+    if (man === 10000) { eok += 1; man = 0; }
+    return (neg ? '-' : '') + eok + '억' + (man ? ' ' + hiCommify(man) + '만' : '') + '원';
+  }
+  if (v >= 10000) return (neg ? '-' : '') + hiCommify(Math.round(v / 10000)) + '만 원';
+  return (neg ? '-' : '') + hiCommify(v) + '원';
+}
+/* =========================================================================
+ *  CALC_CORE_END
+ * ========================================================================= */
+
+(function () {
+  var KEY = 'slt-theme';
+  var root = document.documentElement;
+
+  function $(s) { return document.querySelector(s); }
+  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function num(v) {
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    if (!isFinite(n) || n < 0) return 0;
+    return Math.round(n);
+  }
+  function kv(label, value, strong) {
+    return '<div class="kv"><span class="kv-k">' + label + '</span><span class="kv-v' + (strong ? ' strong' : '') + '">' + value + '</span></div>';
+  }
+
+  var DEFAULTS = {
+    year: '2026',
+    tab: 'work',
+    monthlyPay: 3500000, extraAnnual: 0, extraType: 'full',
+    annualIncome: 36000000, propertyTaxBase: 300000000,
+    avgPay: 3500000, postIncome: 0, postProperty: 0,
+    depIncome: 15000000, depBizIncome: 0, depProperty: 400000000, hasBizReg: false, rental: false
+  };
+  var state = {};
+  function copyDefaults() {
+    for (var k in DEFAULTS) state[k] = DEFAULTS[k];
+  }
+  copyDefaults();
+
+  var PRESETS = {
+    'work-350': { tab: 'work', monthlyPay: 3500000, extraAnnual: 0, extraType: 'full' },
+    'work-500': { tab: 'work', monthlyPay: 5000000, extraAnnual: 0, extraType: 'full' },
+    'work-700': { tab: 'work', monthlyPay: 7000000, extraAnnual: 0, extraType: 'full' },
+    'work-500-extra': { tab: 'work', monthlyPay: 5000000, extraAnnual: 30000000, extraType: 'full' },
+    'region-0': { tab: 'region', annualIncome: 0, propertyTaxBase: 0 },
+    'region-3600-3eok': { tab: 'region', annualIncome: 36000000, propertyTaxBase: 300000000 },
+    'region-5000-5eok': { tab: 'region', annualIncome: 50000000, propertyTaxBase: 500000000 },
+    'vol-350': { tab: 'vol', avgPay: 3500000, postIncome: 0, postProperty: 0 },
+    'vol-500': { tab: 'vol', avgPay: 5000000, postIncome: 0, postProperty: 0 },
+    'vol-500-prop5': { tab: 'vol', avgPay: 5000000, postIncome: 0, postProperty: 500000000 },
+    'dep-ok': { tab: 'vol', depIncome: 15000000, depBizIncome: 0, depProperty: 400000000, hasBizReg: false, rental: false },
+    'dep-income': { tab: 'vol', depIncome: 25000000, depBizIncome: 0, depProperty: 400000000, hasBizReg: false, rental: false },
+    'dep-biz': { tab: 'vol', depIncome: 3000000, depBizIncome: 1000000, depProperty: 400000000, hasBizReg: true, rental: false },
+    'dep-property': { tab: 'vol', depIncome: 15000000, depBizIncome: 0, depProperty: 700000000, hasBizReg: false, rental: false }
+  };
+
+  var FIELD_MAP = {
+    monthlyPay: 'monthlyPay', extraAnnual: 'extraAnnual', annualIncome: 'annualIncome',
+    propertyTaxBase: 'propertyTaxBase', avgPay: 'avgPay', postIncome: 'postIncome',
+    postProperty: 'postProperty', depIncome: 'depIncome', depBizIncome: 'depBizIncome',
+    depProperty: 'depProperty'
+  };
+
+  function renderInputValues() {
+    for (var field in FIELD_MAP) {
+      var el = $('[data-field="' + field + '"]');
+      if (el) el.value = hiCommify(state[field]);
+    }
+    $$('[data-year]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-year') === state.year)); });
+    $$('[data-extratype]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-extratype') === state.extraType)); });
+    $$('[data-bizreg]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-bizreg') === '1') === !!state.hasBizReg)); });
+    $$('[data-rental]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-rental') === '1') === !!state.rental)); });
+  }
+
+  function renderTabs() {
+    $$('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === state.tab)); });
+    var tabs = ['work', 'region', 'vol'];
+    tabs.forEach(function (t) {
+      var p = $('#panel-' + t);
+      if (p) p.hidden = t !== state.tab;
+    });
+    $('#res-work').hidden = state.tab !== 'work';
+    $('#res-region').hidden = state.tab !== 'region';
+    $('#res-vol').hidden = state.tab !== 'vol';
+    $('#res-dep').hidden = state.tab !== 'vol';
+  }
+
+  /* ---------- 직장 렌더 ---------- */
+  function renderWork(r) {
+    var R = r.rules;
+    $('#workNote').textContent = R.label + ' 요율 · 건강보험료 ' + (R.healthRate * 100).toFixed(2) + '% · 장기요양 ' + (R.ltcRatio * 100).toFixed(2) + '%';
+    $('#workAmount').textContent = hiFmtWon(r.empMonthly);
+    $('#workSub').innerHTML = '본인 건강보험료 <b>' + hiFmtWon(r.empHealth) + '</b> + 장기요양 <b>' + hiFmtWon(r.empLtc) + '</b> · 회사도 같은 금액을 부담해 월 총액 <b>' + hiFmtWon(r.totalMonthly) + '</b>';
+    $('#kpiWHealth').textContent = hiFmtWon(r.empHealth);
+    $('#kpiWLtc').textContent = hiFmtWon(r.empLtc);
+    $('#kpiWEmpHealth').textContent = hiFmtWon(r.employerHealth);
+    $('#kpiWEmpLtc').textContent = hiFmtWon(r.employerLtc);
+    $('#kpiWMonthly').textContent = hiFmtWon(r.empMonthly);
+    $('#kpiWTotal').textContent = hiFmtWon(r.totalMonthly);
+    $('#kpiWAnnual').textContent = hiFmtWon(r.annualEmployee);
+    $('#kpiWExtra').textContent = hiFmtWon(r.extraMonthly);
+
+    var warns = [];
+    if (r.monthlyPay <= 0) warns.push({ kind: '', text: '보수월액을 입력해 주세요.' });
+    if (r.capState === 'max') warns.push({ kind: '', text: '본인부담 건강보험료가 상한(월 4,591,740원)에 걸렸습니다.' });
+    if (r.capState === 'min') warns.push({ kind: '', text: '본인부담 건강보험료는 하한(월 10,080원) 이상으로 부과됩니다.' });
+    if (r.extraMonthly > 0) warns.push({ kind: ' info', text: '보수 외 소득 초과분(' + hiCommify(r.extraExcess) + '원)에 대한 추가 보험료 월 ' + hiFmtWon(r.extraMonthly) + '은 본인 전액 부담입니다. 공단 기준 다음 해 11월분부터 부과·정산됩니다.' });
+    $('#workWarn').innerHTML = warns.map(function (w) {
+      return '<div class="alert' + w.kind + '">' + w.text + '</div>';
+    }).join('');
+
+    var rows = '';
+    rows += kv('보수월액', hiFmtWon(r.monthlyPay));
+    rows += kv('건강보험료율 (본인 50%)', (R.healthRate * 100).toFixed(2) + '% × 50% = ' + (R.healthRate * 50).toFixed(3) + '%');
+    rows += kv('본인 건강보험료 (원 단위 절사)', hiFmtWon(r.empHealth), true);
+    rows += kv('본인 장기요양보험료 (건강보험료 × ' + (R.ltcRatio * 100).toFixed(2) + '%)', hiFmtWon(r.empLtc), true);
+    rows += kv('본인 월 합계', hiFmtWon(r.empMonthly), true);
+    rows += kv('회사 건강보험료 + 장기요양보험료', hiFmtWon(r.employerHealth) + ' + ' + hiFmtWon(r.employerLtc));
+    rows += kv('월 총액 (본인 + 회사)', hiFmtWon(r.totalMonthly), true);
+    rows += kv('연간 본인 부담 (×12)', hiFmtWon(r.annualEmployee), true);
+    if (r.extraAnnual > 0) {
+      rows += kv('보수 외 소득 (' + (r.extraType === 'half' ? '근로·연금 50% 반영' : '사업·금융·임대 100% 반영') + ')', hiFmtWon(r.extraEvaluated));
+      rows += kv('2,000만 원 초과분', hiFmtWon(r.extraExcess));
+      rows += kv('보수 외 소득월액보험료 (건강보험)', hiFmtWon(r.extraHealth));
+      rows += kv('보수 외 장기요양보험료', hiFmtWon(r.extraLtc));
+      rows += kv('보수 외 추가 월 합계', hiFmtWon(r.extraMonthly), true);
+      rows += kv('보수 외 포함 월 합계 (본인)', hiFmtWon(r.grandMonthly), true);
+    }
+    $('#workRows').innerHTML = rows;
+
+    return { label: '본인부담 월 합계', amount: hiFmtWon(r.empMonthly) };
+  }
+
+  /* ---------- 지역 렌더 ---------- */
+  function renderRegion(r) {
+    var R = r.rules;
+    $('#regionNote').textContent = R.label + ' 요율 · 점수당 ' + R.pointValue + '원';
+    $('#regionAmount').textContent = hiFmtWon(r.monthly);
+    $('#regionSub').innerHTML = '건강보험료 <b>' + hiFmtWon(r.health) + '</b> + 장기요양 <b>' + hiFmtWon(r.ltc) + '</b> · 연간 <b>' + hiFmtWon(r.annual) + '</b>';
+    $('#kpiRIncome').textContent = hiFmtWon(r.incomeHealth);
+    $('#kpiRProperty').textContent = hiFmtWon(r.propertyHealth);
+    $('#kpiRHealth').textContent = hiFmtWon(r.health);
+    $('#kpiRLtc').textContent = hiFmtWon(r.ltc);
+    $('#kpiRMonthly').textContent = hiFmtWon(r.monthly);
+    $('#kpiRAnnual').textContent = hiFmtWon(r.annual);
+    $('#kpiRGrade').textContent = r.grade > 0 ? r.grade + '등급 · ' + hiCommify(r.points) + '점' : '0점 (공제 이하)';
+    $('#kpiRDeducted').textContent = hiFmtWon(r.propertyDeducted);
+
+    var warns = [];
+    if (r.floorApplied) warns.push('소득월액이 28만 원(연 336만 원) 이하라 소득보험료 하한 20,160원을 적용했습니다.');
+    if (r.propertyTaxBase > 0 && r.propertyHealth === 0 && r.propertyDeducted === 0) warns.push('재산 과세표준이 1억 원 공제 이하라 재산보험료는 0원입니다.');
+    if (r.capState === 'max') warns.push('지역가입자 월 보험료 상한(4,591,740원)을 적용했습니다.');
+    $('#regionWarn').innerHTML = warns.map(function (w) { return '<div class="alert info">' + w + '</div>'; }).join('');
+
+    var rows = '';
+    rows += kv('연간 소득금액', hiFmtWon(r.annualIncome));
+    rows += kv('소득월액 (연 소득 ÷ 12)', hiFmtWon(r.monthlyIncome));
+    rows += kv('적용 소득월액 (하한 28만 원·하한 보험료 20,160원)', hiFmtWon(r.incomeHealth) + ' (소득분)', true);
+    rows += kv('재산세 과세표준 합계', hiFmtWon(r.propertyTaxBase));
+    rows += kv('재산 기본공제', '− ' + hiFmtWon(R.propertyDeduct));
+    rows += kv('공제 후 재산금액', hiFmtWon(r.propertyDeducted));
+    rows += kv('재산등급 · 점수', r.grade > 0 ? r.grade + '등급 · ' + hiCommify(r.points) + '점' : '0점');
+    rows += kv('재산분 건강보험료 (점수 × ' + R.pointValue + '원)', hiFmtWon(r.propertyHealth));
+    rows += kv('건강보험료 합계 (상한 4,591,740원)', hiFmtWon(r.health), true);
+    rows += kv('장기요양보험료 (건강보험료 × ' + (R.ltcRatio * 100).toFixed(2) + '%)', hiFmtWon(r.ltc), true);
+    rows += kv('월 합계', hiFmtWon(r.monthly), true);
+    rows += kv('연간 합계 (×12)', hiFmtWon(r.annual), true);
+    $('#regionRows').innerHTML = rows;
+
+    return { label: '지역 월 예상 보험료', amount: hiFmtWon(r.monthly) };
+  }
+
+  /* ---------- 임의계속 렌더 ---------- */
+  function renderVol(r) {
+    var R = r.rules;
+    $('#volNote').textContent = R.label + ' 요율 · ' + r.months + '개월 비교';
+    var vol = r.voluntary, reg = r.regional;
+    if (r.cheaper === 'voluntary') {
+      $('#volAmount').textContent = '임의계속가입이 월 ' + hiFmtWon(r.absDiffMonthly) + ' 저렴';
+    } else if (r.cheaper === 'regional') {
+      $('#volAmount').textContent = '지역가입이 월 ' + hiFmtWon(r.absDiffMonthly) + ' 저렴';
+    } else {
+      $('#volAmount').textContent = '두 방식이 같은 금액';
+    }
+    $('#volSub').innerHTML = r.months + '개월 누적 차이 <b>' + hiFmtWon(r.absDiff36) + '</b> · 임의계속 월 <b>' + hiFmtWon(vol.monthly) + '</b> vs 지역가입 월 <b>' + hiFmtWon(reg.monthly) + '</b>';
+
+    $('#kpiVVol').textContent = hiFmtWon(vol.monthly);
+    $('#kpiVReg').textContent = hiFmtWon(reg.monthly);
+    $('#kpiVVol36').textContent = hiFmtWon(vol.total36);
+    $('#kpiVReg36').textContent = hiFmtWon(reg.monthly * r.months);
+    $('#kpiVDiff').textContent = (r.diffMonthly <= 0 ? '−' : '+') + hiFmtWon(r.absDiffMonthly);
+    $('#kpiVDiff36').textContent = (r.diff36 <= 0 ? '−' : '+') + hiFmtWon(r.absDiff36);
+
+    var cmp = '';
+    cmp += '<div class="cmp-row' + (r.cheaper === 'voluntary' ? ' active' : '') + '"><span class="cmp-k"><i class="cmp-dot vol"></i>임의계속가입 (50% 경감) 월 합계</span><span class="cmp-v">' + hiFmtWon(vol.monthly) + '</span></div>';
+    cmp += '<div class="cmp-row' + (r.cheaper === 'regional' ? ' active' : '') + '"><span class="cmp-k"><i class="cmp-dot reg"></i>지역가입 전환 월 합계</span><span class="cmp-v">' + hiFmtWon(reg.monthly) + '</span></div>';
+    cmp += '<div class="cmp-row total"><span class="cmp-k">' + r.months + '개월 누적 차이 (' + (r.cheaper === 'voluntary' ? '임의계속이 유리' : r.cheaper === 'regional' ? '지역이 유리' : '동일') + ')</span><span class="cmp-v">' + (r.diff36 <= 0 ? '−' : '+') + hiFmtWon(r.absDiff36) + '</span></div>';
+    $('#volCompare').innerHTML = cmp;
+
+    var warns = [];
+    if (r.avgPay <= 0) warns.push('퇴직 전 12개월 평균 보수월액을 입력해 주세요.');
+    if (vol.capState === 'max') warns.push('임의계속 보험료가 상한(본인 4,591,740원)에 걸렸습니다.');
+    if (r.postIncome > R.extraIncomeThreshold) warns.push('퇴직 후 소득이 연 2,000만 원을 넘어 임의계속에도 보수 외 소득 보험료 월 ' + hiFmtWon(vol.extraMonthly) + '이 붙습니다.');
+    if (r.cheaper === 'regional' && r.postIncome === 0 && r.postProperty === 0) warns.push('퇴직 후 소득·재산이 적으면 지역가입이 유리합니다. 다만 재직 중 피부양자(가족 직장)로 등록 가능한지도 함께 확인하세요.');
+    $('#volWarn').innerHTML = warns.map(function (w) { return '<div class="alert info">' + w + '</div>'; }).join('');
+
+    var rows = '';
+    rows += kv('퇴직 전 12개월 평균 보수월액', hiFmtWon(r.avgPay));
+    rows += kv('건강보험료 (보수월액 × ' + (R.healthRate * 100).toFixed(2) + '% × 50% 경감)', hiFmtWon(vol.health), true);
+    rows += kv('장기요양보험료 (× ' + (R.ltcRatio * 100).toFixed(2) + '%)', hiFmtWon(vol.ltc), true);
+    rows += kv('보수 외 소득 (연 2,000만 원 초과분)', hiFmtWon(r.postIncome) + ' → 월 ' + hiFmtWon(vol.extraMonthly));
+    rows += kv('임의계속 월 합계', hiFmtWon(vol.monthly), true);
+    rows += kv('임의계속 ' + r.months + '개월 누적', hiFmtWon(vol.total36), true);
+    rows += kv('지역 소득분 건강보험료', hiFmtWon(reg.incomeHealth));
+    rows += kv('지역 재산분 건강보험료 (' + (reg.grade > 0 ? reg.grade + '등급 ' + hiCommify(reg.points) + '점' : '0점') + ')', hiFmtWon(reg.propertyHealth));
+    rows += kv('지역 장기요양보험료', hiFmtWon(reg.ltc));
+    rows += kv('지역 월 합계', hiFmtWon(reg.monthly), true);
+    rows += kv('지역 ' + r.months + '개월 누적', hiFmtWon(reg.monthly * r.months), true);
+    $('#volRows').innerHTML = rows;
+
+    $('#volRuleBox').innerHTML =
+      '<div class="alert info">자격: 퇴직 전 18개월 중 직장가입 기간이 통산 1년 이상 · 기간: 퇴직 다음 날부터 최대 ' + r.months + '개월 · 신청: 최초 지역보험료 고지서 납부기한 + 2개월 이내</div>';
+
+    return { label: '임의계속 vs 지역 월 차이', amount: hiFmtWon(r.absDiffMonthly) };
+  }
+
+  /* ---------- 피부양자 렌더 ---------- */
+  function renderDep(d) {
+    var badge = $('#depBadge'), amount = $('#depAmount');
+    badge.className = 'res-badge' + (d.eligible ? ' good' : ' bad');
+    amount.className = 'res-amount' + (d.eligible ? ' good' : ' bad');
+    badge.textContent = d.eligible ? '요건 충족 가능' : '탈락 위험';
+    amount.textContent = d.eligible ? '피부양자 유지 가능' : '피부양자 자격 탈락 위험';
+    $('#depSub').innerHTML = d.eligible
+      ? '입력값 기준으로 <b>소득·사업소득·재산 요건</b>을 모두 충족합니다. 최종 자격은 공단의 소득 정산·자격 확인에 따릅니다.'
+      : '충족하지 못한 요건: <b>' + d.reasons.join(' / ') + '</b>';
+
+    var html = '';
+    d.items.forEach(function (it) {
+      html += '<li class="chk ' + (it.ok ? 'ok' : 'fail') + '"><span class="mk" aria-hidden="true">' + (it.ok ? '✓' : '✕') + '</span><span class="ct"><b>' + it.label + ' — ' + (it.ok ? '충족' : '미충족') + '</b><span>' + it.detail + '</span></span></li>';
+    });
+    $('#depList').innerHTML = html;
+
+    var warns = [];
+    if (d.eligible && d.propertyTaxBase > HI_DEPENDENT_LIMITS.propertyLimit) warns.push('재산이 5억 4천만 원을 넘어 연 소득 1,000만 원 이하 조건까지 함께 충족해야 합니다.');
+    if (d.eligible && d.hasBizReg) warns.push('사업자등록이 있어도 사업소득이 0원이면 사업소득 요건은 통과입니다. 주택임대소득이 없는지 확인하세요.');
+    warns.push('기혼자는 부부 모두 요건을 충족해야 하며, 배우자·직계존속·직계비속 등 부양요건도 함께 심사합니다.');
+    $('#depWarn').innerHTML = warns.map(function (w) { return '<div class="alert info">' + w + '</div>'; }).join('');
+    return null;
+  }
+
+  /* ---------- 등급표 렌더 ---------- */
+  function renderGradeTable() {
+    var body = $('#gradeTableBody');
+    if (!body) return;
+    var html = '';
+    for (var i = 0; i < HI_PROPERTY_GRADES.length; i++) {
+      var up = HI_PROPERTY_GRADES[i][0], pts = HI_PROPERTY_GRADES[i][1];
+      var low = i === 0 ? 0 : HI_PROPERTY_GRADES[i - 1][0];
+      var range = i === 0 ? ('0 초과 ~ ' + hiCommify(up) + ' 이하')
+        : (i === HI_PROPERTY_GRADES.length - 1 ? (hiCommify(low) + ' 초과') : (hiCommify(low) + ' 초과 ~ ' + hiCommify(up) + ' 이하'));
+      html += '<tr><td>' + (i + 1) + '등급</td><td>' + range + '</td><td>' + hiCommify(pts) + '</td><td>' + hiCommify(hiFloor10(pts * 211.5)) + '</td></tr>';
+    }
+    body.innerHTML = html;
+  }
+
+  /* ---------- 전체 갱신 ---------- */
+  var mobileInfo = { label: '본인부담 월 합계', amount: '0원' };
+  function refresh(rewriteInputs) {
+    if (rewriteInputs) renderInputValues();
+    renderTabs();
+
+    var yr = state.year;
+    var work = calcWorkplace({ year: yr, monthlyPay: state.monthlyPay, extraAnnual: state.extraAnnual, extraType: state.extraType });
+    var region = calcRegional({ year: yr, annualIncome: state.annualIncome, propertyTaxBase: state.propertyTaxBase });
+    var vol = calcVoluntary({ year: yr, avgPay: state.avgPay, postIncome: state.postIncome, postProperty: state.postProperty });
+    var dep = checkDependent({ income: state.depIncome, bizIncome: state.depBizIncome, hasBizReg: state.hasBizReg, rental: state.rental, propertyTaxBase: state.depProperty });
+
+    var wInfo = renderWork(work);
+    var rInfo = renderRegion(region);
+    var vInfo = renderVol(vol);
+    renderDep(dep);
+
+    if (state.tab === 'work') mobileInfo = wInfo;
+    else if (state.tab === 'region') mobileInfo = rInfo;
+    else mobileInfo = vInfo;
+    $('#mobileLabel').textContent = mobileInfo.label;
+    $('#mobileAmount').textContent = mobileInfo.amount;
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function onFieldInput(el) {
+    var field = el.getAttribute('data-field');
+    state[field] = num(el.value);
+    refresh(false);
+  }
+  $$('[data-field]').forEach(function (el) {
+    el.addEventListener('input', function () { onFieldInput(el); });
+    el.addEventListener('blur', function () {
+      state[el.getAttribute('data-field')] = num(el.value);
+      el.value = hiCommify(state[el.getAttribute('data-field')]);
+    });
+  });
+  $$('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.tab = b.getAttribute('data-tab');
+      refresh(false);
+    });
+  });
+  $$('[data-year]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.year = b.getAttribute('data-year');
+      refresh(false);
+    });
+  });
+  $$('[data-extratype]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.extraType = b.getAttribute('data-extratype');
+      refresh(false);
+    });
+  });
+  $$('[data-bizreg]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.hasBizReg = b.getAttribute('data-bizreg') === '1';
+      refresh(false);
+    });
+  });
+  $$('[data-rental]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.rental = b.getAttribute('data-rental') === '1';
+      refresh(false);
+    });
+  });
+  $$('[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = PRESETS[b.getAttribute('data-preset')];
+      if (!p) return;
+      for (var k in p) state[k] = p[k];
+      refresh(true);
+    });
+  });
+  var resetBtn = $('#resetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', function () { copyDefaults(); refresh(true); });
+  var printBtn = $('#printBtn');
+  if (printBtn) printBtn.addEventListener('click', function () { if (window.print) window.print(); });
+
+  /* 테마 */
+  var btn = $('#themeToggle');
+  function applyTheme(t) {
+    if (t === 'dark') { root.setAttribute('data-theme', 'dark'); btn.textContent = '☀️'; }
+    else { root.removeAttribute('data-theme'); btn.textContent = '🌙'; }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!saved) saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  applyTheme(saved);
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+
+  renderGradeTable();
+  refresh(true);
+})();
+</script>
+</body>
+</html>

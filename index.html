@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmartLedger Tools — 무료 생활 금융 계산기 모음</title>
-<meta name="description" content="연말정산 환급액 계산기, 투자·배당 복리 계산기, 4대보험·실수령액, 프리랜서 세금 등 생활 속 돈 계산을 1분 안에 끝내는 무료 웹툴 모음. 회원가입 없이 브라우저에서만 계산합니다.">
+<meta name="description" content="연말정산 환급액 계산기, 투자·배당 복리 계산기, 건강보험료(직장·지역·피부양자) 계산기, 프리랜서 3.3%·종합소득세 환급 계산기 등 생활 속 돈 계산을 1분 안에 끝내는 무료 웹툴 모음. 회원가입 없이 브라우저에서만 계산합니다.">
 <link rel="canonical" href="https://smartledger-tools.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SmartLedger Tools">
 <meta property="og:title" content="SmartLedger Tools — 무료 생활 금융 계산기 모음">
-<meta property="og:description" content="연말정산 환급액부터 투자·배당 복리·4대보험·실수령액까지, 1분이면 끝나는 무료 계산기. 입력한 정보는 서버로 전송되지 않습니다.">
+<meta property="og:description" content="연말정산 환급액부터 투자·배당 복리, 건강보험료(직장·지역·임의계속·피부양자), 프리랜서 3.3%·종합소득세 환급까지, 1분이면 끝나는 무료 계산기. 입력한 정보는 서버로 전송되지 않습니다.">
 <meta property="og:url" content="https://smartledger-tools.github.io/">
 <meta property="og:image" content="https://smartledger-tools.github.io/assets/og-image.png">
 <meta property="og:locale" content="ko_KR">
@@ -43,6 +43,18 @@
           "position": 2,
           "name": "2026년 귀속 연말정산 환급·공제 1분 계산기",
           "url": "https://smartledger-tools.github.io/yearend-tax-2026/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2026·2027 건강보험료 계산기 (직장·지역·임의계속·피부양자)",
+          "url": "https://smartledger-tools.github.io/health-insurance-calc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "프리랜서 3.3% 원천징수·종합소득세 환급 계산기",
+          "url": "https://smartledger-tools.github.io/freelancer-tax-calc/"
         }
       ]
     }
@@ -125,6 +137,8 @@ footer.site a{color:var(--muted)}
     <nav class="top" aria-label="주요 메뉴">
       <a href="./compound-calc/">복리 계산기</a>
       <a href="./yearend-tax-2026/">연말정산 계산기</a>
+      <a class="hide-sm" href="./health-insurance-calc/">건강보험료</a>
+      <a class="hide-sm" href="./freelancer-tax-calc/">프리랜서 세금</a>
       <a class="hide-sm" href="./privacy.html">개인정보처리방침</a>
       <button type="button" id="themeToggle" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">🌙</button>
     </nav>
@@ -135,7 +149,7 @@ footer.site a{color:var(--muted)}
   <div class="hero wrap">
     <span class="eyebrow">무료 · 회원가입 없음 · 브라우저에서만 계산</span>
     <h1>돈 계산, <em>1분</em>이면 끝납니다.</h1>
-    <p class="lede">연말정산 환급액부터 투자·배당 복리, 4대보험·실수령액, 프리랜서 세금까지. 광고성 팝업 없이 필요한 숫자만 바로 계산해 주는 생활 금융 계산기 모음입니다.</p>
+    <p class="lede">연말정산 환급액부터 투자·배당 복리, 건강보험료(직장·지역·임의계속·피부양자), 프리랜서 3.3% 원천징수·종합소득세 환급까지. 광고성 팝업 없이 필요한 숫자만 바로 계산해 주는 생활 금융 계산기 모음입니다.</p>
     <ul class="hero-points">
       <li><b>입력값 서버 전송 없음</b> — 모든 계산은 이용자 브라우저 안에서</li>
       <li><b>회원가입·앱 설치 없음</b></li>
@@ -145,13 +159,13 @@ footer.site a{color:var(--muted)}
 
   <section class="wrap" aria-labelledby="tools-title">
     <h2 id="tools-title">계산기</h2>
-    <p class="sub">지금 바로 쓸 수 있는 도구와, 곧 문을 열 도구들입니다.</p>
+    <p class="sub">지금 바로 쓸 수 있는 무료 계산기 4종입니다. 모두 회원가입 없이 브라우저에서만 계산합니다.</p>
     <div class="tools">
       <a class="tool" href="./compound-calc/">
         <span class="ic" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
         </span>
-        <div class="chips"><span class="chip new">NEW</span><span class="chip good">DRIP·세금 비교</span></div>
+        <div class="chips"><span class="chip good">DRIP·세금 비교</span></div>
         <h3>투자·배당 복리 계산기 (DRIP·세금 비교)</h3>
         <p>초기 투자금과 월 적립금, 연 수익률·배당 수익률, 투자 기간을 넣으면 배당 재투자와 비과세(ISA·연금) vs 일반과세(15.4%)를 반영한 세후 자산을 연도별 차트로 보여 드립니다.</p>
         <span class="go">계산해 보기 →</span>
@@ -167,25 +181,25 @@ footer.site a{color:var(--muted)}
         <span class="go">계산해 보기 →</span>
       </a>
 
-      <div class="tool soon" aria-disabled="true">
+      <a class="tool" href="./health-insurance-calc/">
         <span class="ic" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8c0-2 1.5-3 3.5-3S12 6 12 8s-1.5 3-3.5 3S5 12 5 14s1.5 4 3.5 4 3.5-2 3.5-4M19 8c0 2-1.5 3-3.5 3"/></svg>
         </span>
-        <div class="chips"><span class="chip">준비 중</span></div>
-        <h3>4대보험·실수령액 계산기</h3>
-        <p>연봉을 넣으면 국민연금·건강보험·장기요양·고용보험과 소득세를 반영한 월 실수령액을 계산합니다.</p>
-        <span class="go">곧 공개됩니다</span>
-      </div>
+        <div class="chips"><span class="chip new">NEW</span><span class="chip good">2026·2027 요율</span><span class="chip">피부양자 체크</span></div>
+        <h3>2026·2027 건강보험료 계산기 (직장·지역·임의계속·피부양자)</h3>
+        <p>월급·소득·재산 과세표준을 넣으면 직장가입자 본인·회사부담 보험료, 지역가입자 소득·재산 보험료, 퇴직 후 임의계속가입 비교와 피부양자 자격 체크까지 한 화면에서 계산합니다.</p>
+        <span class="go">계산해 보기 →</span>
+      </a>
 
-      <div class="tool soon" aria-disabled="true">
+      <a class="tool" href="./freelancer-tax-calc/">
         <span class="ic" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         </span>
-        <div class="chips"><span class="chip">준비 중</span></div>
-        <h3>프리랜서 3.3%·종합소득세 계산기</h3>
-        <p>사업소득 총수입과 필요경비를 넣어 종합소득세와 5월 추가 납부·환급액을 미리 가늠합니다.</p>
-        <span class="go">곧 공개됩니다</span>
-      </div>
+        <div class="chips"><span class="chip new">NEW</span><span class="chip good">2026년 귀속</span><span class="chip">단순경비율</span></div>
+        <h3>프리랜서 3.3% 원천징수·종합소득세 환급 계산기</h3>
+        <p>연 수입과 업종만 넣으면 단순경비율·기본공제·국민연금·건강보험료 공제를 반영해 2027년 5월 환급 또는 추가납부액, 실효세율, 월평균 실수령액을 계산합니다.</p>
+        <span class="go">계산해 보기 →</span>
+      </a>
     </div>
   </section>
 
@@ -216,6 +230,8 @@ footer.site a{color:var(--muted)}
       <a href="./">홈</a>
       <a href="./compound-calc/">복리 계산기</a>
       <a href="./yearend-tax-2026/">연말정산 계산기</a>
+      <a href="./health-insurance-calc/">건강보험료 계산기</a>
+      <a href="./freelancer-tax-calc/">프리랜서 세금 계산기</a>
       <a href="./privacy.html">개인정보처리방침</a>
     </nav>
   </div>

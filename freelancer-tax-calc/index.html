@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프리랜서 3.3% 원천징수·종합소득세 환급 계산기 (2026년 귀속·2027년 5월 신고) | SmartLedger Tools</title>
+<meta name="description" content="2026년 귀속(2027년 5월 신고) 종합소득세율 8구간 6%~45%·지방소득세 10%·단순경비율(IT·디자인·강사·유튜버·배달)·기본공제·국민연금·건강보험료 공제를 반영해 프리랜서 3.3% 원천징수 환급 또는 추가납부액, 실효세율, 월평균 실수령액을 계산합니다. 무료·회원가입 없음·브라우저에서만 계산.">
+<meta name="keywords" content="프리랜서 종합소득세 계산기, 3.3% 원천징수, 2026년 귀속 종합소득세, 2027년 5월 종합소득세 신고, 단순경비율, 필요경비, 종합소득세 환급, 추가납부, 종합소득세율 6% 45%, 실효세율, 월 실수령액">
+<link rel="canonical" href="https://smartledger-tools.github.io/freelancer-tax-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartLedger Tools">
+<meta property="og:title" content="프리랜서 3.3% 원천징수·종합소득세 환급 계산기 (2026년 귀속)">
+<meta property="og:description" content="연 수입과 업종만 넣으면 단순경비율·기본공제·국민연금·건강보험료 공제를 반영해 2027년 5월 종합소득세 환급 또는 추가납부액을 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://smartledger-tools.github.io/freelancer-tax-calc/">
+<meta property="og:image" content="https://smartledger-tools.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="프리랜서 3.3% 원천징수·종합소득세 환급 계산기 (2026년 귀속)">
+<meta name="twitter:description" content="단순경비율·기본공제·국민연금·건강보험료 공제 반영, 2027년 5월 환급·추가납부액과 월 실수령액을 무료로 계산.">
+<meta name="twitter:image" content="https://smartledger-tools.github.io/assets/og-image.png">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M20 42l8-20 8 20M20 42l8-20 8 20' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40 26h6M43 26v16' stroke='%23bfdbfe' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://smartledger-tools.github.io/freelancer-tax-calc/#app",
+      "name": "프리랜서 3.3% 원천징수·종합소득세 환급 계산기 (2026년 귀속)",
+      "url": "https://smartledger-tools.github.io/freelancer-tax-calc/",
+      "description": "2026년 귀속(2027년 5월 신고) 종합소득세율 6%~45% 8구간, 지방소득세 10%, 단순경비율(IT·디자인·강사·유튜버·배달 등), 기본공제, 국민연금·건강보험료 공제를 반영해 프리랜서 3.3% 원천징수 환급·추가납부액과 월평균 실수령액을 계산하는 무료 웹 계산기.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser (iOS, Android, Windows, macOS)",
+      "browserRequirements": "JavaScript enabled",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "세전 계약금액 또는 실수령액 역산 입력",
+        "3.3% 사업소득 원천징수 자동·직접 입력",
+        "업종별 단순경비율 프리셋(IT·개발, 소프트웨어, 디자인, 강사, 유튜버, 배달, 작가)과 직접 필요경비",
+        "인적공제(본인+추가 부양가족)와 국민연금·건강보험료 소득공제 추정",
+        "2026년 귀속 종합소득세 8구간 누진세율·지방소득세 계산",
+        "환급 또는 추가납부 예상액, 실효세율, 월평균 실수령액, 구간별 세율 차트"
+      ],
+      "publisher": { "@type": "Organization", "name": "SmartLedger Tools", "url": "https://smartledger-tools.github.io/" },
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://smartledger-tools.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "프리랜서 세금 계산기", "item": "https://smartledger-tools.github.io/freelancer-tax-calc/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "프리랜서 3.3% 원천징수는 무엇이고 왜 5월에 다시 정산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "프리랜서가 받는 인적용역 사업소득에는 지급할 때 소득세 3%와 지방소득세 0.3%, 합계 3.3%가 원천징수됩니다. 이는 미리 내는 세금(예납)이므로, 이듬해 5월에 1년치 수입에서 필요경비와 소득공제를 빼고 종합소득세를 확정 계산해 기납부한 3.3%와 비교합니다. 낸 세금이 더 많으면 환급, 적으면 추가납부합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 귀속 종합소득세는 언제 신고하고 환급금은 언제 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년에 번 소득은 2027년 5월 1일부터 5월 31일까지 홈택스에서 확정신고·납부합니다. 성실신고확인대상자는 6월 30일까지입니다. 환급금은 신고 후 국세청 확인을 거쳐 통상 1~2개월 안에 지급됩니다. 신고 기간과 환급 시기는 국세청 공지에 따라 달라질 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "단순경비율과 직접 필요경비 중 무엇을 입력해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "장부를 갖추지 않아 추계신고를 하면 업종별 단순경비율로 필요경비를 인정받습니다(인적용역 940***는 수입 4,000만 원까지 기본율, 초과분은 낮은 초과율). 실제 영수증·카드 내역 등 필요경비를 증빙할 수 있으면 '직접 필요경비'로 실제 금액을 넣어 비교해 보세요. 직전 연도 수입이 업종 기준(인적용역 3,600만 원, 서비스업 2,400만 원)을 넘으면 단순경비율을 쓰지 못하고 기준경비율 대상이 될 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "국민연금과 건강보험료는 종합소득세에서 공제되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지역가입자로 낸 국민연금보험료는 전액 연금보험료공제로 소득공제되고, 지역가입자 건강보험료(본인 부담분)는 특별소득공제 대상입니다. 이 계산기는 국민연금 9.5%(2026년, 기준소득월액 41만~659만 원)와 지역가입 건강보험료(소득월액 × 7.19%, 장기요양 포함, 재산 0 가정)를 자동 추정하며, 직접 입력하거나 반영하지 않을 수도 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산한 환급액이 실제와 다른 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 사업소득 하나만 있는 프리랜서를 가정하고 기본공제·국민연금·건강보험료 공제만 반영한 모의 계산입니다. 자녀·연금계좌·의료비·월세 등 세액공제, 노란우산·주택자금 등 기타 소득공제, 기준경비율·복식부기, 재산 반영 건강보험료, 근로소득 합산, 감면·가산세, 중간예납은 반영하지 않아 실제와 차이가 날 수 있습니다. 홈택스 신고도움 서비스로 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 수입·경비 정보가 저장되거나 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 이용자 브라우저 안에서만 이뤄지며 서버로 전송되거나 저장되지 않습니다. 화면에 입력한 금액도 브라우저 메모리에서만 쓰이고 창을 닫으면 사라집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --surface-2:#f8fafc; --text:#0f172a; --muted:#64748b;
+  --border:#e2e8f0; --accent:#2563eb; --accent-2:#1d4ed8; --accent-soft:#eff6ff; --accent-line:#bfdbfe;
+  --good:#059669; --good-soft:#ecfdf5; --warn:#b45309; --warn-soft:#fffbeb; --bad:#dc2626; --bad-soft:#fef2f2;
+  --shadow:0 12px 30px -14px rgba(15,23,42,.22); --radius:18px;
+  color-scheme: light;
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --surface:#111c30; --surface-2:#0f1829; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#22304a; --accent:#60a5fa; --accent-2:#93c5fd; --accent-soft:#15263f; --accent-line:#1e3a5f;
+  --good:#34d399; --good-soft:#10251f; --warn:#fbbf24; --warn-soft:#2a2110; --bad:#f87171; --bad-soft:#2b1515;
+  --shadow:0 14px 32px -16px rgba(0,0,0,.65);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s;padding-bottom:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-size:1.05rem}
+.brand:hover{text-decoration:none}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#1e40af);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.95rem;box-shadow:0 4px 10px -3px rgba(37,99,235,.55)}
+nav.top{display:flex;align-items:center;gap:4px}
+nav.top a,nav.top button{font-size:.88rem;color:var(--muted);background:transparent;border:0;padding:8px 10px;border-radius:10px;cursor:pointer;text-decoration:none}
+nav.top a:hover,nav.top button:hover{background:var(--surface);color:var(--text)}
+nav.top a[aria-current="page"]{color:var(--accent);font-weight:700}
+.intro{padding:30px 0 14px}
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(1.55rem,3.6vw,2.2rem);line-height:1.28;letter-spacing:-.03em;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);margin:0;max-width:800px;font-size:.98rem}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ghost-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.84rem;font-weight:600;padding:8px 12px;border-radius:10px;cursor:pointer}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+.top-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:20px;align-items:start;padding:14px 0 4px}
+.inputs-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.result-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 20px 18px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head h2{font-size:1.02rem;letter-spacing:-.01em;margin:0}
+.step{font-size:.74rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.field{padding:12px 0 14px;border-top:1px solid var(--border)}
+.field:first-of-type{border-top:0;padding-top:2px}
+.field:last-child{padding-bottom:2px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.field-top label,.lbl{font-weight:700;font-size:.93rem}
+.lbl small,label small{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:4px}
+.money-input{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:11px;padding:4px 10px 4px 4px;transition:border-color .15s}
+.money-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.money-input input{border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:1rem;text-align:right;width:160px;padding:5px 4px;outline:none;font-variant-numeric:tabular-nums}
+.money-input .unit-label{font-size:.82rem;color:var(--muted);min-width:26px;text-align:left}
+.hint{font-size:.8rem;color:var(--muted);margin:6px 0 0;line-height:1.55}
+.hint b{color:var(--text)}
+.hint.warn{color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.88rem;font-weight:700;padding:7px 14px;border-radius:10px;cursor:pointer;transition:all .12s}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chipbtn.preset{font-size:.8rem;font-weight:600;padding:6px 11px}
+.chipbtn.small{font-size:.82rem;padding:6px 11px}
+.result-card{position:sticky;top:78px;padding:22px 22px 20px;border-color:var(--accent-line)}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.res-badge{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.res-badge.good{background:var(--good-soft);color:var(--good)}
+.res-badge.bad{background:var(--bad-soft);color:var(--bad)}
+.res-note{font-size:.76rem;color:var(--muted)}
+.res-amount{font-size:clamp(1.7rem,4.2vw,2.35rem);font-weight:900;letter-spacing:-.035em;line-height:1.18;font-variant-numeric:tabular-nums;margin:4px 0 2px;color:var(--accent);word-break:keep-all}
+.res-amount.good{color:var(--good)}
+.res-amount.bad{color:var(--bad)}
+.res-sub{font-size:.85rem;color:var(--muted);margin-bottom:14px;line-height:1.55}
+.res-sub b{color:var(--text)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:9px 11px;min-width:0}
+.kpi span{display:block;font-size:.74rem;color:var(--muted);margin-bottom:1px}
+.kpi b{font-size:.94rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em;word-break:break-word}
+.kpi.wide{grid-column:1 / -1}
+.warnbox{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.warnbox .alert{font-size:.82rem;font-weight:600;padding:9px 11px;border-radius:11px;background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 25%,transparent)}
+.warnbox .alert.info{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.warnbox .alert.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.insights{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.insights li{border-radius:13px;padding:11px 12px 11px 40px;position:relative;font-size:.86rem;line-height:1.5;background:var(--surface-2);border:1px solid var(--border)}
+.insights li::before{position:absolute;left:12px;top:11px;font-size:1rem;line-height:1.2}
+.insights li.good{background:var(--good-soft);border-color:transparent}
+.insights li.good::before{content:"💡"}
+.insights li.warn{background:var(--warn-soft);border-color:transparent}
+.insights li.warn::before{content:"⚠️"}
+.insights li.info::before{content:"ℹ️"}
+.insights li.ok::before{content:"✅"}
+.insights .it{font-weight:800;display:block;margin-bottom:2px;letter-spacing:-.01em}
+.insights .ib{color:var(--muted)}
+.insights li.good .ib,.insights li.warn .ib{color:inherit;opacity:.85}
+details.breakdown{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+details.breakdown summary{cursor:pointer;font-weight:800;font-size:.9rem;list-style:none;display:flex;align-items:center;justify-content:space-between;color:var(--accent)}
+details.breakdown summary::-webkit-details-marker{display:none}
+details.breakdown summary::after{content:"▾";font-size:.8rem;transition:transform .15s}
+details.breakdown[open] summary::after{transform:rotate(180deg)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:.84rem}
+.kv:last-child{border-bottom:0}
+.kv-k{color:var(--muted);flex:0 1 auto}
+.kv-v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.kv-v.strong{color:var(--accent)}
+.chart-card{margin-top:20px}
+.chart-card h2{font-size:1.02rem;margin:0 0 4px}
+.chart-card .sub{font-size:.82rem;color:var(--muted);margin:0 0 12px}
+.bracket-bar{display:flex;width:100%;height:26px;border-radius:9px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border)}
+.bracket-bar span{display:block;height:100%;min-width:0}
+.bracket-bar span.empty{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:10px 0 0;padding:0;font-size:.8rem;color:var(--muted)}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.table-scroll{overflow-x:auto;margin-top:12px}
+.year-table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+.year-table th,.year-table td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.year-table th{background:var(--surface-2);color:var(--muted);font-weight:700}
+.year-table th:first-child,.year-table td:first-child{text-align:left}
+.year-table tr.highlight td{background:var(--accent-soft);color:var(--accent);font-weight:800}
+.year-table td.zero{color:var(--muted);font-weight:400}
+.disclaimer{font-size:.76rem;color:var(--muted);line-height:1.55;margin:14px 0 0}
+.cta-line{margin:22px 0 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;border-color:var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
+.cta-line .cta-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0;flex:1 1 320px}
+.cta-line .cta-tag{font-size:.74rem;font-weight:800;color:var(--accent)}
+.cta-line p{margin:0;font-size:.88rem}
+.cta-line .cta-mini{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;padding:9px 15px;border-radius:11px;white-space:nowrap}
+.cta-line .cta-mini:hover{background:var(--accent-2);text-decoration:none}
+.cta-line .cta-note{flex-basis:100%;font-size:.76rem;color:var(--muted);margin:0 !important}
+.xlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 0}
+.xlink{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.xlink:hover{border-color:var(--accent);text-decoration:none}
+.xlink b{font-size:.92rem}
+.xlink span{font-size:.78rem;color:var(--muted)}
+.prose{margin:18px 0 0}
+.prose h2{font-size:1.18rem;letter-spacing:-.02em;margin:0 0 6px}
+.prose h2:not(:first-child){margin-top:26px}
+.prose .sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-list details{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:0}
+.faq-list summary{cursor:pointer;font-weight:700;font-size:.93rem;padding:13px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";color:var(--accent);font-weight:800}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list details p{margin:0 16px 14px;color:var(--muted);font-size:.88rem}
+.notes{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:18px 20px;font-size:.86rem;color:var(--muted)}
+.notes ul{margin:8px 0 0;padding-left:18px}
+.notes li{margin-bottom:5px}
+.notes b{color:var(--text)}
+.notes h3{font-size:.92rem;color:var(--text);margin:14px 0 4px}
+.notes h3:first-child{margin-top:0}
+.rate-table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
+.rate-table th,.rate-table td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left;font-variant-numeric:tabular-nums}
+.rate-table th{background:var(--surface-2);color:var(--muted);font-weight:700}
+footer.site{margin-top:30px;border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:.84rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer.site a{color:var(--muted)}
+.mobile-bar{display:none}
+@media (max-width:960px){
+  .top-grid{grid-template-columns:1fr}
+  .result-card{position:static}
+  .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1.5px solid var(--accent-line);border-radius:14px;padding:11px 16px;box-shadow:0 14px 30px -10px rgba(15,23,42,.4);font-size:.86rem;font-weight:700}
+  .mobile-bar b{font-size:1.02rem;color:var(--accent);font-variant-numeric:tabular-nums}
+  body{padding-bottom:76px}
+  .cta-line{flex-direction:column;align-items:stretch}
+  .cta-line .cta-mini{justify-content:center}
+}
+@media (max-width:640px){
+  .intro{padding:22px 0 10px}
+  nav.top a.hide-sm{display:none}
+  .money-input input{width:128px}
+  .card{padding:17px 16px 15px}
+  .result-card{padding:19px 17px 17px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi span{font-size:.7rem}
+  .kpi b{font-size:.88rem}
+  .year-table{font-size:.76rem}
+  .year-table th,.year-table td{padding:6px 5px}
+}
+@media print{
+  header.site, .toolbar, .mobile-bar, .cta-line, footer.site .wrap nav{display:none !important}
+  body{background:#fff;color:#000;padding-bottom:0}
+  .card{box-shadow:none;border-color:#cbd5e1}
+  .top-grid{display:block}
+  .result-card{position:static}
+  .result-col{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo" aria-hidden="true">₩</span>SmartLedger Tools</a>
+    <nav class="top" aria-label="주요 메뉴">
+      <a href="../">전체 계산기</a>
+      <a class="hide-sm" href="../privacy.html">개인정보처리방침</a>
+      <button type="button" id="themeToggle" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div class="crumb"><a href="../">홈</a> › 프리랜서 3.3%·종합소득세 계산기</div>
+    <span class="eyebrow">2026년 귀속 · 2027년 5월 신고 · 8구간 6~45%</span>
+    <h1>프리랜서 <em>3.3% 원천징수·종합소득세</em> 계산기</h1>
+    <p class="lede">매달 3.3%를 떼고 받는 프리랜서라면, 2027년 5월 종합소득세 신고 때 <b>환급</b>을 받을지 <b>추가납부</b>를 할지가 궁금합니다. 연 수입과 업종만 넣으면 단순경비율·기본공제·국민연금·건강보험료 공제를 반영해 환급·추가납부 예상액, 실효세율, 월평균 실수령액과 구간별 세율을 보여 드립니다. 모든 계산은 이 브라우저 안에서만 이뤄지며 입력값은 서버로 전송되지 않습니다.</p>
+    <div class="toolbar">
+      <span class="hint" style="margin:0">기준: 2026년 귀속 소득세법 · 2026년 국민연금·건강보험료 요율 · 2025년 귀속 단순경비율</span>
+      <div class="right">
+        <button type="button" class="ghost-btn" id="resetBtn">초기화</button>
+        <button type="button" class="ghost-btn" id="printBtn">결과 인쇄·PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-grid">
+    <!-- ===================== 입력 ===================== -->
+    <div class="inputs-col">
+
+      <section class="card" aria-labelledby="sec1">
+        <div class="card-head"><h2 id="sec1">1. 연간 수입</h2><span class="step">세전 또는 실수령</span></div>
+        <div class="field">
+          <div class="field-top"><span class="lbl">빠른 설정 <small>IT 프리랜서 예시로 채우기</small></span></div>
+          <div class="chips">
+            <button type="button" class="chipbtn preset" data-preset="ft-2400">연 2,400만 (IT)</button>
+            <button type="button" class="chipbtn preset" data-preset="ft-4800">연 4,800만 (IT)</button>
+            <button type="button" class="chipbtn preset" data-preset="ft-8000">연 8,000만 (IT)</button>
+            <button type="button" class="chipbtn preset" data-preset="ft-4800-direct">연 4,800만 · 직접경비 1,200만</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblInputMode">입력 방식</span></div>
+          <div class="chips" role="group" aria-labelledby="lblInputMode">
+            <button type="button" class="chipbtn" data-inputmode="gross" aria-pressed="true">세전 계약금액</button>
+            <button type="button" class="chipbtn" data-inputmode="net" aria-pressed="false">실수령액으로 입력(역산)</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label for="f-income" id="lblIncome">연간 총수입금액 (세전 계약금액)</label>
+            <div class="money-input">
+              <input id="f-income" data-field="income" type="text" inputmode="numeric" autocomplete="off" value="48,000,000">
+              <span class="unit-label">원</span>
+            </div>
+          </div>
+          <p class="hint" id="incomeHint">실수령액으로 입력하면 3.3% 원천징수 전 세전 금액을 <b>실수령액 ÷ 0.967</b>로 되돌려 계산합니다.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec2">
+        <div class="card-head"><h2 id="sec2">2. 필요경비 처리</h2><span class="step">단순경비율 또는 직접</span></div>
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblExpenseMode">경비처리 방식</span></div>
+          <div class="chips" role="group" aria-labelledby="lblExpenseMode">
+            <button type="button" class="chipbtn" data-expensemode="simple" aria-pressed="true">단순경비율 (업종 선택)</button>
+            <button type="button" class="chipbtn" data-expensemode="direct" aria-pressed="false">직접 필요경비 입력</button>
+          </div>
+        </div>
+        <div class="field" id="industryField">
+          <div class="field-top"><span class="lbl" id="lblIndustry">업종 <small>2025년 귀속 단순경비율</small></span></div>
+          <div class="chips" role="group" aria-labelledby="lblIndustry">
+            <button type="button" class="chipbtn small" data-industry="dev" aria-pressed="true">IT·개발</button>
+            <button type="button" class="chipbtn small" data-industry="sw" aria-pressed="false">소프트웨어</button>
+            <button type="button" class="chipbtn small" data-industry="design" aria-pressed="false">디자인</button>
+            <button type="button" class="chipbtn small" data-industry="teacher" aria-pressed="false">강사</button>
+            <button type="button" class="chipbtn small" data-industry="youtuber" aria-pressed="false">유튜버</button>
+            <button type="button" class="chipbtn small" data-industry="delivery" aria-pressed="false">배달</button>
+            <button type="button" class="chipbtn small" data-industry="writer" aria-pressed="false">작가</button>
+            <button type="button" class="chipbtn small" data-industry="advisor" aria-pressed="false">자문·강의</button>
+          </div>
+          <p class="hint" id="industryHint"></p>
+        </div>
+        <div class="field" id="directField" hidden>
+          <div class="field-top">
+            <label for="f-directExpense">직접 필요경비 <small>영수증·카드 등 증빙 금액</small></label>
+            <div class="money-input">
+              <input id="f-directExpense" data-field="directExpense" type="text" inputmode="numeric" autocomplete="off" value="0">
+              <span class="unit-label">원</span>
+            </div>
+          </div>
+          <p class="hint">실제로 쓴 사업용 비용(장비·소프트웨어·교육·회의비 등)을 입력하세요. 총수입을 넘지 않게 반영합니다. 업종이 목록에 없으면 실제 비용 또는 홈택스 경비율로 계산한 금액을 여기에 넣어 주세요.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec3">
+        <div class="card-head"><h2 id="sec3">3. 소득공제·기납부세액</h2><span class="step">공제·3.3%</span></div>
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblDependents">인적공제 <small>본인 + 추가 부양가족 (1인당 150만 원)</small></span></div>
+          <div class="chips" role="group" aria-labelledby="lblDependents">
+            <button type="button" class="chipbtn small" data-dependents="0" aria-pressed="true">본인만</button>
+            <button type="button" class="chipbtn small" data-dependents="1" aria-pressed="false">+1명</button>
+            <button type="button" class="chipbtn small" data-dependents="2" aria-pressed="false">+2명</button>
+            <button type="button" class="chipbtn small" data-dependents="3" aria-pressed="false">+3명</button>
+            <button type="button" class="chipbtn small" data-dependents="4" aria-pressed="false">+4명</button>
+            <button type="button" class="chipbtn small" data-dependents="5" aria-pressed="false">+5명</button>
+          </div>
+          <p class="hint">기본공제 1인당 150만 원. 배우자·직계존속·직계비속 등 요건을 충족하는 부양가족 수를 더하세요. 경로우대·장애인 등 추가공제는 반영하지 않습니다.</p>
+        </div>
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblSocialMode">국민연금·건강보험료 소득공제</span></div>
+          <div class="chips" role="group" aria-labelledby="lblSocialMode">
+            <button type="button" class="chipbtn" data-socialmode="auto" aria-pressed="true">자동 추정</button>
+            <button type="button" class="chipbtn" data-socialmode="manual" aria-pressed="false">직접 입력</button>
+            <button type="button" class="chipbtn" data-socialmode="off" aria-pressed="false">반영 안 함</button>
+          </div>
+          <p class="hint" id="socialHint"></p>
+        </div>
+        <div class="field" id="socialManualField" hidden>
+          <div class="field-top">
+            <label for="f-socialManual">연간 납부한 국민연금 + 건강보험료 <small>소득공제 합계</small></label>
+            <div class="money-input">
+              <input id="f-socialManual" data-field="socialManual" type="text" inputmode="numeric" autocomplete="off" value="0">
+              <span class="unit-label">원</span>
+            </div>
+          </div>
+          <p class="hint">국민연금 납부확인서와 건강보험료 납부확인서의 연간 본인 부담액을 더해 입력하세요.</p>
+        </div>
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblWithholdMode">기납부 3.3% 원천징수</span></div>
+          <div class="chips" role="group" aria-labelledby="lblWithholdMode">
+            <button type="button" class="chipbtn" data-withholdmode="auto" aria-pressed="true">자동 계산 (총수입 × 3.3%)</button>
+            <button type="button" class="chipbtn" data-withholdmode="manual" aria-pressed="false">직접 입력</button>
+          </div>
+          <p class="hint" id="withholdHint"></p>
+        </div>
+        <div class="field" id="withheldManualField" hidden>
+          <div class="field-top">
+            <label for="f-withheldManual">연간 기납부 세액 <small>원천징수·중간예납 합계</small></label>
+            <div class="money-input">
+              <input id="f-withheldManual" data-field="withheldManual" type="text" inputmode="numeric" autocomplete="off" value="0">
+              <span class="unit-label">원</span>
+            </div>
+          </div>
+          <p class="hint">지급명세서·원천징수영수증의 기납부 소득세 + 지방소득세와 중간예납 합계를 입력하세요.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== 결과 ===================== -->
+    <aside class="result-col" aria-label="계산 결과">
+      <section class="result-card card" aria-live="polite" id="resultCard">
+        <div class="res-head">
+          <span class="res-badge" id="resBadge">2027년 5월 종합소득세 정산</span>
+          <span class="res-note" id="resNote">2026년 귀속</span>
+        </div>
+        <div class="res-amount" id="resAmount">0원</div>
+        <div class="res-sub" id="resSub"></div>
+        <div class="kpis">
+          <div class="kpi"><span>총수입금액 (세전)</span><b id="kpiGross">–</b></div>
+          <div class="kpi"><span>필요경비</span><b id="kpiExpense">–</b></div>
+          <div class="kpi"><span>사업소득금액</span><b id="kpiBusiness">–</b></div>
+          <div class="kpi"><span>소득공제 합계</span><b id="kpiDeduction">–</b></div>
+          <div class="kpi"><span>과세표준</span><b id="kpiTaxBase">–</b></div>
+          <div class="kpi"><span>산출세액 (소득세)</span><b id="kpiIncomeTax">–</b></div>
+          <div class="kpi"><span>지방소득세 (10%)</span><b id="kpiLocalTax">–</b></div>
+          <div class="kpi"><span>결정세액 (소득세+지방)</span><b id="kpiDetermined">–</b></div>
+          <div class="kpi"><span>기납부세액 (3.3%)</span><b id="kpiWithheld">–</b></div>
+          <div class="kpi"><span>실효세율 (총수입 대비)</span><b id="kpiEffective">–</b></div>
+          <div class="kpi wide"><span>월평균 실수령액 (세후·4대보험 후)</span><b id="kpiMonthlyNet">–</b></div>
+        </div>
+        <div class="warnbox" id="warnBox"></div>
+        <ul class="insights" id="insights"></ul>
+        <details class="breakdown" id="detailDetails">
+          <summary>계산 내역 자세히 보기</summary>
+          <div id="detailRows"></div>
+        </details>
+        <p class="disclaimer">2026년 귀속 소득세법 기준 <b>참고용 모의 계산</b>입니다. 실제 신고세액은 세액공제·감면·다른 소득·경비 증빙에 따라 달라질 수 있으며, 세무·법률 자문이 아닙니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="mobile-bar" id="mobileBar" aria-hidden="true"><span id="mobileLabel">환급 예상액</span><b id="mobileAmount">0원</b></div>
+
+  <!-- ===================== 구간별 세율 breakdown ===================== -->
+  <section class="card chart-card" aria-labelledby="chartTitle">
+    <div class="card-head"><h2 id="chartTitle">구간별 세율 breakdown</h2><span class="step">과세표준이 어느 구간에 걸렸나</span></div>
+    <p class="sub">과세표준을 낮은 세율 구간부터 차례로 나눠 담았습니다. 전체에 높은 세율이 붙는 것이 아니라 <b>구간을 넘는 금액에만</b> 높은 세율이 적용됩니다.</p>
+    <div class="bracket-bar" id="bracketBar" role="img" aria-label="과세표준의 세율 구간별 구성 막대 차트"></div>
+    <ul class="legend" id="bracketLegend"></ul>
+    <div class="table-scroll">
+      <table class="year-table" id="bracketTable">
+        <thead><tr><th>구간</th><th>세율</th><th>해당 과세표준</th><th>산출세액</th></tr></thead>
+        <tbody id="bracketBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="bracketHint"></p>
+  </section>
+
+  <!-- ===================== 세율표 ===================== -->
+  <section class="card" style="margin-top:20px" aria-labelledby="rateTitle">
+    <div class="card-head"><h2 id="rateTitle">2026년 귀속 종합소득세 기본세율표</h2><span class="step">8구간 6~45%</span></div>
+    <div class="table-scroll">
+      <table class="rate-table">
+        <thead><tr><th>과세표준</th><th>세율</th><th>누진공제</th><th>지방소득세</th></tr></thead>
+        <tbody>
+          <tr><td>1,400만 원 이하</td><td>6%</td><td>0원</td><td>0.6%</td></tr>
+          <tr><td>1,400만 원 초과 ~ 5,000만 원 이하</td><td>15%</td><td>126만 원</td><td>1.5%</td></tr>
+          <tr><td>5,000만 원 초과 ~ 8,800만 원 이하</td><td>24%</td><td>576만 원</td><td>2.4%</td></tr>
+          <tr><td>8,800만 원 초과 ~ 1억 5,000만 원 이하</td><td>35%</td><td>1,544만 원</td><td>3.5%</td></tr>
+          <tr><td>1억 5,000만 원 초과 ~ 3억 원 이하</td><td>38%</td><td>1,994만 원</td><td>3.8%</td></tr>
+          <tr><td>3억 원 초과 ~ 5억 원 이하</td><td>40%</td><td>2,594만 원</td><td>4.0%</td></tr>
+          <tr><td>5억 원 초과 ~ 10억 원 이하</td><td>42%</td><td>3,594만 원</td><td>4.2%</td></tr>
+          <tr><td>10억 원 초과</td><td>45%</td><td>6,594만 원</td><td>4.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">2026년에 번 소득은 2027년 5월 1일~31일에 신고합니다(성실신고확인대상자는 6월 30일까지). 소득세법 제55조 기본세율이며, 지방소득세는 산출 소득세의 10%입니다. 2026년 12월 개정세법에도 종합소득세 기본세율 구간 변화는 없습니다.</p>
+  </section>
+
+  <!-- ===================== CTA (1줄 카드) ===================== -->
+  <section class="cta-line card" aria-labelledby="ctaTitle">
+    <div class="cta-main">
+      <span class="cta-tag">운영자 자료 · 프리랜서 세금·분기 손익</span>
+      <p id="ctaTitle">매달 3.3% 원천징수와 분기별 실수입·세금 적립을 자동으로 정리하고 싶다면 <b>2027 Freelance &amp; Side-Hustle Tax + Quarterly Profit Tracker</b>(Gumroad)를 참고해 보세요. 이 계산기는 앞으로도 무료입니다.</p>
+    </div>
+    <a class="cta-mini" href="https://loyalty81.gumroad.com/l/2027-freelance-tax-tracker" target="_blank" rel="noopener sponsored">상품 보기 →</a>
+    <p class="cta-note">※ 운영자가 Gumroad에서 판매하는 유료 스프레드시트 안내입니다. 구매 여부는 자유이며 계산 결과에는 영향이 없습니다. 직장인 연말정산 자료는 <a href="https://kmong.com/gig/933999" target="_blank" rel="noopener sponsored">크몽</a>에서, 관련 글은 블로그 <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">smart-ledger.tistory.com</a>에서 볼 수 있습니다.</p>
+  </section>
+
+  <!-- ===================== 다른 계산기 ===================== -->
+  <section class="prose" aria-labelledby="moreTitle" style="margin-top:22px">
+    <h2 id="moreTitle">함께 쓰면 좋은 계산기</h2>
+    <p class="sub">SmartLedger Tools의 다른 무료 계산기입니다. 입력값은 모두 브라우저에서만 계산합니다.</p>
+    <div class="xlinks">
+      <a class="xlink" href="../health-insurance-calc/"><b>건강보험료 계산기 (직장·지역·임의계속·피부양자) →</b><span>지역가입 전환 시 보험료와 피부양자 자격 체크</span></a>
+      <a class="xlink" href="../yearend-tax-2026/"><b>2026년 귀속 연말정산 환급 계산기 →</b><span>직장인 카드·연금·월세·의료비 환급액</span></a>
+      <a class="xlink" href="../compound-calc/"><b>투자·배당 복리 계산기 →</b><span>DRIP·세금 비교·물가 반영 세후 자산</span></a>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="prose" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details>
+        <summary>프리랜서 3.3% 원천징수는 무엇이고 왜 5월에 다시 정산하나요?</summary>
+        <p>프리랜서가 받는 인적용역 사업소득에는 지급할 때 소득세 3%와 지방소득세 0.3%, 합계 3.3%가 원천징수됩니다. 이는 미리 내는 세금(예납)이므로, 이듬해 5월에 1년치 수입에서 필요경비와 소득공제를 빼고 종합소득세를 확정 계산해 기납부한 3.3%와 비교합니다. 낸 세금이 더 많으면 환급, 적으면 추가납부합니다.</p>
+      </details>
+      <details>
+        <summary>2026년 귀속 종합소득세는 언제 신고하고 환급금은 언제 받나요?</summary>
+        <p>2026년에 번 소득은 2027년 5월 1일부터 5월 31일까지 홈택스에서 확정신고·납부합니다. 성실신고확인대상자는 6월 30일까지입니다. 환급금은 신고 후 국세청 확인을 거쳐 통상 1~2개월 안에 지급됩니다. 신고 기간과 환급 시기는 국세청 공지에 따라 달라질 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>단순경비율과 직접 필요경비 중 무엇을 입력해야 하나요?</summary>
+        <p>장부를 갖추지 않아 추계신고를 하면 업종별 단순경비율로 필요경비를 인정받습니다(인적용역 940***는 수입 4,000만 원까지 기본율, 초과분은 낮은 초과율). 실제 영수증·카드 내역 등 필요경비를 증빙할 수 있으면 '직접 필요경비'로 실제 금액을 넣어 비교해 보세요. 직전 연도 수입이 업종 기준(인적용역 3,600만 원, 서비스업 2,400만 원)을 넘으면 단순경비율을 쓰지 못하고 기준경비율 대상이 될 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>국민연금과 건강보험료는 종합소득세에서 공제되나요?</summary>
+        <p>지역가입자로 낸 국민연금보험료는 전액 연금보험료공제로 소득공제되고, 지역가입자 건강보험료(본인 부담분)는 특별소득공제 대상입니다. 이 계산기는 국민연금 9.5%(2026년, 기준소득월액 41만~659만 원)와 지역가입 건강보험료(소득월액 × 7.19%, 장기요양 포함, 재산 0 가정)를 자동 추정하며, 직접 입력하거나 반영하지 않을 수도 있습니다.</p>
+      </details>
+      <details>
+        <summary>계산한 환급액이 실제와 다른 이유는 무엇인가요?</summary>
+        <p>이 계산기는 사업소득 하나만 있는 프리랜서를 가정하고 기본공제·국민연금·건강보험료 공제만 반영한 모의 계산입니다. 자녀·연금계좌·의료비·월세 등 세액공제, 노란우산·주택자금 등 기타 소득공제, 기준경비율·복식부기, 재산 반영 건강보험료, 근로소득 합산, 감면·가산세, 중간예납은 반영하지 않아 실제와 차이가 날 수 있습니다. 홈택스 신고도움 서비스로 확인하세요.</p>
+      </details>
+      <details>
+        <summary>입력한 수입·경비 정보가 저장되거나 전송되나요?</summary>
+        <p>아니요. 모든 계산은 이용자 브라우저 안에서만 이뤄지며 서버로 전송되거나 저장되지 않습니다. 화면에 입력한 금액도 브라우저 메모리에서만 쓰이고 창을 닫으면 사라집니다.</p>
+      </details>
+    </div>
+
+    <h2>계산 기준과 한계</h2>
+    <p class="sub">2026년 12월 24일 기준 · 2026년 귀속 소득세법, 2026년 국민연금·건강보험료 요율, 2025년 귀속 경비율 고시를 반영했습니다.</p>
+    <div class="notes">
+      <h3>반영한 항목</h3>
+      <ul>
+        <li><b>총수입·원천징수</b>: 세전 계약금액 또는 실수령액 ÷ 0.967로 역산. 기납부 3.3% = 총수입 × 3.3%(소득세 3% + 지방소득세 0.3%, 원 단위 절사) 또는 직접 입력.</li>
+        <li><b>필요경비</b>: 단순경비율 프리셋 8종(2025년 귀속 국세청고시 제2026-14호) — IT·개발(940909) 64.1%·초과 49.7%, 소프트웨어 프리랜서(940926) 64.4%·50.2%, 디자인·시각디자인(749910) 78.8%(초과율 없음), 강사(940903) 61.7%·46.4%, 유튜버(940306) 64.1%·49.7%, 배달·퀵서비스(940918) 79.4%·71.2%, 작가(940100) 58.7%·42.2%, 자문·강의(940600) 58.4%·41.8%. 인적용역(940***)은 수입 4,000만 원까지 기본율, 초과분은 초과율. 또는 직접 필요경비(총수입 한도).</li>
+        <li><b>소득공제</b>: 기본공제 1인당 150만 원(본인 포함), 국민연금(2026년 9.5%, 기준소득월액 41만~659만 원·천 원 미만 절사, 소득금액 ÷ 12 기준) 전액 연금보험료공제, 지역가입 건강보험료(소득월액 × 7.19%·하한 20,160원 + 장기요양 13.14%, 재산 0 가정) 특별소득공제.</li>
+        <li><b>세율·지방세</b>: 과세표준 8구간 누진세율 6%~45%와 누진공제(소득세법 제55조), 산출 소득세의 10% 개인지방소득세. 산출세액·지방소득세는 원 단위 절사.</li>
+        <li><b>최종 정산</b>: 결정세액(소득세 + 지방소득세) − 기납부세액(3.3%) → 음수면 환급(+), 양수면 추가납부(−). 실효세율 = 결정세액 ÷ 총수입금액. 월평균 실수령액 = (총수입 − 3.3% 원천징수 − 국민연금·건강보험료 − 최종 추가납부, 환급은 가산) ÷ 12.</li>
+      </ul>
+      <h3>반영하지 않은 항목(단순화)</h3>
+      <ul>
+        <li>세액공제(자녀·연금계좌·의료비·월세·보장성보험·교육비·기부금·표준세액공제 13만 원 등), 근로소득세액공제, 감면(창업·중소기업 등)</li>
+        <li>노란우산공제·주택자금·주택청약·신용카드·등록금·기부금 등 그 밖의 소득공제와 소득공제 종합한도(2,500만 원), 경로우대·장애인·부녀자·한부모 추가공제</li>
+        <li>기준경비율·복식부기·간편장부, 배율 상한, 업종별 경비율의 개별 적용과 자가 사업장 보정(단순경비율 −0.3%p·기준경비율 +0.4%p 등)</li>
+        <li>재산을 반영한 건강보험료, 피부양자 여부, 국민연금 납부예외·추납·감면, 2027년 국민연금 10% 인상분</li>
+        <li>근로소득·금융소득 등 다른 종합소득 합산, 이월 결손금, 중간예납(반기납부) 기납부세액, 성실신고확인대상자, 가산세, 2026년 귀속 경비율 고시(2027년 3월 예정)의 변경</li>
+      </ul>
+      <h3>참고</h3>
+      <ul>
+        <li>출처: 소득세법 제55조(세율)·제51조의3(연금보험료공제)·제52조(특별소득공제)·제70조(신고), 국세청 「2025년 귀속 경비율 고시」(국세청고시 제2026-14호), 국민연금공단 2026년 요율(9.5%, 기준소득월액 41만~659만 원), 2026년 건강보험료율 7.19%·장기요양 13.14%(공단 2026년도 보험료율 기준 안내).</li>
+        <li>단순경비율은 직전 연도(2025년) 수입금액이 인적용역 3,600만 원·서비스업 2,400만 원 미만이고 2026년 수입이 간편장부 기준(7,500만 원) 미만일 때 적용됩니다. 2026년 귀속 경비율 고시가 2027년 3월에 나오면 소폭 달라질 수 있습니다.</li>
+        <li>이 계산기는 법률·세무 자문이 아닌 참고용 모의 계산입니다. 실제 신고 전 홈택스 신고도움 서비스나 세무 전문가와 확인하세요.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 SmartLedger Tools · 참고용 모의 계산이며 실제 세액을 보장하지 않습니다.</span>
+    <span><a href="../">홈</a> · <a href="../freelancer-tax-calc/">프리랜서 세금 계산기</a> · <a href="../health-insurance-calc/">건강보험료 계산기</a> · <a href="../yearend-tax-2026/">연말정산 계산기</a> · <a href="../compound-calc/">복리 계산기</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">블로그</a></span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+ *  CALC_CORE_START  — 프리랜서 3.3%·종합소득세 계산 코어 (순수 함수, DOM 의존 없음)
+ *  기준일 2026-12-24 / 2026년 귀속(2027년 5월 신고) 가정
+ *  - 세율: 소득세법 제55조 8구간 6%~45% + 누진공제, 지방소득세 = 소득세 × 10%
+ *  - 원천징수: 사업소득 3% + 지방소득세 0.3% = 3.3% (소득세법 제129조, 지방세법 제103조의13)
+ *  - 기본공제 1인당 150만 원 (소득세법 제50조)
+ *  - 국민연금: 2026년 9.5%, 기준소득월액 41만~659만 원(2026.7~2027.6), 천 원 미만 절사
+ *  - 건강보험료: 지역가입 소득월액 × 7.19%(하한 20,160원) + 장기요양 13.14%, 재산 0 가정
+ *  - 단순경비율: 국세청고시 제2026-14호(2025년 귀속) — 2026년 귀속 고시는 2027년 3월 예정
+ *    인적용역(940***)은 수입 4,000만 원 초과분에 초과율 적용
+ * ========================================================================= */
+var FT_RULES = {
+  withholdingRate: 0.033,          /* 소득세 3% + 지방소득세 0.3% */
+  localTaxRate: 0.10,              /* 개인지방소득세 = 소득세 × 10% */
+  personalDeduction: 1500000,      /* 기본공제 1인당 150만 원 */
+  maxDependents: 5,
+  simpleOverThreshold: 40000000,   /* 인적용역 940*** 초과율 적용 기준 수입 */
+  nationalPension: { rate: 0.095, minBase: 410000, maxBase: 6590000 }, /* 2026년 */
+  health: { rate: 0.0719, ltcRatio: 0.1314, incomeFloor: 280000, minHealth: 20160 },
+  brackets: [
+    { upTo: 14000000, rate: 0.06, deduction: 0, label: '1,400만 원 이하' },
+    { upTo: 50000000, rate: 0.15, deduction: 1260000, label: '1,400만~5,000만 원' },
+    { upTo: 88000000, rate: 0.24, deduction: 5760000, label: '5,000만~8,800만 원' },
+    { upTo: 150000000, rate: 0.35, deduction: 15440000, label: '8,800만~1억 5,000만 원' },
+    { upTo: 300000000, rate: 0.38, deduction: 19940000, label: '1억 5,000만~3억 원' },
+    { upTo: 500000000, rate: 0.40, deduction: 25940000, label: '3억~5억 원' },
+    { upTo: 1000000000, rate: 0.42, deduction: 35940000, label: '5억~10억 원' },
+    { upTo: Infinity, rate: 0.45, deduction: 65940000, label: '10억 원 초과' }
+  ],
+  bracketColors: ['#60a5fa', '#3b82f6', '#2563eb', '#1d4ed8', '#f59e0b', '#f97316', '#ef4444', '#b91c1c']
+};
+
+/* 업종별 단순경비율 프리셋 — 2025년 귀속 국세청고시 제2026-14호
+ * base: 기본율(%), over: 인적용역 4천만 원 초과분 초과율(%), null 이면 초과율 없음
+ * std: 참고용 기준경비율(%) */
+var FT_INDUSTRIES = {
+  dev:      { code: '940909', name: 'IT·개발 (컴퓨터프로그래머)', base: 64.1, over: 49.7, std: 17.4 },
+  sw:       { code: '940926', name: '소프트웨어 프리랜서', base: 64.4, over: 50.2, std: 20.9 },
+  design:   { code: '749910', name: '디자인 (시각디자인)', base: 78.8, over: null, std: 19.1 },
+  teacher:  { code: '940903', name: '강사 (학원·과외 강사)', base: 61.7, over: 46.4, std: 15.4 },
+  youtuber: { code: '940306', name: '유튜버 (1인미디어콘텐츠창작자)', base: 64.1, over: 49.7, std: 12.1 },
+  delivery: { code: '940918', name: '배달 (퀵서비스배달원)', base: 79.4, over: 71.2, std: 19.8 },
+  writer:   { code: '940100', name: '작가', base: 58.7, over: 42.2, std: 7.2 },
+  advisor:  { code: '940600', name: '자문·강의·고문', base: 58.4, over: 41.8, std: 7.6 }
+};
+
+function ftToAmount(v) {
+  var n = Number(v);
+  if (!isFinite(n) || n < 0) return 0;
+  return n;
+}
+function ftClamp(v, min, max) {
+  if (v < min) return min;
+  if (v > max) return max;
+  return v;
+}
+function ftFloor10(v) {
+  return Math.floor((v + 1e-6) / 10) * 10;
+}
+function ftIndustry(key) {
+  return FT_INDUSTRIES[key] || FT_INDUSTRIES.dev;
+}
+
+/* 단순경비율 필요경비: 인적용역(over 존재)은 4천만 원까지 기본율, 초과분은 초과율 */
+function ftSimpleExpense(gross, ind) {
+  if (!(gross > 0)) return 0;
+  var base = ind.base / 100;
+  if (ind.over === null || ind.over === undefined) return Math.floor(gross * base + 1e-6);
+  var threshold = FT_RULES.simpleOverThreshold;
+  var over = ind.over / 100;
+  if (gross <= threshold) return Math.floor(gross * base + 1e-6);
+  return Math.floor(threshold * base + (gross - threshold) * over + 1e-6);
+}
+
+/* 소득세 누진세율: 구간별 breakdown 과 산출세액 */
+function ftBracketTax(taxBase) {
+  var rows = [];
+  var incomeTax = 0;
+  var prev = 0;
+  var appliedIdx = 0;
+  for (var i = 0; i < FT_RULES.brackets.length; i++) {
+    var b = FT_RULES.brackets[i];
+    var upper = b.upTo;
+    var slice = Math.max(0, Math.min(taxBase, upper) - prev);
+    var tax = Math.floor(slice * b.rate + 1e-6);
+    rows.push({
+      idx: i, label: b.label, rate: b.rate, upTo: upper, low: prev,
+      slice: slice, tax: tax, color: FT_RULES.bracketColors[i]
+    });
+    if (slice > 0) { incomeTax += tax; appliedIdx = i; }
+    prev = upper;
+    if (taxBase <= upper) break;
+  }
+  /* 누진공제 방식과의 교차 확인용(원 단위 절사 전) */
+  var formulaTax = 0;
+  if (taxBase > 0) {
+    var ab = FT_RULES.brackets[appliedIdx];
+    formulaTax = Math.floor(taxBase * ab.rate - ab.deduction + 1e-6);
+  }
+  return { rows: rows, incomeTax: incomeTax, appliedIdx: appliedIdx, formulaTax: formulaTax };
+}
+
+/* 국민연금(지역가입자) 연간 보험료: 소득금액 ÷ 12 → 기준소득월액(41만~659만, 천 원 미만 절사) × 9.5% × 12 */
+function ftNationalPension(businessIncome) {
+  var P = FT_RULES.nationalPension;
+  var baseMonthly = Math.floor(ftClamp((businessIncome / 12), P.minBase, P.maxBase) / 1000) * 1000;
+  var monthly = Math.floor(baseMonthly * P.rate + 1e-6);
+  return { baseMonthly: baseMonthly, monthly: monthly, annual: monthly * 12 };
+}
+
+/* 지역가입 건강보험료(재산 0 가정): max(소득월액, 28만) × 7.19%(하한 20,160원) + 장기요양 13.14% */
+function ftHealthInsurance(businessIncome) {
+  var H = FT_RULES.health;
+  var monthlyIncome = businessIncome / 12;
+  var incomeBase = Math.max(monthlyIncome, H.incomeFloor);
+  var health = Math.max(H.minHealth, Math.floor(incomeBase * H.rate + 1e-6));
+  var ltc = ftFloor10(health * H.ltcRatio);
+  return { monthlyIncome: monthlyIncome, health: health, ltc: ltc, monthly: health + ltc, annual: (health + ltc) * 12 };
+}
+
+/* 메인 계산 */
+function calcFreelancer(input) {
+  input = input || {};
+  var R = FT_RULES;
+  var inputMode = input.inputMode === 'net' ? 'net' : 'gross';
+  var expenseMode = input.expenseMode === 'direct' ? 'direct' : 'simple';
+  var socialMode = (input.socialMode === 'manual' || input.socialMode === 'off') ? input.socialMode : 'auto';
+  var withholdMode = input.withholdMode === 'manual' ? 'manual' : 'auto';
+  var industryKey = (input.industry && FT_INDUSTRIES[input.industry]) ? input.industry : 'dev';
+  var ind = ftIndustry(industryKey);
+  var dependents = Math.round(ftClamp(ftToAmount(input.dependents), 0, R.maxDependents));
+
+  var entered = ftToAmount(input.income);
+  var gross, withholdingAuto;
+  if (inputMode === 'net') {
+    gross = Math.round(entered / (1 - R.withholdingRate));
+    withholdingAuto = gross - Math.round(entered);
+  } else {
+    gross = entered;
+    withholdingAuto = Math.floor(gross * R.withholdingRate + 1e-6);
+  }
+
+  var expense, simpleExpense = 0, directExpense = 0;
+  if (expenseMode === 'direct') {
+    directExpense = Math.min(gross, ftToAmount(input.directExpense));
+    expense = directExpense;
+  } else {
+    simpleExpense = ftSimpleExpense(gross, ind);
+    expense = Math.min(gross, simpleExpense);
+  }
+  var businessIncome = Math.max(0, gross - expense);
+
+  var persons = 1 + dependents;
+  var personalDeduction = persons * R.personalDeduction;
+
+  var np = ftNationalPension(businessIncome);
+  var health = ftHealthInsurance(businessIncome);
+  if (gross <= 0) {
+    /* 수입이 없으면 자동 추정 보험료도 0으로 둔다 */
+    np = { baseMonthly: 0, monthly: 0, annual: 0 };
+    health = { monthlyIncome: 0, health: 0, ltc: 0, monthly: 0, annual: 0 };
+  }
+  var socialAuto = np.annual + health.annual;
+  var socialDeduction;
+  if (socialMode === 'auto') socialDeduction = socialAuto;
+  else if (socialMode === 'manual') socialDeduction = ftToAmount(input.socialManual);
+  else socialDeduction = 0;
+  var paidSocial = socialMode === 'off' ? 0 : socialDeduction; /* 월 실수령액 계산에 쓸 본인이 부담한 4대보험료 */
+
+  var totalDeduction = personalDeduction + socialDeduction;
+  var taxBase = Math.max(0, businessIncome - totalDeduction);
+
+  var bt = ftBracketTax(taxBase);
+  var incomeTax = bt.incomeTax;
+  var localTax = Math.floor(incomeTax * R.localTaxRate + 1e-6);
+  var determined = incomeTax + localTax;
+
+  var withheld = withholdMode === 'manual' ? ftToAmount(input.withheldManual) : withholdingAuto;
+  var finalAmount = determined - withheld; /* 양수: 추가납부, 음수: 환급 */
+  var refund = finalAmount < 0 ? -finalAmount : 0;
+  var additional = finalAmount > 0 ? finalAmount : 0;
+
+  var effectiveRate = gross > 0 ? determined / gross : 0;
+  var effectiveRateOnIncome = businessIncome > 0 ? determined / businessIncome : 0;
+  var annualNet = Math.max(0, gross - withheld - paidSocial - finalAmount);
+  var monthlyNet = annualNet / 12;
+
+  var applied = R.brackets[bt.appliedIdx] || R.brackets[0];
+
+  return {
+    inputMode: inputMode,
+    expenseMode: expenseMode,
+    socialMode: socialMode,
+    withholdMode: withholdMode,
+    industryKey: industryKey,
+    industry: ind,
+    dependents: dependents,
+    persons: persons,
+    entered: entered,
+    gross: gross,
+    withholdingAuto: withholdingAuto,
+    withheld: withheld,
+    expense: expense,
+    simpleExpense: simpleExpense,
+    directExpense: directExpense,
+    businessIncome: businessIncome,
+    personalDeduction: personalDeduction,
+    nationalPension: np,
+    healthInsurance: health,
+    socialAuto: socialAuto,
+    socialDeduction: socialDeduction,
+    paidSocial: paidSocial,
+    totalDeduction: totalDeduction,
+    taxBase: taxBase,
+    bracketRows: bt.rows,
+    formulaTax: bt.formulaTax,
+    appliedIdx: bt.appliedIdx,
+    appliedRate: applied.rate,
+    appliedLabel: applied.label,
+    incomeTax: incomeTax,
+    localTax: localTax,
+    determined: determined,
+    finalAmount: finalAmount,
+    refund: refund,
+    additional: additional,
+    effectiveRate: effectiveRate,
+    effectiveRateOnIncome: effectiveRateOnIncome,
+    annualNet: annualNet,
+    monthlyNet: monthlyNet
+  };
+}
+
+/* 숫자 포맷 (코어에서도 사용) */
+function ftCommify(n) {
+  var neg = n < 0;
+  var s = String(Math.abs(Math.round(n)));
+  var out = '';
+  for (var i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 === 0) out += ',';
+    out += s.charAt(i);
+  }
+  return (neg ? '-' : '') + out;
+}
+function ftFmtWon(n) {
+  return ftCommify(n) + '원';
+}
+function ftFmtCompact(n) {
+  var neg = n < 0;
+  var v = Math.abs(Math.round(n));
+  if (v >= 100000000) {
+    var eok = Math.floor(v / 100000000);
+    var man = Math.round((v % 100000000) / 10000);
+    if (man === 10000) { eok += 1; man = 0; }
+    return (neg ? '-' : '') + eok + '억' + (man ? ' ' + ftCommify(man) + '만' : '') + '원';
+  }
+  if (v >= 10000) return (neg ? '-' : '') + ftCommify(Math.round(v / 10000)) + '만 원';
+  return (neg ? '-' : '') + ftCommify(v) + '원';
+}
+function ftFmtPct(v, digits) {
+  var d = digits === undefined ? 2 : digits;
+  return (v * 100).toFixed(d) + '%';
+}
+/* =========================================================================
+ *  CALC_CORE_END
+ * ========================================================================= */
+
+(function () {
+  var KEY = 'slt-theme';
+  var root = document.documentElement;
+
+  function $(s) { return document.querySelector(s); }
+  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function num(v) {
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    if (!isFinite(n) || n < 0) return 0;
+    return Math.round(n);
+  }
+  function kv(label, value, strong) {
+    return '<div class="kv"><span class="kv-k">' + label + '</span><span class="kv-v' + (strong ? ' strong' : '') + '">' + value + '</span></div>';
+  }
+
+  var DEFAULTS = {
+    inputMode: 'gross',
+    income: 48000000,
+    expenseMode: 'simple',
+    industry: 'dev',
+    directExpense: 0,
+    dependents: 0,
+    socialMode: 'auto',
+    socialManual: 0,
+    withholdMode: 'auto',
+    withheldManual: 0
+  };
+  var state = {};
+  function copyDefaults() { for (var k in DEFAULTS) state[k] = DEFAULTS[k]; }
+  copyDefaults();
+
+  var PRESETS = {
+    'ft-2400': { inputMode: 'gross', income: 24000000, expenseMode: 'simple', industry: 'dev', directExpense: 0, dependents: 0, socialMode: 'auto', withholdMode: 'auto' },
+    'ft-4800': { inputMode: 'gross', income: 48000000, expenseMode: 'simple', industry: 'dev', directExpense: 0, dependents: 0, socialMode: 'auto', withholdMode: 'auto' },
+    'ft-8000': { inputMode: 'gross', income: 80000000, expenseMode: 'simple', industry: 'dev', directExpense: 0, dependents: 0, socialMode: 'auto', withholdMode: 'auto' },
+    'ft-4800-direct': { inputMode: 'gross', income: 48000000, expenseMode: 'direct', industry: 'dev', directExpense: 12000000, dependents: 0, socialMode: 'auto', withholdMode: 'auto' }
+  };
+
+  var FIELD_MAP = {
+    income: 'income', directExpense: 'directExpense', socialManual: 'socialManual', withheldManual: 'withheldManual'
+  };
+
+  function renderInputValues() {
+    for (var field in FIELD_MAP) {
+      var el = $('[data-field="' + field + '"]');
+      if (el) el.value = ftCommify(state[field]);
+    }
+    $$('[data-inputmode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-inputmode') === state.inputMode)); });
+    $$('[data-expensemode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-expensemode') === state.expenseMode)); });
+    $$('[data-industry]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-industry') === state.industry)); });
+    $$('[data-dependents]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-dependents') === String(state.dependents))); });
+    $$('[data-socialmode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-socialmode') === state.socialMode)); });
+    $$('[data-withholdmode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-withholdmode') === state.withholdMode)); });
+
+    var indField = $('#industryField'), directField = $('#directField');
+    if (indField) indField.hidden = state.expenseMode !== 'simple';
+    if (directField) directField.hidden = state.expenseMode !== 'direct';
+    var smField = $('#socialManualField');
+    if (smField) smField.hidden = state.socialMode !== 'manual';
+    var wmField = $('#withheldManualField');
+    if (wmField) wmField.hidden = state.withholdMode !== 'manual';
+    var lbl = $('#lblIncome');
+    if (lbl) lbl.textContent = state.inputMode === 'net' ? '연간 실수령액 (3.3% 떼고 받은 금액)' : '연간 총수입금액 (세전 계약금액)';
+    var wmLabel = $('#lblWithholdMode');
+    if (wmLabel) wmLabel.textContent = state.inputMode === 'net' && state.withholdMode === 'auto' ? '기납부 3.3% 원천징수 (자동: 실수령액과 세전의 차액)' : '기납부 3.3% 원천징수';
+  }
+
+  function renderResult(r) {
+    var badge = $('#resBadge'), amount = $('#resAmount');
+    badge.className = 'res-badge' + (r.finalAmount < 0 ? ' good' : (r.finalAmount > 0 ? ' bad' : ''));
+    amount.className = 'res-amount' + (r.finalAmount < 0 ? ' good' : (r.finalAmount > 0 ? ' bad' : ''));
+
+    if (r.finalAmount < 0) {
+      badge.textContent = '2027년 5월 예상 환급';
+      amount.textContent = '+' + ftFmtWon(r.refund) + ' 환급 예상';
+      $('#resNote').textContent = '환급(+) · 2026년 귀속';
+    } else if (r.finalAmount > 0) {
+      badge.textContent = '2027년 5월 예상 추가납부';
+      amount.textContent = '−' + ftFmtWon(r.additional) + ' 추가납부 예상';
+      $('#resNote').textContent = '추가납부(−) · 2026년 귀속';
+    } else {
+      badge.textContent = '2027년 5월 정산';
+      amount.textContent = '환급·추가납부 없음';
+      $('#resNote').textContent = '2026년 귀속';
+    }
+    $('#resSub').innerHTML = '결정세액 <b>' + ftFmtWon(r.determined) + '</b> − 기납부 3.3% <b>' + ftFmtWon(r.withheld) + '</b> = <b>' +
+      (r.finalAmount < 0 ? '+' + ftFmtWon(r.refund) + ' (환급)' : r.finalAmount > 0 ? '−' + ftFmtWon(r.additional) + ' (추가납부)' : '0원') + '</b> · 실효세율 <b>' + ftFmtPct(r.effectiveRate) + '</b>';
+
+    $('#kpiGross').textContent = ftFmtWon(r.gross);
+    $('#kpiExpense').textContent = ftFmtWon(r.expense) + ' (' + (r.gross > 0 ? ftFmtPct(r.expense / r.gross, 1) : '0.0%') + ')';
+    $('#kpiBusiness').textContent = ftFmtWon(r.businessIncome);
+    $('#kpiDeduction').textContent = ftFmtWon(r.totalDeduction);
+    $('#kpiTaxBase').textContent = ftFmtWon(r.taxBase);
+    $('#kpiIncomeTax').textContent = ftFmtWon(r.incomeTax);
+    $('#kpiLocalTax').textContent = ftFmtWon(r.localTax);
+    $('#kpiDetermined').textContent = ftFmtWon(r.determined);
+    $('#kpiWithheld').textContent = ftFmtWon(r.withheld);
+    $('#kpiEffective').textContent = ftFmtPct(r.effectiveRate);
+    $('#kpiMonthlyNet').textContent = ftFmtWon(r.monthlyNet) + ' / 월';
+
+    /* 모바일 바 */
+    $('#mobileLabel').textContent = r.finalAmount < 0 ? '환급 예상액' : (r.finalAmount > 0 ? '추가납부 예상액' : '정산 결과');
+    $('#mobileAmount').textContent = r.finalAmount < 0 ? '+' + ftFmtWon(r.refund) : (r.finalAmount > 0 ? '−' + ftFmtWon(r.additional) : '0원');
+
+    /* 경고/안내 */
+    var warns = [];
+    if (r.gross <= 0) warns.push('연간 수입을 입력해 주세요.');
+    if (r.withholdMode === 'manual' && r.inputMode === 'net') warns.push('실수령액 입력 모드에서는 세전 금액을 3.3% 차감으로 역산합니다. 기납부를 직접 입력할 때는 세전 계약금액 모드를 권합니다.');
+    if (r.expenseMode === 'simple' && r.industryKey === 'design' && r.gross >= 75000000) warns.push('시각디자인(749910)은 직전 연도 수입 2,400만 원 이상이거나 올해 수입이 간편장부 기준(7,500만 원) 이상이면 단순경비율을 쓰지 못할 수 있습니다.');
+    if (r.expenseMode === 'simple' && r.industryKey !== 'design' && r.gross >= 75000000) warns.push('수입이 7,500만 원을 넘으면 간편장부대상자 범위를 넘어 단순경비율 적용이 제한될 수 있고, 직전 연도 수입이 3,600만 원 이상이면 기준경비율 대상입니다.');
+    if (r.socialMode === 'auto' && r.businessIncome > 0 && r.nationalPension.baseMonthly >= 6590000) warns.push('국민연금 기준소득월액 상한(659만 원)을 적용했습니다.');
+    if (r.socialMode === 'auto' && r.businessIncome > 0 && r.nationalPension.baseMonthly <= 410000) warns.push('국민연금 기준소득월액 하한(41만 원)을 적용했습니다.');
+    $('#warnBox').innerHTML = warns.map(function (w) { return '<div class="alert">' + w + '</div>'; }).join('');
+
+    /* 인사이트 */
+    var ins = [];
+    if (r.finalAmount < 0) {
+      ins.push({ kind: 'good', title: '5월에 약 ' + ftFmtWon(r.refund) + ' 환급 예상', body: '1년 동안 3.3%로 미리 낸 ' + ftFmtWon(r.withheld) + '이 실제 세금 ' + ftFmtWon(r.determined) + '보다 많습니다. 2027년 5월 1~31일 홈택스에서 신고하면 돌려받습니다.' });
+    } else if (r.finalAmount > 0) {
+      ins.push({ kind: 'warn', title: '5월에 약 ' + ftFmtWon(r.additional) + ' 추가납부 예상', body: '3.3% 원천징수는 필요경비·소득공제를 반영하지 않은 예납이라, 소득이 클수록 추가납부가 생깁니다. 미리 세금을 모아 두세요.' });
+    } else {
+      ins.push({ kind: 'ok', title: '환급·추가납부 없음', body: '기납부 3.3%와 결정세액이 같습니다.' });
+    }
+    ins.push({ kind: 'info', title: '적용 세율 구간: ' + r.appliedLabel + ' · 한계세율 ' + ftFmtPct(r.appliedRate, 0),
+      body: '과세표준 ' + ftFmtWon(r.taxBase) + '은 구간별로 나눠 과세하고, 맨 끝 구간에 ' + ftFmtPct(r.appliedRate, 0) + '가 적용됩니다. 산출 소득세 ' + ftFmtWon(r.incomeTax) + ' + 지방소득세 10% ' + ftFmtWon(r.localTax) + ' = 결정세액 ' + ftFmtWon(r.determined) + '입니다.' });
+    if (r.expenseMode === 'simple') {
+      var ind = r.industry;
+      var rateText = ind.over === null ? ('단순경비율 ' + ind.base + '%') : ('단순경비율 ' + ind.base + '% + 4,000만 원 초과분 ' + ind.over + '%');
+      ins.push({ kind: 'info', title: ind.name + ' (' + ind.code + ') · ' + rateText,
+        body: '필요경비 ' + ftFmtWon(r.simpleExpense) + '을 인정받아 사업소득금액이 ' + ftFmtWon(r.businessIncome) + '이 됩니다. 실제 비용이 이보다 많으면 "직접 필요경비"로 바꿔 비교해 보세요.' });
+    } else {
+      ins.push({ kind: 'info', title: '직접 필요경비 ' + ftFmtWon(r.directExpense) + ' 반영', body: '증빙이 있는 실제 사업 비용을 필요경비로 뺀 결과입니다. 단순경비율보다 크면 세금이 줄어듭니다.' });
+    }
+    if (r.socialMode === 'auto') {
+      ins.push({ kind: 'info', title: '국민연금·건강보험료 소득공제 ' + ftFmtWon(r.socialDeduction) + ' 추정',
+        body: '국민연금 연 ' + ftFmtWon(r.nationalPension.annual) + '(월 ' + ftFmtWon(r.nationalPension.monthly) + ') + 지역 건강보험료 연 ' + ftFmtWon(r.healthInsurance.annual) + '(월 ' + ftFmtWon(r.healthInsurance.monthly) + ')을 소득공제로 반영했습니다. 재산이 있으면 건강보험료가 더 커집니다.' });
+    } else if (r.socialMode === 'manual') {
+      ins.push({ kind: 'info', title: '국민연금·건강보험료 소득공제 ' + ftFmtWon(r.socialDeduction) + ' 직접 입력', body: '납부확인서 기준 연간 본인 부담액을 반영했습니다.' });
+    } else {
+      ins.push({ kind: 'warn', title: '국민연금·건강보험료 공제 미반영', body: '실제로 지역가입 국민연금·건강보험료를 냈다면 소득공제가 되므로 세금이 더 줄어듭니다.' });
+    }
+    var personsDed = r.persons * FT_RULES.personalDeduction;
+    ins.push({ kind: 'ok', title: '인적공제 ' + ftFmtWon(personsDed) + ' (' + r.persons + '명 × 150만 원)',
+      body: '본인 포함 ' + r.persons + '명 기준입니다. 배우자·자녀 등 부양가족을 추가하면 1명당 150만 원씩 과세표준이 줄어듭니다.' });
+    ins.push({ kind: 'info', title: '월평균 실수령액 ' + ftFmtWon(r.monthlyNet),
+      body: '(총수입 − 3.3% 원천징수 − 국민연금·건강보험료 − 최종 추가납부, 환급은 가산) ÷ 12 기준입니다. 4대보험을 반영하지 않았다면 실제 통장 입금액은 이보다 큽니다.' });
+    $('#insights').innerHTML = ins.map(function (it) {
+      return '<li class="' + it.kind + '"><span class="it">' + it.title + '</span><span class="ib">' + it.body + '</span></li>';
+    }).join('');
+
+    /* 계산 내역 */
+    var rows = '';
+    rows += kv('입력 방식', r.inputMode === 'net' ? '실수령액 역산 (÷ 0.967)' : '세전 계약금액');
+    rows += kv('총수입금액 (세전)', ftFmtWon(r.gross));
+    rows += kv('기납부 3.3% 원천징수 (' + (r.withholdMode === 'auto' ? '자동' : '직접 입력') + ')', ftFmtWon(r.withheld));
+    if (r.expenseMode === 'simple') {
+      rows += kv('업종', r.industry.name + ' (' + r.industry.code + ')');
+      rows += kv('단순경비율', r.industry.over === null ? r.industry.base + '%' : r.industry.base + '% (4,000만 원 초과분 ' + r.industry.over + '%)');
+      rows += kv('필요경비', ftFmtWon(r.expense));
+    } else {
+      rows += kv('직접 필요경비', ftFmtWon(r.expense));
+    }
+    rows += kv('사업소득금액 (총수입 − 필요경비)', ftFmtWon(r.businessIncome), true);
+    rows += kv('인적공제 (' + r.persons + '명 × 150만 원)', ftFmtWon(r.personalDeduction));
+    if (r.socialMode === 'auto') {
+      rows += kv('국민연금 (기준소득월액 ' + ftFmtWon(r.nationalPension.baseMonthly) + ' × 9.5% × 12)', ftFmtWon(r.nationalPension.annual));
+      rows += kv('건강보험료 + 장기요양 (연간)', ftFmtWon(r.healthInsurance.annual));
+    }
+    rows += kv('국민연금·건강보험료 소득공제 (' + (r.socialMode === 'auto' ? '자동 추정' : r.socialMode === 'manual' ? '직접 입력' : '반영 안 함') + ')', ftFmtWon(r.socialDeduction));
+    rows += kv('소득공제 합계', ftFmtWon(r.totalDeduction), true);
+    rows += kv('과세표준 (사업소득금액 − 소득공제)', ftFmtWon(r.taxBase), true);
+    rows += kv('적용 구간 · 한계세율', r.appliedLabel + ' · ' + ftFmtPct(r.appliedRate, 0));
+    rows += kv('산출세액 (소득세)', ftFmtWon(r.incomeTax), true);
+    rows += kv('개인지방소득세 (소득세 × 10%)', ftFmtWon(r.localTax));
+    rows += kv('결정세액 (소득세 + 지방소득세)', ftFmtWon(r.determined), true);
+    rows += kv('기납부세액 (3.3%)', ftFmtWon(r.withheld));
+    rows += kv('최종 정산 (결정세액 − 기납부)', (r.finalAmount < 0 ? '+' + ftFmtWon(r.refund) + ' 환급' : r.finalAmount > 0 ? '−' + ftFmtWon(r.additional) + ' 추가납부' : '0원'), true);
+    rows += kv('실효세율 (결정세액 ÷ 총수입)', ftFmtPct(r.effectiveRate));
+    rows += kv('월평균 실수령액', ftFmtWon(r.monthlyNet) + ' / 월');
+    $('#detailRows').innerHTML = rows;
+
+    /* 구간별 breakdown */
+    renderBrackets(r);
+
+    /* 힌트 */
+    $('#incomeHint').innerHTML = r.inputMode === 'net'
+      ? '실수령액 <b>' + ftFmtWon(r.entered) + '</b> ÷ 0.967 = 세전 <b>' + ftFmtWon(r.gross) + '</b>으로 역산했고, 원천징수는 <b>' + ftFmtWon(r.withheld) + '</b>입니다.'
+      : '총수입 <b>' + ftFmtWon(r.gross) + '</b> × 3.3% = 원천징수 <b>' + ftFmtWon(r.withholdingAuto) + '</b>(소득세 3% + 지방소득세 0.3%). 실수령액으로 받은 금액을 알고 있으면 입력 방식을 바꿔 역산할 수 있습니다.';
+    var ind = r.industry;
+    $('#industryHint').innerHTML = '<b>' + ind.name + '</b> · 업종코드 ' + ind.code + ' · 단순경비율 <b>' + ind.base + '%</b>' +
+      (ind.over === null ? ' (초과율 없음)' : ' · 4,000만 원 초과분 <b>' + ind.over + '%</b>') + ' · 참고 기준경비율 ' + ind.std + '%. ' +
+      (ind.over === null ? '전문·과학·기술서비스업 분류로 단순경비율 대상 기준(직전 연도 2,400만 원)이 다릅니다.' : '인적용역(940***)으로 수입 4,000만 원 초과분에 초과율을 적용합니다.');
+    $('#socialHint').innerHTML = r.socialMode === 'auto'
+      ? '사업소득금액 기준으로 <b>국민연금</b>(2026년 9.5%, 기준소득월액 41만~659만 원)과 <b>지역가입 건강보험료</b>(소득월액 × 7.19% + 장기요양 13.14%, 재산 0 가정)를 자동 추정해 소득공제에 반영합니다. 현재 추정액 <b>' + ftFmtWon(r.socialAuto) + '</b>.'
+      : r.socialMode === 'manual'
+        ? '납부확인서의 연간 국민연금 + 지역가입 건강보험료(본인 부담)를 직접 입력합니다.'
+        : '국민연금·건강보험료 소득공제를 반영하지 않습니다. 세금이 실제보다 높게 나올 수 있습니다.';
+    $('#withholdHint').innerHTML = r.withholdMode === 'auto'
+      ? '총수입 × 3.3% = <b>' + ftFmtWon(r.withholdingAuto) + '</b>을 기납부세액으로 봅니다(지급할 때마다 3.3% 원천징수된 경우).'
+      : '원천징수영수증·중간예납 합계를 직접 입력합니다.';
+    $('#bracketHint').innerHTML = '과세표준 <b>' + ftFmtWon(r.taxBase) + '</b> 기준으로 계산했습니다. 누진공제 방식으로 계산한 산출세액(' + ftFmtWon(r.formulaTax) + ')과 구간 합산 방식(' + ftFmtWon(r.incomeTax) + ')이 원 단위 절사 차이를 빼면 같습니다.';
+  }
+
+  function renderBrackets(r) {
+    var bar = $('#bracketBar'), legend = $('#bracketLegend'), body = $('#bracketBody');
+    if (!bar || !legend || !body) return;
+    var total = r.taxBase;
+    var barHtml = '', legHtml = '', rowHtml = '';
+    for (var i = 0; i < FT_RULES.brackets.length; i++) {
+      var row = r.bracketRows[i] || { idx: i, label: FT_RULES.brackets[i].label, rate: FT_RULES.brackets[i].rate, slice: 0, tax: 0, color: FT_RULES.bracketColors[i] };
+      var pct = total > 0 ? (row.slice / total) * 100 : 0;
+      barHtml += '<span class="' + (row.slice > 0 ? '' : 'empty') + '" style="width:' + pct.toFixed(3) + '%;background:' + row.color + '" title="' + row.label + ' ' + ftFmtPct(row.rate, 0) + '"></span>';
+      var isApplied = i === r.appliedIdx && row.slice > 0;
+      rowHtml += '<tr' + (isApplied ? ' class="highlight"' : '') + '><td>' + row.label + '</td><td>' + ftFmtPct(row.rate, 0) + '</td><td' + (row.slice > 0 ? '' : ' class="zero"') + '>' + ftFmtWon(row.slice) + '</td><td' + (row.slice > 0 ? '' : ' class="zero"') + '>' + ftFmtWon(row.tax) + '</td></tr>';
+      if (row.slice > 0) {
+        legHtml += '<li><i class="sw" style="background:' + row.color + '"></i>' + ftFmtPct(row.rate, 0) + ' 구간 ' + pct.toFixed(1) + '%</li>';
+      }
+    }
+    if (!legHtml) legHtml = '<li>과세표준이 0원이라 적용 구간이 없습니다.</li>';
+    bar.innerHTML = barHtml;
+    legend.innerHTML = legHtml;
+    body.innerHTML = rowHtml;
+  }
+
+  /* ---------- 전체 갱신 ---------- */
+  function refresh(rewriteInputs) {
+    if (rewriteInputs) renderInputValues();
+    var r = calcFreelancer({
+      inputMode: state.inputMode,
+      income: state.income,
+      expenseMode: state.expenseMode,
+      industry: state.industry,
+      directExpense: state.directExpense,
+      dependents: state.dependents,
+      socialMode: state.socialMode,
+      socialManual: state.socialManual,
+      withholdMode: state.withholdMode,
+      withheldManual: state.withheldManual
+    });
+    renderResult(r);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $$('[data-field]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      state[el.getAttribute('data-field')] = num(el.value);
+      refresh(false);
+    });
+    el.addEventListener('blur', function () {
+      state[el.getAttribute('data-field')] = num(el.value);
+      el.value = ftCommify(state[el.getAttribute('data-field')]);
+    });
+  });
+  $$('[data-inputmode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = b.getAttribute('data-inputmode');
+      if (next === state.inputMode) return;
+      if (next === 'net') state.income = Math.round(state.income * (1 - FT_RULES.withholdingRate));
+      else state.income = Math.round(state.income / (1 - FT_RULES.withholdingRate));
+      state.inputMode = next;
+      refresh(true);
+    });
+  });
+  $$('[data-expensemode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.expenseMode = b.getAttribute('data-expensemode');
+      refresh(true);
+    });
+  });
+  $$('[data-industry]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.industry = b.getAttribute('data-industry');
+      refresh(false);
+    });
+  });
+  $$('[data-dependents]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.dependents = Number(b.getAttribute('data-dependents'));
+      refresh(false);
+    });
+  });
+  $$('[data-socialmode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.socialMode = b.getAttribute('data-socialmode');
+      refresh(true);
+    });
+  });
+  $$('[data-withholdmode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.withholdMode = b.getAttribute('data-withholdmode');
+      refresh(true);
+    });
+  });
+  $$('[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = PRESETS[b.getAttribute('data-preset')];
+      if (!p) return;
+      for (var k in p) state[k] = p[k];
+      refresh(true);
+    });
+  });
+  var resetBtn = $('#resetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', function () { copyDefaults(); refresh(true); });
+  var printBtn = $('#printBtn');
+  if (printBtn) printBtn.addEventListener('click', function () { if (window.print) window.print(); });
+
+  /* 테마 */
+  var btn = $('#themeToggle');
+  function applyTheme(t) {
+    if (t === 'dark') { root.setAttribute('data-theme', 'dark'); btn.textContent = '☀️'; }
+    else { root.removeAttribute('data-theme'); btn.textContent = '🌙'; }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!saved) saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  applyTheme(saved);
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+
+  refresh(true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026·2027 실업급여(구직급여) 계산기 — 1일 상한·하한·소정급여일수 | SmartLedger Tools</title>
+<meta name="description" content="2026·2027년 이직자 기준 최저임금(10,320원→10,700원)과 1일 상한액(68,100원)·하한액(66,048원→68,480원)을 반영해 실업급여(구직급여) 1일 예상 수령액, 소정급여일수, 총 예상 수령액, 월 환산액을 계산합니다. 50세 이상·장애인, 고용보험 가입기간, 단시간 근로까지. 무료·회원가입 없음·브라우저에서만 계산.">
+<meta name="naver-site-verification" content="903207e623be0d7bdb4f01ef43bad020440bed55" />
+<meta name="keywords" content="실업급여 계산기, 구직급여 계산기, 2026 실업급여, 2027 실업급여, 실업급여 상한액, 실업급여 하한액, 실업급여 1일 계산, 소정급여일수, 68100원, 68480원, 66048원, 조기재취업수당, 고용보험">
+<link rel="canonical" href="https://smartledger-tools.github.io/unemployment-benefit-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartLedger Tools">
+<meta property="og:title" content="2026·2027 실업급여(구직급여) 계산기 — 1일 상한·하한·소정급여일수">
+<meta property="og:description" content="퇴직 전 3개월 평균 급여와 나이·고용보험 가입기간을 넣으면 2026·2027년 기준 실업급여 1일 수령액, 소정급여일수, 총 예상 수령액을 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://smartledger-tools.github.io/unemployment-benefit-calc/">
+<meta property="og:image" content="https://smartledger-tools.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026·2027 실업급여(구직급여) 계산기 — 1일 상한·하한·소정급여일수">
+<meta name="twitter:description" content="2026·2027년 최저임금·상한·하한을 반영한 실업급여 1일 수령액과 소정급여일수, 총 수령액을 무료로. 입력값은 브라우저에서만 계산됩니다.">
+<meta name="twitter:image" content="https://smartledger-tools.github.io/assets/og-image.png">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M20 42l8-20 8 20M20 42l8-20 8 20' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40 26h6M43 26v16' stroke='%23bfdbfe' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://smartledger-tools.github.io/unemployment-benefit-calc/#app",
+      "name": "2026·2027 실업급여(구직급여) 계산기 — 1일 상한·하한·소정급여일수",
+      "url": "https://smartledger-tools.github.io/unemployment-benefit-calc/",
+      "description": "2026·2027년 이직자 기준 최저임금(10,320원→10,700원)과 1일 상한액(68,100원)·하한액(66,048원→68,480원), 고용보험법 제50조 별표 1 소정급여일수를 반영해 실업급여(구직급여) 1일 예상 수령액과 총 수령액을 계산하는 무료 웹 계산기.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser (iOS, Android, Windows, macOS)",
+      "browserRequirements": "JavaScript enabled",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "2026년·2027년 이직일 기준 연도 전환",
+        "퇴직 전 3개월 월 평균 급여 또는 1일 평균임금 직접 입력",
+        "1일 소정근로시간(1~8시간)별 1일 하한액 반영",
+        "50세 미만·50세 이상/장애인, 고용보험 가입기간별 소정급여일수",
+        "1일 예상 수령액·총 예상 수령액·월(30일) 환산·조기재취업수당 최대 참고",
+        "2027년 상한 개정안(입법예고·미확정) 적용 시 참고 비교"
+      ],
+      "publisher": { "@type": "Organization", "name": "SmartLedger Tools", "url": "https://smartledger-tools.github.io/" },
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://smartledger-tools.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "실업급여 계산기", "item": "https://smartledger-tools.github.io/unemployment-benefit-calc/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년과 2027년 실업급여(구직급여) 1일 상한액·하한액은 각각 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일 이후 이직자는 1일 상한액 68,100원(기초일액 상한 113,500원 × 60%), 1일 하한액 66,048원(최저임금 10,320원 × 8시간 × 80%)입니다. 2027년 1월 1일 이후 이직자는 최저임금 10,700원이 적용되어 8시간 기준 하한액이 68,480원으로 오르는데, 현행 시행령상 상한액 68,100원보다 하한액이 높아 고용보험법 제46조 제2항에 따라 하한액 68,480원을 지급합니다. 상한액을 하한액의 103% 수준으로 연동하는 시행령 개정안(고용노동부 공고 제2026-446호, 입법예고·미공포)이 적용되면 1일 상한액은 70,568원 수준이 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "실업급여(구직급여) 1일 지급액은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "① 퇴직 전 3개월 임금 총액을 그 기간의 총일수(89~92일)로 나눠 기초일액(1일 평균임금)을 구하고, ② 기초일액이 113,500원을 넘으면 113,500원으로 낮춘 뒤, ③ 60%를 곱합니다. ④ 이 값이 최저구직급여일액(최저임금 × 1일 소정근로시간 × 80%)보다 낮으면 하한액을 지급합니다. 이 계산기는 3개월 총일수를 91일로 약식 환산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 이직자는 왜 월급과 상관없이 하한액(68,480원)을 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2027년 최저임금은 시간급 10,700원(고용노동부 고시 제2026-60호)으로, 8시간 기준 최저구직급여일액은 68,480원입니다. 현행 고용보험법 시행령 제68조의 기초일액 상한(113,500원)에 따른 1일 상한액은 68,100원이라 하한보다 380원 낮습니다. 고용보험법 제46조 제2항은 상한을 적용한 경우를 포함해 60%로 산정한 금액이 하한보다 낮으면 하한을 지급하도록 정하고 있어, 8시간 근로자는 월급과 관계없이 68,480원을 받게 됩니다. 상한 개정안이 공포·시행되면 금액이 달라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "소정급여일수(받을 수 있는 일수)는 어떻게 정해지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이직일 현재 만 나이와 고용보험 피보험기간에 따라 고용보험법 제50조 별표 1로 정해집니다. 50세 미만은 1년 미만 120일, 1~3년 150일, 3~5년 180일, 5~10년 210일, 10년 이상 240일이고, 50세 이상 또는 장애인은 같은 구간 순서로 120일, 180일, 210일, 240일, 270일입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "단시간(알바) 근로자도 실업급여를 받을 수 있고, 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주 소정근로시간과 관계없이 이직 전 18개월간 피보험단위기간이 180일 이상이면 신청할 수 있습니다. 다만 1일 하한액은 1일 소정근로시간에 비례해 줄어듭니다. 2026년은 4시간 33,024원·6시간 49,536원·8시간 66,048원, 2027년은 4시간 34,240원·6시간 51,360원·8시간 68,480원입니다. 1일 소정근로시간은 마지막 사업장의 이직확인서상 소정근로시간을 기준으로 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "실업급여 수급 요건·대기기간·수급기간은 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이직 전 18개월간 피보험단위기간이 180일 이상이고, 비자발적 이직(권고사직·계약만료·해고 등) 또는 정당한 이직 사유가 있으며, 근로의사·능력이 있고 적극적으로 재취업활동을 해야 합니다. 실업 신고일부터 7일은 대기기간으로 구직급여가 지급되지 않고, 수급기간은 이직일 다음 날부터 12개월입니다. 고용24 또는 거주지 고용센터에서 이직확인서를 바탕으로 신청합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "조기재취업수당은 얼마나 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "실업 신고일부터 14일이 지난 뒤 재취업(또는 창업)하고, 재취업 전날 기준으로 소정급여일수의 1/2 이상이 남아 있으며, 12개월 이상 계속 고용(65세 이상은 6개월 이상)되면 잔여 소정급여일수의 1/2 × 1일 구직급여일액을 일시금으로 받습니다. 예를 들어 소정급여일수 180일·1일 68,100원이면 최대 90일분인 6,129,000원입니다. 다만 2026년 11월 1일 이후 수급자격 신청자부터는 월평균 300만 원 이상 급여가 나오는 사업장에 취업하면 지급 제외됩니다(고용노동부 고시 제2026-71호)." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 급여 정보가 저장되거나 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 이용자 브라우저 안에서만 이뤄지며 서버로 전송되거나 저장되지 않습니다. 화면에 입력한 금액도 브라우저 메모리에서만 쓰이고 창을 닫으면 사라집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --surface-2:#f8fafc; --text:#0f172a; --muted:#64748b;
+  --border:#e2e8f0; --accent:#2563eb; --accent-2:#1d4ed8; --accent-soft:#eff6ff; --accent-line:#bfdbfe;
+  --good:#059669; --good-soft:#ecfdf5; --warn:#b45309; --warn-soft:#fffbeb; --bad:#dc2626; --bad-soft:#fef2f2;
+  --shadow:0 12px 30px -14px rgba(15,23,42,.22); --radius:18px;
+  color-scheme: light;
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --surface:#111c30; --surface-2:#0f1829; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#22304a; --accent:#60a5fa; --accent-2:#93c5fd; --accent-soft:#15263f; --accent-line:#1e3a5f;
+  --good:#34d399; --good-soft:#10251f; --warn:#fbbf24; --warn-soft:#2a2110; --bad:#f87171; --bad-soft:#2b1515;
+  --shadow:0 14px 32px -16px rgba(0,0,0,.65);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s;padding-bottom:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-size:1.05rem}
+.brand:hover{text-decoration:none}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#1e40af);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.95rem;box-shadow:0 4px 10px -3px rgba(37,99,235,.55)}
+nav.top{display:flex;align-items:center;gap:4px}
+nav.top a,nav.top button{font-size:.88rem;color:var(--muted);background:transparent;border:0;padding:8px 10px;border-radius:10px;cursor:pointer;text-decoration:none}
+nav.top a:hover,nav.top button:hover{background:var(--surface);color:var(--text)}
+nav.top a[aria-current="page"]{color:var(--accent);font-weight:700}
+.intro{padding:30px 0 14px}
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(1.55rem,3.6vw,2.2rem);line-height:1.28;letter-spacing:-.03em;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);margin:0;max-width:800px;font-size:.98rem}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.unit-switch{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:3px;gap:2px}
+.unit-switch button{border:0;background:transparent;color:var(--muted);font-size:.86rem;font-weight:700;padding:7px 14px;border-radius:9px;cursor:pointer}
+.unit-switch button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 10px -4px rgba(37,99,235,.6)}
+.toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ghost-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.84rem;font-weight:600;padding:8px 12px;border-radius:10px;cursor:pointer}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+.top-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:20px;align-items:start;padding:10px 0 4px}
+.inputs-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.result-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 20px 18px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head h2{font-size:1.02rem;letter-spacing:-.01em;margin:0}
+.step{font-size:.74rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.field{padding:12px 0 14px;border-top:1px solid var(--border)}
+.field:first-of-type{border-top:0;padding-top:2px}
+.field:last-child{padding-bottom:2px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.field-top label,.lbl{font-weight:700;font-size:.93rem}
+.lbl small,label small{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:4px}
+.money-input{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:11px;padding:4px 10px 4px 4px;transition:border-color .15s}
+.money-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.money-input input{border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:1rem;text-align:right;width:160px;padding:5px 4px;outline:none;font-variant-numeric:tabular-nums}
+.money-input input[type="number"]{width:84px}
+.money-input .unit-label{font-size:.82rem;color:var(--muted);min-width:26px;text-align:left}
+.hint{font-size:.8rem;color:var(--muted);margin:6px 0 0;line-height:1.55}
+.hint b{color:var(--text)}
+.hint.warn{color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.88rem;font-weight:700;padding:7px 14px;border-radius:10px;cursor:pointer;transition:all .12s}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chipbtn.preset{font-size:.8rem;font-weight:600;padding:6px 11px}
+.result-card{position:sticky;top:78px;padding:22px 22px 20px;border-color:var(--accent-line)}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.res-badge{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.res-badge.good{background:var(--good-soft);color:var(--good)}
+.res-badge.bad{background:var(--bad-soft);color:var(--bad)}
+.res-note{font-size:.76rem;color:var(--muted)}
+.res-amount{font-size:clamp(1.7rem,4.2vw,2.35rem);font-weight:900;letter-spacing:-.035em;line-height:1.18;font-variant-numeric:tabular-nums;margin:4px 0 2px;color:var(--accent);word-break:keep-all}
+.res-amount.good{color:var(--good)}
+.res-amount.bad{color:var(--bad)}
+.res-sub{font-size:.85rem;color:var(--muted);margin-bottom:14px;line-height:1.55}
+.res-sub b{color:var(--text)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:9px 11px;min-width:0}
+.kpi span{display:block;font-size:.74rem;color:var(--muted);margin-bottom:1px}
+.kpi b{font-size:.94rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em;word-break:break-word}
+.warnbox{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.warnbox .alert{font-size:.82rem;font-weight:600;padding:9px 11px;border-radius:11px;background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 25%,transparent)}
+.warnbox .alert.info{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.warnbox .alert.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+details.breakdown{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+details.breakdown summary{cursor:pointer;font-weight:800;font-size:.9rem;list-style:none;display:flex;align-items:center;justify-content:space-between;color:var(--accent)}
+details.breakdown summary::-webkit-details-marker{display:none}
+details.breakdown summary::after{content:"▾";font-size:.8rem;transition:transform .15s}
+details.breakdown[open] summary::after{transform:rotate(180deg)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:.84rem}
+.kv:last-child{border-bottom:0}
+.kv-k{color:var(--muted);flex:0 1 auto}
+.kv-v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.kv-v.strong{color:var(--accent)}
+.disclaimer{font-size:.76rem;color:var(--muted);line-height:1.55;margin:14px 0 0}
+.cta-line{margin:22px 0 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;border-color:var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
+.cta-line .cta-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0;flex:1 1 320px}
+.cta-line .cta-tag{font-size:.74rem;font-weight:800;color:var(--accent)}
+.cta-line p{margin:0;font-size:.88rem}
+.cta-line .cta-mini{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;padding:9px 15px;border-radius:11px;white-space:nowrap}
+.cta-line .cta-mini:hover{background:var(--accent-2);text-decoration:none}
+.cta-line .cta-note{flex-basis:100%;font-size:.76rem;color:var(--muted);margin:0 !important}
+.xlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 0}
+.xlink{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.xlink:hover{border-color:var(--accent);text-decoration:none}
+.xlink b{font-size:.92rem}
+.xlink span{font-size:.78rem;color:var(--muted)}
+.prose{margin:18px 0 0}
+.prose h2{font-size:1.18rem;letter-spacing:-.02em;margin:0 0 6px}
+.prose h2:not(:first-child){margin-top:26px}
+.prose .sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-list details{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:0}
+.faq-list summary{cursor:pointer;font-weight:700;font-size:.93rem;padding:13px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";color:var(--accent);font-weight:800}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list details p{margin:0 16px 14px;color:var(--muted);font-size:.88rem}
+.notes{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:18px 20px;font-size:.86rem;color:var(--muted)}
+.notes ul{margin:8px 0 0;padding-left:18px}
+.notes li{margin-bottom:5px}
+.notes b{color:var(--text)}
+.notes h3{font-size:.92rem;color:var(--text);margin:14px 0 4px}
+.notes h3:first-child{margin-top:0}
+.table-scroll{overflow-x:auto;margin-top:8px}
+.year-table{border-collapse:collapse;width:100%;font-size:.8rem;font-variant-numeric:tabular-nums}
+.year-table th,.year-table td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.year-table th{background:var(--surface-2);color:var(--muted);font-weight:700}
+.year-table th:first-child,.year-table td:first-child{text-align:left}
+.rate-table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
+.rate-table th,.rate-table td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left}
+.rate-table th{background:var(--surface-2);color:var(--muted);font-weight:700}
+footer.site{margin-top:30px;border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:.84rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer.site a{color:var(--muted)}
+.mobile-bar{display:none}
+@media (max-width:960px){
+  .top-grid{grid-template-columns:1fr}
+  .result-card{position:static}
+  .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1.5px solid var(--accent-line);border-radius:14px;padding:11px 16px;box-shadow:0 14px 30px -10px rgba(15,23,42,.4);font-size:.86rem;font-weight:700}
+  .mobile-bar b{font-size:1.02rem;color:var(--accent);font-variant-numeric:tabular-nums}
+  body{padding-bottom:76px}
+  .cta-line{flex-direction:column;align-items:stretch}
+  .cta-line .cta-mini{justify-content:center}
+}
+@media (max-width:640px){
+  .intro{padding:22px 0 10px}
+  nav.top a.hide-sm{display:none}
+  .money-input input{width:128px}
+  .money-input input[type="number"]{width:72px}
+  .card{padding:17px 16px 15px}
+  .result-card{padding:19px 17px 17px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi span{font-size:.7rem}
+  .kpi b{font-size:.88rem}
+  .tabs button{font-size:.84rem;padding:8px 11px}
+}
+@media print{
+  header.site, .toolbar, .mobile-bar, .cta-line, footer.site .wrap nav{display:none !important}
+  body{background:#fff;color:#000;padding-bottom:0}
+  .card{box-shadow:none;border-color:#cbd5e1}
+  .top-grid{display:block}
+  .result-card{position:static}
+  .result-col{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo" aria-hidden="true">₩</span>SmartLedger Tools</a>
+    <nav class="top" aria-label="주요 메뉴">
+      <a href="../">전체 계산기</a>
+      <a class="hide-sm" href="../privacy.html">개인정보처리방침</a>
+      <button type="button" id="themeToggle" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div class="crumb"><a href="../">홈</a> › 실업급여 계산기</div>
+    <span class="eyebrow">2026·2027 이직일 기준 · 1일 상한·하한 · 소정급여일수</span>
+    <h1>실업급여 <em>계산기</em> — 1일 구직급여·소정급여일수·총 수령액</h1>
+    <p class="lede">퇴직 전 3개월 평균 급여와 나이·고용보험 가입기간을 넣으면 <b>2026·2027년 기준 실업급여(구직급여) 1일 예상 수령액</b>, <b>소정급여일수</b>, <b>총 예상 수령액</b>을 바로 계산합니다. 1일 소정근로시간을 줄이면 하한액이 시간에 비례해 줄어드는 단시간 근로도 계산할 수 있고, 2027년 상한 개정안(입법예고·미확정) 적용 시 참고값도 비교할 수 있습니다. 모든 계산은 이 브라우저 안에서만 이뤄지며 입력값은 서버로 전송되지 않습니다.</p>
+    <div class="toolbar">
+      <div class="unit-switch" role="group" aria-label="이직일 기준 연도">
+        <button type="button" data-year="2026" aria-pressed="true">2026년 이직</button>
+        <button type="button" data-year="2027" aria-pressed="false">2027년 이직</button>
+      </div>
+      <div class="right">
+        <button type="button" class="ghost-btn" id="resetBtn">초기화</button>
+        <button type="button" class="ghost-btn" id="printBtn">결과 인쇄·PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-grid">
+    <!-- ===================== 입력 ===================== -->
+    <div class="inputs-col">
+
+      <section class="card" aria-labelledby="sec1">
+        <div class="card-head"><h2 id="sec1">1. 이직 전 급여</h2><span class="step">기초일액 산정</span></div>
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblInputMode">입력 방식</span></div>
+          <div class="chips" role="group" aria-labelledby="lblInputMode">
+            <button type="button" class="chipbtn" data-inputmode="monthly" aria-pressed="true">월 평균 급여로 계산</button>
+            <button type="button" class="chipbtn" data-inputmode="daily" aria-pressed="false">1일 평균임금 직접 입력</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label for="f-pay" id="lblPay">퇴직 전 3개월 월 평균 세전 급여</label>
+            <span class="money-input"><input id="f-pay" data-field="pay" type="text" inputmode="numeric" autocomplete="off" value="3,500,000" aria-describedby="payHint"><span class="unit-label">원</span></span>
+          </div>
+          <p class="hint" id="payHint">기초일액 ≈ 월 평균 급여 × 3 ÷ 91일(3개월 총일수 89~92일 대신 91일 약식 환산). 상여금·연차수당 등 3개월 안에 지급된 임금은 포함해 입력하세요.</p>
+        </div>
+        <div class="field">
+          <div class="field-top"><span class="lbl">빠른 설정 <small>자주 쓰는 조건으로 채우기</small></span></div>
+          <div class="chips">
+            <button type="button" class="chipbtn preset" data-preset="p-250">2026 · 월 250만</button>
+            <button type="button" class="chipbtn preset" data-preset="p-340">2026 · 월 340만 (60% 구간)</button>
+            <button type="button" class="chipbtn preset" data-preset="p-500-over50">2026 · 월 500만 · 50세 이상</button>
+            <button type="button" class="chipbtn preset" data-preset="p-2027-400">2027 · 월 400만</button>
+            <button type="button" class="chipbtn preset" data-preset="p-2027-amend-500">2027 · 월 500만 · 개정안 비교</button>
+            <button type="button" class="chipbtn preset" data-preset="p-4h">2026 · 4시간 · 월 150만</button>
+          </div>
+        </div>
+        <div id="amendBox" hidden>
+          <div class="field">
+            <div class="field-top"><span class="lbl">2027년 상한 개정안 비교 <small>입법예고·미확정</small></span></div>
+            <div class="chips">
+              <button type="button" class="chipbtn" data-amend="1" aria-pressed="false">개정안 상한(70,568원) 적용 비교</button>
+            </div>
+            <p class="hint" id="amendHint">고용노동부 공고 제2026-446호(2026.9.22 입법예고, 공포 전) 개정안은 기초일액 상한을 최저임금 × 8시간 × 1.374로 바꿉니다. 2027년 최저임금 10,700원 기준 기초일액 상한 117,614.4원 → 1일 상한 70,568원(계산값, 미확정)입니다. 켜지 않으면 현행 시행령(기초일액 상한 113,500원, 1일 상한 68,100원)으로 계산합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec2">
+        <div class="card-head"><h2 id="sec2">2. 근로 조건 · 나이 · 가입기간</h2><span class="step">소정급여일수</span></div>
+        <div class="field">
+          <div class="field-top">
+            <label for="f-hours">1일 소정근로시간</label>
+            <span class="money-input"><input id="f-hours" type="number" inputmode="numeric" min="1" max="8" step="1" value="8" aria-describedby="hoursHint"><span class="unit-label">시간</span></span>
+          </div>
+          <div class="chips" style="margin-top:8px">
+            <button type="button" class="chipbtn preset" data-hours="4">4시간</button>
+            <button type="button" class="chipbtn preset" data-hours="6">6시간</button>
+            <button type="button" class="chipbtn preset" data-hours="8">8시간</button>
+          </div>
+          <p class="hint" id="hoursHint">1일 하한액 = 최저임금 × 1일 소정근로시간 × 80% → 2026년 8시간 기준 66,048원</p>
+        </div>
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblAge">이직일 현재 만 나이</span></div>
+          <div class="chips" role="group" aria-labelledby="lblAge">
+            <button type="button" class="chipbtn" data-age="under50" aria-pressed="true">50세 미만</button>
+            <button type="button" class="chipbtn" data-age="over50" aria-pressed="false">50세 이상 또는 장애인</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-top"><span class="lbl" id="lblPeriod">고용보험 가입기간 <small>피보험기간</small></span></div>
+          <div class="chips" role="group" aria-labelledby="lblPeriod">
+            <button type="button" class="chipbtn" data-period="under1" aria-pressed="false">1년 미만</button>
+            <button type="button" class="chipbtn" data-period="1to3" aria-pressed="false">1~3년</button>
+            <button type="button" class="chipbtn" data-period="3to5" aria-pressed="true">3~5년</button>
+            <button type="button" class="chipbtn" data-period="5to10" aria-pressed="false">5~10년</button>
+            <button type="button" class="chipbtn" data-period="over10" aria-pressed="false">10년 이상</button>
+          </div>
+          <p class="hint">이직일 현재 나이와 피보험기간으로 소정급여일수가 정해집니다(고용보험법 제50조 별표 1). 아래 기준표를 참고하세요.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== 결과 ===================== -->
+    <aside class="result-col">
+      <section class="result-card card" id="res-ub" aria-live="polite">
+        <div class="res-head">
+          <span class="res-badge" id="ubBadge">상한 적용</span>
+          <span class="res-note" id="ubNote">2026년 이직 기준 · 최저임금 10,320원</span>
+        </div>
+        <div class="res-amount" id="ubAmount">68,100원</div>
+        <div class="res-sub" id="ubSub"></div>
+        <div class="kpis">
+          <div class="kpi"><span>기초일액 (상한 적용 후)</span><b id="kpiBase">–</b></div>
+          <div class="kpi"><span>60% 계산값 (기초일액 × 60%)</span><b id="kpiRawDaily">–</b></div>
+          <div class="kpi"><span>소정급여일수</span><b id="kpiDays">–</b></div>
+          <div class="kpi"><span>총 예상 수령액</span><b id="kpiTotal">–</b></div>
+          <div class="kpi"><span>월(30일) 환산</span><b id="kpiMonthly">–</b></div>
+          <div class="kpi"><span>1일 하한액 (내 근로시간)</span><b id="kpiLower">–</b></div>
+          <div class="kpi"><span>1일 상한액</span><b id="kpiCap">–</b></div>
+          <div class="kpi"><span>조기재취업수당 최대 참고</span><b id="kpiEarly">–</b></div>
+        </div>
+        <div class="warnbox" id="ubWarn"></div>
+        <details class="breakdown" id="ubDetails">
+          <summary>계산 과정 보기</summary>
+          <div id="ubRows"></div>
+        </details>
+        <p class="disclaimer">이 계산기는 고용보험법·시행령과 최저임금 고시를 바탕으로 한 참고용 모의 계산입니다. 실제 수급자격·지급액은 고용센터의 심사와 이직확인서상 임금·소정근로시간에 따라 달라질 수 있습니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="mobile-bar" id="mobileBar" aria-hidden="true"><span id="mobileLabel">1일 예상 수령액</span><b id="mobileAmount">0원</b></div>
+
+  <!-- ===================== 기준표 ===================== -->
+  <section class="card" style="margin-top:20px" aria-labelledby="ratesTitle">
+    <div class="card-head"><h2 id="ratesTitle">2026·2027년 실업급여 1일 상한·하한 한눈에 보기</h2><span class="step">기준 확인</span></div>
+    <div class="table-scroll">
+      <table class="rate-table">
+        <thead><tr><th>항목</th><th>2026년 이직</th><th>2027년 이직 (현행 시행령)</th><th>2027년 개정안 (미확정)</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>최저임금 (시간급)</td><td><b>10,320원</b></td><td><b>10,700원</b></td><td>10,700원</td><td>고용노동부 고시 제2025-47호 · 제2026-60호(2026.8.5)</td></tr>
+          <tr><td>기초일액 상한</td><td>113,500원</td><td>113,500원</td><td>117,614.4원</td><td>고용보험법 시행령 제68조 · 공고 제2026-446호</td></tr>
+          <tr><td>1일 상한액 (기초일액 × 60%)</td><td><b>68,100원</b></td><td>68,100원</td><td>70,568원</td><td>고용보험법 제45조·제46조</td></tr>
+          <tr><td>1일 하한액 (8시간, 최저임금 × 8시간 × 80%)</td><td><b>66,048원</b></td><td><b>68,480원</b></td><td>68,480원</td><td>고용보험법 제45조 제4항·제46조 제1항 제2호</td></tr>
+          <tr><td>8시간 근로자 실제 지급 범위</td><td>66,048 ~ 68,100원</td><td><b>68,480원</b> (하한 우선)</td><td>68,480 ~ 70,568원</td><td>고용보험법 제46조 제2항</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll">
+      <table class="year-table" id="lowerTable">
+        <thead><tr><th>1일 소정근로시간별 하한액</th><th>1시간</th><th>2시간</th><th>3시간</th><th>4시간</th><th>5시간</th><th>6시간</th><th>7시간</th><th>8시간</th></tr></thead>
+        <tbody>
+          <tr><td>2026년 (10,320원 × 시간 × 80%)</td><td>8,256</td><td>16,512</td><td>24,768</td><td>33,024</td><td>41,280</td><td>49,536</td><td>57,792</td><td>66,048</td></tr>
+          <tr><td>2027년 (10,700원 × 시간 × 80%)</td><td>8,560</td><td>17,120</td><td>25,680</td><td>34,240</td><td>42,800</td><td>51,360</td><td>59,920</td><td>68,480</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll">
+      <table class="year-table" id="daysTable">
+        <thead><tr><th>소정급여일수 (고용보험법 제50조 별표 1)</th><th>1년 미만</th><th>1년 이상 3년 미만</th><th>3년 이상 5년 미만</th><th>5년 이상 10년 미만</th><th>10년 이상</th></tr></thead>
+        <tbody>
+          <tr><td>50세 미만</td><td>120일</td><td>150일</td><td>180일</td><td>210일</td><td>240일</td></tr>
+          <tr><td>50세 이상 또는 장애인</td><td>120일</td><td>180일</td><td>210일</td><td>240일</td><td>270일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">기준일 2026년 12월 25일. 2026년 최저임금 10,320원(고용노동부 고시 제2025-47호), 2027년 최저임금 10,700원(고용노동부 고시 제2026-60호, 2026.8.5)이 반영되었습니다. 2027년 상한 개정안(공고 제2026-446호, 2026.9.22 입법예고)은 공포 전이라 기본 계산에는 현행 시행령(기초일액 상한 113,500원 → 1일 상한 68,100원)을 적용하고, 2027년 이직을 선택했을 때만 개정안 비교 토글을 제공합니다.</p>
+  </section>
+
+  <!-- ===================== CTA (1줄 카드) ===================== -->
+  <section class="cta-line card" aria-labelledby="ctaTitle">
+    <div class="cta-main">
+      <span class="cta-tag">운영자 블로그 · 세무·정부지원·생활정보</span>
+      <p id="ctaTitle">퇴직·실업급여·연말정산처럼 돈이 되는 생활 정보를 <b>스마트 레저</b> 블로그에 정리하고 있습니다. 이 계산기는 앞으로도 무료입니다.</p>
+    </div>
+    <a class="cta-mini" href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">블로그에서 보기 →</a>
+    <p class="cta-note">※ 운영자 블로그 안내입니다. 관련 글은 <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">smart-ledger.tistory.com</a>에서 볼 수 있습니다.</p>
+  </section>
+
+  <!-- ===================== 다른 계산기 ===================== -->
+  <section class="prose" aria-labelledby="moreTitle" style="margin-top:22px">
+    <h2 id="moreTitle">함께 쓰면 좋은 계산기</h2>
+    <p class="sub">SmartLedger Tools의 다른 무료 계산기입니다. 입력값은 모두 브라우저에서만 계산합니다.</p>
+    <div class="xlinks">
+      <a class="xlink" href="../health-insurance-calc/"><b>건강보험료 계산기 (직장·지역·임의계속·피부양자) →</b><span>퇴직 후 지역가입 전환·임의계속 비교와 피부양자 자격 체크</span></a>
+      <a class="xlink" href="../freelancer-tax-calc/"><b>프리랜서 3.3%·종합소득세 계산기 →</b><span>3.3% 원천징수 환급·추가납부와 월 실수령액</span></a>
+      <a class="xlink" href="../yearend-tax-2026/"><b>2026년 귀속 연말정산 환급 계산기 →</b><span>카드·연금·월세·의료비로 예상 환급액</span></a>
+      <a class="xlink" href="../compound-calc/"><b>투자·배당 복리 계산기 →</b><span>DRIP·세금 비교·물가 반영 세후 자산</span></a>
+    </div>
+  </section>
+
+  <!-- ===================== 수급 요건 ===================== -->
+  <section class="prose" aria-labelledby="reqTitle">
+    <h2 id="reqTitle">실업급여 수급 요건 · 대기기간 · 조기재취업수당</h2>
+    <p class="sub">금액과 별개로 실제 수급자격이 인정되는지 확인해야 합니다. 최종 판단은 고용센터가 이직확인서 등을 보고 합니다.</p>
+    <div class="notes">
+      <h3>수급 요건 (고용보험법 제40조)</h3>
+      <ul>
+        <li><b>피보험단위기간 180일 이상</b>: 이직 전 18개월(기준기간) 동안의 피보험단위기간이 합산 180일 이상이어야 합니다. 예술인은 24개월간 9개월, 노무제공자는 24개월간 12개월 이상입니다.</li>
+        <li><b>비자발적 이직</b>: 권고사직·계약만료·해고·폐업 등 고용보험법 제58조의 수급자격 제한 사유에 해당하지 않아야 합니다. 임금체불·최저임금 미달·사업장 도산 등 정당한 사유가 있으면 자발적 이직도 인정될 수 있습니다.</li>
+        <li><b>근로의사·능력과 적극적 구직활동</b>: 근로의 의사와 능력이 있음에도 취업하지 못한 상태에서 재취업을 위해 적극적으로 노력해야 합니다.</li>
+        <li><b>대기기간 7일</b>: 실업의 신고일부터 7일 동안은 구직급여를 지급하지 않습니다(고용보험법 제49조).</li>
+        <li><b>수급기간 12개월</b>: 이직일의 다음 날부터 12개월 안에 소정급여일수를 한도로 받습니다(고용보험법 제48조).</li>
+      </ul>
+      <h3>조기재취업수당</h3>
+      <ul>
+        <li>실업의 신고일부터 14일이 지난 뒤 재취업(또는 창업)하고, 재취업 전날 기준 소정급여일수의 1/2 이상이 남아 있으며, 12개월 이상 계속 고용(65세 이상은 6개월 이상)되면 <b>잔여 소정급여일수의 1/2 × 1일 구직급여일액</b>을 일시금으로 받습니다(고용보험법 제64조).</li>
+        <li>예: 소정급여일수 180일 · 1일 68,100원 → 잔여일수가 180일이면 최대 90일 × 68,100원 = 6,129,000원.</li>
+        <li>최종 이직 사업주(또는 관련 사업주)의 재고용, 실업 신고일 이전 채용을 약속한 사업주, 재취업일 이전 2년 내 조기재취업수당을 받은 경우, 2026년 11월 1일 이후 수급자격 신청자로서 월평균 300만 원 이상 급여가 나오는 사업장에 취업한 경우는 지급 대상에서 제외됩니다(고용노동부 고시 제2026-71호).</li>
+        <li>신청: 12개월 이상 고용이 확인된 뒤 고용센터에 청구(재직증명서·임금명세서 등). 2027년 1월 1일 이후 수급자격 인정 신청자부터 청구권이 발생한 날부터 12개월 이내에 신청하도록 하는 개정안이 입법예고되어 있습니다(공고 제2026-446호, 미확정).</li>
+      </ul>
+      <h3>신청 방법</h3>
+      <ul>
+        <li>이직 후 <b>고용24(work24.go.kr)</b> 온라인 또는 거주지 관할 고용센터 방문 — 신분증, 이직확인서(사업주 제출), 통장 사본 등.</li>
+        <li>이직일이 2026년 12월 31일 이전이면 2026년 기준, 2027년 1월 1일 이후면 2027년 기준이 적용됩니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="prose" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details>
+        <summary>2026년과 2027년 실업급여(구직급여) 1일 상한액·하한액은 각각 얼마인가요?</summary>
+        <p>2026년 1월 1일 이후 이직자는 1일 상한액 68,100원(기초일액 상한 113,500원 × 60%), 1일 하한액 66,048원(최저임금 10,320원 × 8시간 × 80%)입니다. 2027년 1월 1일 이후 이직자는 최저임금 10,700원이 적용되어 8시간 기준 하한액이 68,480원으로 오르는데, 현행 시행령상 상한액 68,100원보다 하한액이 높아 고용보험법 제46조 제2항에 따라 하한액 68,480원을 지급합니다. 상한액을 하한액의 103% 수준으로 연동하는 시행령 개정안(고용노동부 공고 제2026-446호, 입법예고·미공포)이 적용되면 1일 상한액은 70,568원 수준이 됩니다.</p>
+      </details>
+      <details>
+        <summary>실업급여(구직급여) 1일 지급액은 어떻게 계산하나요?</summary>
+        <p>① 퇴직 전 3개월 임금 총액을 그 기간의 총일수(89~92일)로 나눠 기초일액(1일 평균임금)을 구하고, ② 기초일액이 113,500원을 넘으면 113,500원으로 낮춘 뒤, ③ 60%를 곱합니다. ④ 이 값이 최저구직급여일액(최저임금 × 1일 소정근로시간 × 80%)보다 낮으면 하한액을 지급합니다. 이 계산기는 3개월 총일수를 91일로 약식 환산합니다.</p>
+      </details>
+      <details>
+        <summary>2027년 이직자는 왜 월급과 상관없이 하한액(68,480원)을 받나요?</summary>
+        <p>2027년 최저임금은 시간급 10,700원(고용노동부 고시 제2026-60호)으로, 8시간 기준 최저구직급여일액은 68,480원입니다. 현행 고용보험법 시행령 제68조의 기초일액 상한(113,500원)에 따른 1일 상한액은 68,100원이라 하한보다 380원 낮습니다. 고용보험법 제46조 제2항은 상한을 적용한 경우를 포함해 60%로 산정한 금액이 하한보다 낮으면 하한을 지급하도록 정하고 있어, 8시간 근로자는 월급과 관계없이 68,480원을 받게 됩니다. 상한 개정안이 공포·시행되면 금액이 달라집니다.</p>
+      </details>
+      <details>
+        <summary>소정급여일수(받을 수 있는 일수)는 어떻게 정해지나요?</summary>
+        <p>이직일 현재 만 나이와 고용보험 피보험기간에 따라 고용보험법 제50조 별표 1로 정해집니다. 50세 미만은 1년 미만 120일, 1~3년 150일, 3~5년 180일, 5~10년 210일, 10년 이상 240일이고, 50세 이상 또는 장애인은 같은 구간 순서로 120일, 180일, 210일, 240일, 270일입니다.</p>
+      </details>
+      <details>
+        <summary>단시간(알바) 근로자도 실업급여를 받을 수 있고, 얼마인가요?</summary>
+        <p>주 소정근로시간과 관계없이 이직 전 18개월간 피보험단위기간이 180일 이상이면 신청할 수 있습니다. 다만 1일 하한액은 1일 소정근로시간에 비례해 줄어듭니다. 2026년은 4시간 33,024원·6시간 49,536원·8시간 66,048원, 2027년은 4시간 34,240원·6시간 51,360원·8시간 68,480원입니다. 1일 소정근로시간은 마지막 사업장의 이직확인서상 소정근로시간을 기준으로 합니다.</p>
+      </details>
+      <details>
+        <summary>실업급여 수급 요건·대기기간·수급기간은 어떻게 되나요?</summary>
+        <p>이직 전 18개월간 피보험단위기간이 180일 이상이고, 비자발적 이직(권고사직·계약만료·해고 등) 또는 정당한 이직 사유가 있으며, 근로의사·능력이 있고 적극적으로 재취업활동을 해야 합니다. 실업 신고일부터 7일은 대기기간으로 구직급여가 지급되지 않고, 수급기간은 이직일 다음 날부터 12개월입니다. 고용24 또는 거주지 고용센터에서 이직확인서를 바탕으로 신청합니다.</p>
+      </details>
+      <details>
+        <summary>조기재취업수당은 얼마나 받을 수 있나요?</summary>
+        <p>실업 신고일부터 14일이 지난 뒤 재취업(또는 창업)하고, 재취업 전날 기준으로 소정급여일수의 1/2 이상이 남아 있으며, 12개월 이상 계속 고용(65세 이상은 6개월 이상)되면 잔여 소정급여일수의 1/2 × 1일 구직급여일액을 일시금으로 받습니다. 예를 들어 소정급여일수 180일·1일 68,100원이면 최대 90일분인 6,129,000원입니다. 다만 2026년 11월 1일 이후 수급자격 신청자부터는 월평균 300만 원 이상 급여가 나오는 사업장에 취업하면 지급 제외됩니다(고용노동부 고시 제2026-71호).</p>
+      </details>
+      <details>
+        <summary>입력한 급여 정보가 저장되거나 전송되나요?</summary>
+        <p>아니요. 모든 계산은 이용자 브라우저 안에서만 이뤄지며 서버로 전송되거나 저장되지 않습니다. 화면에 입력한 금액도 브라우저 메모리에서만 쓰이고 창을 닫으면 사라집니다.</p>
+      </details>
+    </div>
+
+    <h2>계산 기준과 한계</h2>
+    <p class="sub">2026년 12월 25일 기준 · 2026년 확정 기준과 2027년 확정 최저임금·현행 시행령 기준을 반영했습니다.</p>
+    <div class="notes">
+      <h3>반영한 항목</h3>
+      <ul>
+        <li><b>기초일액</b>: 월 평균 급여 입력 시 월 평균 × 3 ÷ 91일(약식 환산), 1일 평균임금 직접 입력 시 입력값. 기초일액이 상한(2026·2027년 현행 113,500원, 2027년 개정안 117,614.4원)을 넘으면 상한을 적용합니다(고용보험법 제45조, 시행령 제68조).</li>
+        <li><b>1일 구직급여일액</b>: 상한 적용 기초일액 × 60%를 계산한 뒤, 최저구직급여일액(최저임금 × 1일 소정근로시간 × 80%)과 비교해 낮으면 하한액을 적용합니다. 2027년 현행 시행령처럼 하한(8시간 68,480원)이 상한(68,100원)보다 높으면 고용보험법 제46조 제2항에 따라 하한액을 적용합니다.</li>
+        <li><b>소정급여일수</b>: 이직일 현재 만 나이(50세 미만 / 50세 이상 또는 장애인)와 피보험기간(1년 미만 / 1~3년 / 3~5년 / 5~10년 / 10년 이상)으로 고용보험법 제50조 별표 1을 적용합니다.</li>
+        <li><b>표시 금액</b>: 1일 금액은 원 미만을 버림(2027년 개정안 상한 70,568.64원 → 70,568원). 총 예상 수령액 = 1일 금액 × 소정급여일수, 월 환산 = 1일 금액 × 30일. 조기재취업수당 최대 참고 = 소정급여일수 ÷ 2 × 1일 금액(잔여일수가 소정급여일수 전부일 때).</li>
+      </ul>
+      <h3>반영하지 않은 항목(단순화)</h3>
+      <ul>
+        <li>실제 기초일액은 퇴직 전 3개월의 달력상 총일수(89~92일)와 그 기간에 지급된 임금(상여금·연차수당 등), 통상임금 보정을 그대로 반영해야 합니다. 이 계산기는 91일 약식 환산과 입력한 급여만 사용합니다.</li>
+        <li>피보험단위기간 180일 판정, 초단시간 근로자·예술인·노무제공자·일용근로자의 별도 수급 요건, 수급자격 제한 사유(자발적 이직 등)의 개별 심사</li>
+        <li>상병·임신·출산 등으로 인한 수급기간 연기, 수급정지, 훈련연장급여·개별연장급여 등 다른 급여, 고용센터 실업인정(재취업활동) 일정</li>
+        <li>2027년 상한 개정안(공고 제2026-446호)은 공포 전 입법예고안이므로 기준값(117,614.4원·70,568원)은 참고 계산값이며, 확정 시 금액·적용 시점이 달라질 수 있습니다.</li>
+      </ul>
+      <h3>참고</h3>
+      <ul>
+        <li>출처: 고용보험법 제40조·제45조·제46조·제48조·제49조·제50조(별표 1)·제64조, 고용보험법 시행령 제68조(기초일액 상한 113,500원)·제84조·제85조, 2026년 적용 최저임금 고시(고용노동부 고시 제2025-47호, 10,320원), 2027년 적용 최저임금 고시(고용노동부 고시 제2026-60호, 2026.8.5, 10,700원), 「고용보험법 시행령」 일부개정령안 입법예고(고용노동부 공고 제2026-446호, 2026.9.22, 미공포), 조기재취업 수당 지급제외 대상에 해당하는 임금액 고시(고용노동부 고시 제2026-71호, 2026.11.1 시행).</li>
+        <li>이 계산기는 법률·세무 자문이 아닌 참고용 모의 계산입니다. 실제 수급자격과 지급액은 고용24(work24.go.kr) 또는 고용노동부 고객상담센터(1350), 거주지 고용센터에서 확인하세요.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 SmartLedger Tools · 참고용 모의 계산이며 실제 수급자격·지급액과 다를 수 있습니다.</span>
+    <span><a href="../">홈</a> · <a href="../unemployment-benefit-calc/">실업급여 계산기</a> · <a href="../health-insurance-calc/">건강보험료 계산기</a> · <a href="../freelancer-tax-calc/">프리랜서 세금 계산기</a> · <a href="../yearend-tax-2026/">연말정산 계산기</a> · <a href="../compound-calc/">복리 계산기</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">블로그</a></span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+ *  CALC_CORE_START  — 실업급여(구직급여) 계산 코어 (순수 함수, DOM 의존 없음)
+ *  기준일 2026-12-25
+ *  - 2026년 이직: 최저임금 10,320원(고용노동부 고시 제2025-47호),
+ *    기초일액 상한 113,500원(고용보험법 시행령 제68조) × 60% = 1일 상한 68,100원,
+ *    1일 하한 = 최저임금 × 1일 소정근로시간 × 80% (8시간 66,048원)
+ *  - 2027년 이직: 최저임금 10,700원(고용노동부 고시 제2026-60호, 2026.8.5)
+ *    현행 시행령상 1일 상한 68,100원 < 하한 68,480원(8시간) → 고용보험법 제46조 제2항 하한 우선
+ *    개정안(고용노동부 공고 제2026-446호, 2026.9.22 입법예고·미공포):
+ *      기초일액 상한 = 최저임금 × 8시간 × 1.374 = 117,614.4원 → 1일 상한 70,568.64원 → 70,568원
+ *  - 1일 구직급여일액 = min(기초일액, 상한) × 60%, 하한보다 낮으면 하한(제45조·제46조)
+ *  - 소정급여일수: 고용보험법 제50조 별표 1 (50세 미만 / 50세 이상·장애인)
+ * ========================================================================= */
+var UB_RULES = {
+  '2026': {
+    label: '2026년',
+    minWage: 10320,
+    wageNotice: '고용노동부 고시 제2025-47호',
+    baseCap: 113500,
+    amended: false
+  },
+  '2027': {
+    label: '2027년',
+    minWage: 10700,
+    wageNotice: '고용노동부 고시 제2026-60호',
+    baseCap: 113500,              /* 현행 시행령 제68조 */
+    amended: true,
+    amendedBaseCap: 117614.4,     /* 최저임금 10,700 × 8시간 × 1.374 (개정안, 미확정) */
+    amendedCapDaily: 70568        /* floor(117,614.4 × 60%) = 70,568.64 → 70,568 */
+  }
+};
+
+/* 소정급여일수 — 고용보험법 제50조 별표 1 */
+var UB_DAYS = {
+  under50: { under1: 120, '1to3': 150, '3to5': 180, '5to10': 210, over10: 240 },
+  over50:  { under1: 120, '1to3': 180, '3to5': 210, '5to10': 240, over10: 270 }
+};
+
+var UB_PERIODS = [
+  { key: 'under1', label: '1년 미만' },
+  { key: '1to3', label: '1년 이상 3년 미만' },
+  { key: '3to5', label: '3년 이상 5년 미만' },
+  { key: '5to10', label: '5년 이상 10년 미만' },
+  { key: 'over10', label: '10년 이상' }
+];
+
+function ubToAmount(v) {
+  var n = Number(v);
+  if (!isFinite(n) || n < 0) return 0;
+  return Math.floor(n + 1e-9);
+}
+function ubNormHours(h) {
+  var n = Number(h);
+  if (!isFinite(n) || n < 1) return 8;   /* 빈 값·0 이하 → 기본 8시간 */
+  n = Math.floor(n + 1e-9);
+  if (n < 1) return 8;
+  if (n > 8) return 8;
+  return n;
+}
+function ubRule(year) {
+  return UB_RULES[String(year) === '2027' ? '2027' : '2026'];
+}
+function ubPeriodLabel(key) {
+  for (var i = 0; i < UB_PERIODS.length; i++) {
+    if (UB_PERIODS[i].key === key) return UB_PERIODS[i].label;
+  }
+  return UB_PERIODS[2].label;
+}
+function ubDays(ageGroup, period) {
+  var g = UB_DAYS[ageGroup === 'over50' ? 'over50' : 'under50'];
+  var v = g[period];
+  if (v == null) v = g['3to5'];
+  return v;
+}
+
+/* 1일 구직급여일액 계산
+ * input: { year:'2026'|'2027', inputMode:'monthly'|'daily', pay, hours, age:'under50'|'over50',
+ *          period:'under1'|'1to3'|'3to5'|'5to10'|'over10', amendUpper:boolean }
+ * 반환: 금액·상태(state: zero|lower|cap|rate)·적용 상한/하한 등
+ */
+function calcUnemployment(input) {
+  input = input || {};
+  var year = String(input.year) === '2027' ? '2027' : '2026';
+  var R = UB_RULES[year];
+  var mode = input.inputMode === 'daily' ? 'daily' : 'monthly';
+  var pay = ubToAmount(input.pay);
+  var hours = ubNormHours(input.hours);
+  var ageGroup = input.age === 'over50' ? 'over50' : 'under50';
+  var period = input.period || '3to5';
+  var amend = year === '2027' && (input.amendUpper === true || input.amendUpper === '1' || input.amendUpper === 1 || input.amendUpper === 'true');
+  var days = ubDays(ageGroup, period);
+
+  var wage = R.minWage;
+  var baseCap = amend ? R.amendedBaseCap : R.baseCap;
+  var capDaily = amend ? R.amendedCapDaily : Math.floor(baseCap * 0.6 + 1e-6);
+  var lowerDaily = Math.floor(wage * hours * 0.8 + 1e-6);
+
+  var rawBase = mode === 'monthly' ? (pay * 3) / 91 : pay;   /* 91일 약식 환산 */
+  var cappedBase = rawBase > baseCap + 1e-9;
+  var base = Math.min(rawBase, baseCap);
+  var rawDaily = Math.floor(base * 0.6 + 1e-6);
+
+  var state, daily;
+  if (pay <= 0) {
+    state = 'zero';
+    daily = 0;
+  } else if (rawDaily < lowerDaily) {
+    state = 'lower';
+    daily = lowerDaily;
+  } else if (cappedBase) {
+    state = 'cap';
+    daily = capDaily;
+  } else {
+    state = 'rate';
+    daily = rawDaily;
+  }
+
+  var lowerWinsOverCap = lowerDaily > capDaily;
+  var total = daily * days;
+  var monthly30 = daily * 30;
+  var earlyBonusMax = (days / 2) * daily;
+
+  return {
+    year: year,
+    label: R.label,
+    minWage: wage,
+    wageNotice: R.wageNotice,
+    inputMode: mode,
+    pay: pay,
+    hours: hours,
+    ageGroup: ageGroup,
+    period: period,
+    periodLabel: ubPeriodLabel(period),
+    days: days,
+    amendAllowed: year === '2027',
+    amendUpper: amend,
+    baseCap: baseCap,
+    cappedBase: cappedBase,
+    capDaily: capDaily,
+    lowerDaily: lowerDaily,
+    lowerWinsOverCap: lowerWinsOverCap,
+    rawBase: rawBase,
+    base: base,
+    rawDaily: rawDaily,
+    daily: daily,
+    state: state,
+    total: total,
+    monthly30: monthly30,
+    earlyBonusMax: earlyBonusMax
+  };
+}
+
+/* 숫자 포맷 (코어에서도 사용) */
+function ubCommify(n) {
+  var neg = n < 0;
+  var s = String(Math.abs(Math.round(n)));
+  var out = '';
+  for (var i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 === 0) out += ',';
+    out += s.charAt(i);
+  }
+  return (neg ? '-' : '') + out;
+}
+function ubFmtWon(n) {
+  return ubCommify(n) + '원';
+}
+function ubFmtCompact(n) {
+  var neg = n < 0;
+  var v = Math.abs(Math.round(n));
+  if (v >= 100000000) {
+    var eok = Math.floor(v / 100000000);
+    var man = Math.round((v % 100000000) / 10000);
+    if (man === 10000) { eok += 1; man = 0; }
+    return (neg ? '-' : '') + eok + '억' + (man ? ' ' + ubCommify(man) + '만' : '') + '원';
+  }
+  if (v >= 10000) return (neg ? '-' : '') + ubCommify(Math.round(v / 10000)) + '만 원';
+  return (neg ? '-' : '') + ubCommify(v) + '원';
+}
+/* =========================================================================
+ *  CALC_CORE_END
+ * ========================================================================= */
+
+(function () {
+  var KEY = 'slt-theme';
+  var root = document.documentElement;
+
+  function $(s) { return document.querySelector(s); }
+  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function num(v) {
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    if (!isFinite(n) || n < 0) return 0;
+    return Math.round(n);
+  }
+  function kv(label, value, strong) {
+    return '<div class="kv"><span class="kv-k">' + label + '</span><span class="kv-v' + (strong ? ' strong' : '') + '">' + value + '</span></div>';
+  }
+
+  var DEFAULTS = {
+    year: '2026',
+    inputMode: 'monthly',
+    pay: 3500000,
+    hours: 8,
+    age: 'under50',
+    period: '3to5',
+    amendUpper: false
+  };
+  var state = {};
+  function copyDefaults() {
+    for (var k in DEFAULTS) state[k] = DEFAULTS[k];
+  }
+  copyDefaults();
+
+  var PRESETS = {
+    'p-250': { year: '2026', inputMode: 'monthly', pay: 2500000, hours: 8, age: 'under50', period: '3to5', amendUpper: false },
+    'p-340': { year: '2026', inputMode: 'monthly', pay: 3400000, hours: 8, age: 'under50', period: '3to5', amendUpper: false },
+    'p-500-over50': { year: '2026', inputMode: 'monthly', pay: 5000000, hours: 8, age: 'over50', period: '5to10', amendUpper: false },
+    'p-2027-400': { year: '2027', inputMode: 'monthly', pay: 4000000, hours: 8, age: 'under50', period: '3to5', amendUpper: false },
+    'p-2027-amend-500': { year: '2027', inputMode: 'monthly', pay: 5000000, hours: 8, age: 'over50', period: 'over10', amendUpper: true },
+    'p-4h': { year: '2026', inputMode: 'monthly', pay: 1500000, hours: 4, age: 'under50', period: '1to3', amendUpper: false }
+  };
+
+  function stateLabel(r) {
+    if (r.state === 'zero') return '급여 입력 필요';
+    if (r.state === 'cap') return r.amendUpper ? '상한 적용 (개정안)' : '상한 적용';
+    if (r.state === 'lower') return '하한 적용';
+    return '60% 적용';
+  }
+
+  function renderInputValues() {
+    var payEl = $('[data-field="pay"]');
+    if (payEl) payEl.value = ubCommify(state.pay);
+    var hoursEl = $('#f-hours');
+    if (hoursEl) hoursEl.value = ubNormHours(state.hours);
+  }
+
+  function renderButtons() {
+    $$('[data-year]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-year') === state.year)); });
+    $$('[data-inputmode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-inputmode') === state.inputMode)); });
+    $$('[data-age]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-age') === state.age)); });
+    $$('[data-period]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-period') === state.period)); });
+    $$('[data-hours]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-hours')) === ubNormHours(state.hours))); });
+    $$('[data-amend]').forEach(function (b) { b.setAttribute('aria-pressed', String(state.amendUpper === true)); });
+    var amendBox = $('#amendBox');
+    if (amendBox) amendBox.hidden = state.year !== '2027';
+  }
+
+  function renderStaticHints(r) {
+    var lblPay = $('#lblPay'), payHint = $('#payHint');
+    if (lblPay) lblPay.textContent = state.inputMode === 'daily' ? '1일 평균임금 (세전)' : '퇴직 전 3개월 월 평균 세전 급여';
+    if (payHint) {
+      payHint.textContent = state.inputMode === 'daily'
+        ? '퇴직 전 3개월 임금 총액 ÷ 그 기간의 총일수(89~92일)를 직접 계산해 입력하세요. 기초일액 상한(113,500원)과 하한 규칙은 그대로 적용됩니다.'
+        : '기초일액 ≈ 월 평균 급여 × 3 ÷ 91일(3개월 총일수 89~92일 대신 91일 약식 환산). 상여금·연차수당 등 3개월 안에 지급된 임금은 포함해 입력하세요.';
+    }
+    var hoursHint = $('#hoursHint');
+    if (hoursHint) {
+      hoursHint.textContent = '1일 하한액 = 최저임금 ' + ubCommify(r.minWage) + '원 × ' + r.hours + '시간 × 80% = ' + ubFmtWon(r.lowerDaily) + ' (' + r.label + ' 기준)';
+    }
+  }
+
+  function renderResult(r) {
+    renderStaticHints(r);
+    var badge = $('#ubBadge');
+    badge.textContent = stateLabel(r);
+    badge.className = 'res-badge' + (r.state === 'zero' ? '' : (r.state === 'rate' ? ' good' : ''));
+    $('#ubNote').textContent = r.label + ' 이직 기준 · 최저임금 ' + ubCommify(r.minWage) + '원 · 1일 상한 ' + ubFmtWon(r.capDaily) + (r.amendUpper ? ' (개정안·미확정)' : '') + ' · 하한 ' + ubFmtWon(r.lowerDaily);
+
+    $('#ubAmount').textContent = ubFmtWon(r.daily);
+
+    var sub;
+    if (r.state === 'zero') {
+      sub = '퇴직 전 급여를 입력하면 1일 예상 수령액과 소정급여일수를 계산합니다.';
+    } else if (r.state === 'lower' && r.lowerWinsOverCap && r.hours === 8) {
+      sub = r.label + ' 하한 <b>' + ubFmtWon(r.lowerDaily) + '</b>이(가) 현행 상한 <b>' + ubFmtWon(r.capDaily) + '</b>보다 높아 하한을 적용했습니다 · 소정급여일수 <b>' + r.days + '일</b> · 총 <b>' + ubFmtWon(r.total) + '</b>';
+    } else if (r.state === 'lower') {
+      sub = '60% 계산값 <b>' + ubFmtWon(r.rawDaily) + '</b>이 하한보다 낮아 <b>하한 ' + ubFmtWon(r.lowerDaily) + '</b> 적용 · 소정급여일수 <b>' + r.days + '일</b> · 총 <b>' + ubFmtWon(r.total) + '</b>';
+    } else if (r.state === 'cap') {
+      sub = '기초일액 상한 <b>' + ubFmtWon(Math.round(r.baseCap)) + '</b> 적용 × 60% = <b>' + ubFmtWon(r.capDaily) + '</b> · 소정급여일수 <b>' + r.days + '일</b> · 총 <b>' + ubFmtWon(r.total) + '</b>';
+    } else {
+      sub = '기초일액 <b>' + ubFmtWon(Math.round(r.base)) + '</b> × 60% = <b>' + ubFmtWon(r.rawDaily) + '</b> · 소정급여일수 <b>' + r.days + '일</b> · 총 <b>' + ubFmtWon(r.total) + '</b>';
+    }
+    $('#ubSub').innerHTML = sub;
+
+    $('#kpiBase').textContent = ubFmtWon(Math.round(r.base));
+    $('#kpiRawDaily').textContent = ubFmtWon(r.rawDaily);
+    $('#kpiDays').textContent = r.days + '일';
+    $('#kpiTotal').textContent = ubFmtWon(r.total);
+    $('#kpiMonthly').textContent = ubFmtWon(r.monthly30);
+    $('#kpiLower').textContent = ubFmtWon(r.lowerDaily);
+    $('#kpiCap').textContent = ubFmtWon(r.capDaily);
+    $('#kpiEarly').textContent = ubFmtWon(r.earlyBonusMax);
+
+    var warns = [];
+    if (r.state === 'zero') {
+      warns.push({ kind: ' bad', text: r.inputMode === 'daily' ? '1일 평균임금을 입력해 주세요. 0원 이하는 계산하지 않습니다.' : '퇴직 전 3개월 월 평균 세전 급여를 입력해 주세요. 0원 이하는 계산하지 않습니다.' });
+    }
+    if (r.state === 'cap') {
+      warns.push({ kind: '', text: r.amendUpper
+        ? '2027년 상한 개정안(고용노동부 공고 제2026-446호, 입법예고·미공포) 기준 기초일액 상한 117,614.4원 → 1일 상한 70,568원을 적용했습니다. 확정된 금액이 아닙니다.'
+        : '기초일액이 상한(' + ubFmtWon(Math.round(r.baseCap)) + ')을 넘어 1일 상한 ' + ubFmtWon(r.capDaily) + '을 적용했습니다.' });
+    }
+    if (r.state === 'lower' && r.lowerWinsOverCap) {
+      warns.push({ kind: '', text: '2027년 현행 시행령상 1일 상한(68,100원)이 하한(' + ubFmtWon(r.lowerDaily) + ')보다 낮아, 고용보험법 제46조 제2항에 따라 하한액을 적용합니다. 상한 개정안(70,568원, 미확정)이 시행되면 월급에 따라 금액이 달라집니다.' });
+    } else if (r.state === 'lower' && r.pay > 0) {
+      warns.push({ kind: '', text: '60% 계산값(' + ubFmtWon(r.rawDaily) + ')이 1일 하한(' + ubFmtWon(r.lowerDaily) + ')보다 낮아 하한액을 적용했습니다.' });
+    }
+    if (r.amendUpper) {
+      warns.push({ kind: ' info', text: '개정안 상한 70,568원은 공고 제2026-446호(2026.9.22 입법예고, 공포 전) 산식으로 계산한 참고값입니다. 실제 시행 전에는 현행 시행령 기준으로 확인하세요.' });
+    }
+    if (r.state !== 'zero' && r.hours !== 8) {
+      warns.push({ kind: ' info', text: '1일 소정근로시간 ' + r.hours + '시간 기준 하한 ' + ubFmtWon(r.lowerDaily) + '을 적용했습니다. 1일 소정근로시간은 마지막 사업장의 이직확인서상 소정근로시간을 기준으로 합니다.' });
+    }
+    $('#ubWarn').innerHTML = warns.map(function (w) {
+      return '<div class="alert' + (w.kind || '') + '">' + w.text + '</div>';
+    }).join('');
+
+    var rows = '';
+    if (r.inputMode === 'monthly') {
+      rows += kv('퇴직 전 3개월 월 평균 세전 급여', ubFmtWon(r.pay));
+      rows += kv('3개월 급여 합계 (× 3)', ubFmtWon(r.pay * 3));
+      rows += kv('기초일액 (3개월 합계 ÷ 91일, 약식)', '약 ' + ubFmtWon(Math.round(r.rawBase)));
+    } else {
+      rows += kv('1일 평균임금 직접 입력', ubFmtWon(r.pay));
+      rows += kv('기초일액', '약 ' + ubFmtWon(Math.round(r.rawBase)));
+    }
+    rows += kv('기초일액 상한 (' + (r.amendUpper ? '개정안 · 미확정' : '시행령 제68조') + ')', ubFmtWon(Math.floor(r.baseCap)) + (r.cappedBase ? ' · 적용' : ''));
+    rows += kv('상한 적용 후 기초일액', ubFmtWon(Math.round(r.base)), true);
+    rows += kv('60% 계산값 (기초일액 × 60%)', ubFmtWon(r.rawDaily), true);
+    rows += kv('1일 하한액 (' + ubCommify(r.minWage) + '원 × ' + r.hours + '시간 × 80%)', ubFmtWon(r.lowerDaily));
+    rows += kv('1일 상한액 (' + ubFmtWon(Math.floor(r.baseCap)) + ' × 60%)', ubFmtWon(r.capDaily));
+    rows += kv('적용 결과', stateLabel(r), true);
+    rows += kv('1일 예상 수령액', ubFmtWon(r.daily), true);
+    rows += kv('나이 구분', r.ageGroup === 'over50' ? '50세 이상 또는 장애인' : '50세 미만');
+    rows += kv('고용보험 가입기간', r.periodLabel);
+    rows += kv('소정급여일수 (고용보험법 제50조 별표 1)', r.days + '일', true);
+    rows += kv('총 예상 수령액 (' + ubFmtWon(r.daily) + ' × ' + r.days + '일)', ubFmtWon(r.total), true);
+    rows += kv('월(30일) 환산 수령액', ubFmtWon(r.monthly30), true);
+    rows += kv('조기재취업수당 최대 참고 (소정급여일수 ÷ 2 × 1일)', ubFmtWon(r.earlyBonusMax));
+    $('#ubRows').innerHTML = rows;
+
+    $('#mobileLabel').textContent = '1일 예상 수령액';
+    $('#mobileAmount').textContent = ubFmtWon(r.daily);
+  }
+
+  function refresh(rewriteInputs) {
+    if (rewriteInputs) renderInputValues();
+    renderButtons();
+    var r = calcUnemployment({
+      year: state.year,
+      inputMode: state.inputMode,
+      pay: state.pay,
+      hours: state.hours,
+      age: state.age,
+      period: state.period,
+      amendUpper: state.amendUpper
+    });
+    renderResult(r);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  var payEl = $('[data-field="pay"]');
+  if (payEl) {
+    payEl.addEventListener('input', function () {
+      state.pay = num(payEl.value);
+      refresh(false);
+    });
+    payEl.addEventListener('blur', function () {
+      state.pay = num(payEl.value);
+      payEl.value = ubCommify(state.pay);
+    });
+  }
+  var hoursEl = $('#f-hours');
+  if (hoursEl) {
+    hoursEl.addEventListener('input', function () {
+      state.hours = num(hoursEl.value);
+      refresh(false);
+    });
+    hoursEl.addEventListener('blur', function () {
+      state.hours = ubNormHours(state.hours);
+      hoursEl.value = state.hours;
+      refresh(false);
+    });
+  }
+  $$('[data-hours]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.hours = Number(b.getAttribute('data-hours'));
+      refresh(true);
+    });
+  });
+  $$('[data-inputmode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = b.getAttribute('data-inputmode') === 'daily' ? 'daily' : 'monthly';
+      if (next === state.inputMode) return;
+      /* 입력값 의미가 바뀌므로 환산해서 이어 준다 */
+      if (next === 'daily') state.pay = Math.round((state.pay * 3) / 91);
+      else state.pay = Math.round((state.pay * 91) / 3);
+      state.inputMode = next;
+      refresh(true);
+    });
+  });
+  $$('[data-age]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.age = b.getAttribute('data-age') === 'over50' ? 'over50' : 'under50';
+      refresh(false);
+    });
+  });
+  $$('[data-period]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.period = b.getAttribute('data-period');
+      refresh(false);
+    });
+  });
+  $$('[data-year]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.year = b.getAttribute('data-year') === '2027' ? '2027' : '2026';
+      if (state.year !== '2027') state.amendUpper = false;
+      refresh(false);
+    });
+  });
+  $$('[data-amend]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (state.year !== '2027') return;
+      state.amendUpper = !state.amendUpper;
+      refresh(false);
+    });
+  });
+  $$('[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = PRESETS[b.getAttribute('data-preset')];
+      if (!p) return;
+      for (var k in p) state[k] = p[k];
+      refresh(true);
+    });
+  });
+  var resetBtn = $('#resetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', function () { copyDefaults(); refresh(true); });
+  var printBtn = $('#printBtn');
+  if (printBtn) printBtn.addEventListener('click', function () { if (window.print) window.print(); });
+
+  /* 테마 */
+  var btn = $('#themeToggle');
+  function applyTheme(t) {
+    if (t === 'dark') { root.setAttribute('data-theme', 'dark'); btn.textContent = '☀️'; }
+    else { root.removeAttribute('data-theme'); btn.textContent = '🌙'; }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!saved) saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  applyTheme(saved);
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+
+  refresh(true);
+})();
+</script>
+</body>
+</html>

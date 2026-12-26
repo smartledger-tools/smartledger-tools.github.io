@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4XFKZT5RTJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-4XFKZT5RTJ');
+</script>
 <title>2026·2027 실업급여(구직급여) 계산기 — 1일 상한·하한·소정급여일수 | SmartLedger Tools</title>
 <meta name="description" content="2026·2027년 이직자 기준 최저임금(10,320원→10,700원)과 1일 상한액(68,100원)·하한액(66,048원→68,480원)을 반영해 실업급여(구직급여) 1일 예상 수령액, 소정급여일수, 총 예상 수령액, 월 환산액을 계산합니다. 50세 이상·장애인, 고용보험 가입기간, 단시간 근로까지. 무료·회원가입 없음·브라우저에서만 계산.">
 <meta name="naver-site-verification" content="903207e623be0d7bdb4f01ef43bad020440bed55" />
@@ -1031,6 +1039,73 @@ function ubFmtCompact(n) {
   });
 
   refresh(true);
+})();
+</script>
+<!-- GA4 outbound click tracking -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a || typeof window.gtag !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    if (!/^https?:\/\//i.test(href)) return;
+    var host = '';
+    try { host = new URL(href, location.href).hostname.toLowerCase(); } catch (err) {}
+    if (!host || host.indexOf('smartledger-tools.github.io') >= 0) return;
+    var kind = 'other';
+    if (host.indexOf('kmong.com') >= 0) kind = 'kmong';
+    else if (host.indexOf('gumroad.com') >= 0) kind = 'gumroad';
+    else if (host.indexOf('tistory.com') >= 0) kind = 'blog';
+    window.gtag('event', 'outbound_click', {
+      outbound_type: kind,
+      link_domain: host,
+      link_url: href,
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<!-- GA4 calculator event tracking -->
+<script>
+(function () {
+  var TOOL = 'unemployment-benefit-calc';
+  var calcSent = false;
+  var timer = null;
+  function send(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params || {});
+  }
+  function scheduleCalc(method) {
+    if (calcSent) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (calcSent) return;
+      calcSent = true;
+      send('calculate', { tool: TOOL, method: method, page_path: location.pathname, transport_type: 'beacon' });
+    }, 900);
+  }
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.matches && t.matches('input, select, textarea')) scheduleCalc('input');
+  }, true);
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.matches && t.matches('input, select, textarea')) scheduleCalc('change');
+  }, true);
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#printBtn')) {
+      send('print_result', { tool: TOOL, page_path: location.pathname, transport_type: 'beacon' });
+      return;
+    }
+    if (t.closest('.chipbtn, .preset, [role="tab"], #useEstimateBtn, [data-preset], [data-family], [data-children], [data-year], [data-drip], [data-compound], [data-taxmode], [data-inflate], [data-unit], [data-inputmode], [data-expensemode], [data-industry], [data-dependents], [data-socialmode], [data-withholdmode]')) {
+      scheduleCalc('option');
+    }
+  }, true);
 })();
 </script>
 </body>

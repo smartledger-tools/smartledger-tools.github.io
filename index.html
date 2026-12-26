@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4XFKZT5RTJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-4XFKZT5RTJ');
+</script>
 <title>SmartLedger Tools — 무료 생활 금융 계산기 모음</title>
 <meta name="description" content="연말정산 환급액 계산기, 투자·배당 복리 계산기, 건강보험료(직장·지역·피부양자) 계산기, 프리랜서 3.3%·종합소득세 환급 계산기, 2026·2027 실업급여(구직급여) 계산기 등 생활 속 돈 계산을 1분 안에 끝내는 무료 웹툴 모음. 회원가입 없이 브라우저에서만 계산합니다.">
 <meta name="naver-site-verification" content="903207e623be0d7bdb4f01ef43bad020440bed55" />
@@ -276,6 +284,52 @@ footer.site a{color:var(--muted)}
     apply(next);
     try { localStorage.setItem(KEY, next); } catch (e) {}
   });
+})();
+</script>
+<!-- GA4 outbound click tracking -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a || typeof window.gtag !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    if (!/^https?:\/\//i.test(href)) return;
+    var host = '';
+    try { host = new URL(href, location.href).hostname.toLowerCase(); } catch (err) {}
+    if (!host || host.indexOf('smartledger-tools.github.io') >= 0) return;
+    var kind = 'other';
+    if (host.indexOf('kmong.com') >= 0) kind = 'kmong';
+    else if (host.indexOf('gumroad.com') >= 0) kind = 'gumroad';
+    else if (host.indexOf('tistory.com') >= 0) kind = 'blog';
+    window.gtag('event', 'outbound_click', {
+      outbound_type: kind,
+      link_domain: host,
+      link_url: href,
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<!-- GA4 tool selection tracking -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a.tool[href]') : null;
+    if (!a || typeof window.gtag !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    var m = href.match(/(compound-calc|yearend-tax-2026|health-insurance-calc|freelancer-tax-calc|unemployment-benefit-calc)/);
+    if (!m) return;
+    window.gtag('event', 'select_tool', {
+      tool: m[1],
+      link_url: href,
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
+  }, true);
 })();
 </script>
 </body>

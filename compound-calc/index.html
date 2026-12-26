@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4XFKZT5RTJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-4XFKZT5RTJ');
+</script>
 <title>투자·배당 복리 계산기 (DRIP·세금 비교) | SmartLedger Tools</title>
 <meta name="description" content="초기 투자금과 월 적립금, 연 기대 수익률·배당 수익률, 투자 기간을 넣으면 배당 재투자(DRIP)와 세금(비과세 ISA·연금 vs 일반과세 15.4%)을 반영한 세후 자산을 계산합니다. 연도별 성장 차트와 물가상승률 반영 실질가치까지. 무료·회원가입 없음·브라우저에서만 계산.">
 <meta name="naver-site-verification" content="903207e623be0d7bdb4f01ef43bad020440bed55" />
@@ -1382,6 +1390,73 @@ function buildCompoundInsights(input, r) {
   /* ---------- 초기 렌더 ---------- */
   bindChartTip();
   refresh(true);
+})();
+</script>
+<!-- GA4 outbound click tracking -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a || typeof window.gtag !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    if (!/^https?:\/\//i.test(href)) return;
+    var host = '';
+    try { host = new URL(href, location.href).hostname.toLowerCase(); } catch (err) {}
+    if (!host || host.indexOf('smartledger-tools.github.io') >= 0) return;
+    var kind = 'other';
+    if (host.indexOf('kmong.com') >= 0) kind = 'kmong';
+    else if (host.indexOf('gumroad.com') >= 0) kind = 'gumroad';
+    else if (host.indexOf('tistory.com') >= 0) kind = 'blog';
+    window.gtag('event', 'outbound_click', {
+      outbound_type: kind,
+      link_domain: host,
+      link_url: href,
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<!-- GA4 calculator event tracking -->
+<script>
+(function () {
+  var TOOL = 'compound-calc';
+  var calcSent = false;
+  var timer = null;
+  function send(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params || {});
+  }
+  function scheduleCalc(method) {
+    if (calcSent) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (calcSent) return;
+      calcSent = true;
+      send('calculate', { tool: TOOL, method: method, page_path: location.pathname, transport_type: 'beacon' });
+    }, 900);
+  }
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.matches && t.matches('input, select, textarea')) scheduleCalc('input');
+  }, true);
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.matches && t.matches('input, select, textarea')) scheduleCalc('change');
+  }, true);
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#printBtn')) {
+      send('print_result', { tool: TOOL, page_path: location.pathname, transport_type: 'beacon' });
+      return;
+    }
+    if (t.closest('.chipbtn, .preset, [role="tab"], #useEstimateBtn, [data-preset], [data-family], [data-children], [data-year], [data-drip], [data-compound], [data-taxmode], [data-inflate], [data-unit], [data-inputmode], [data-expensemode], [data-industry], [data-dependents], [data-socialmode], [data-withholdmode]')) {
+      scheduleCalc('option');
+    }
+  }, true);
 })();
 </script>
 </body>

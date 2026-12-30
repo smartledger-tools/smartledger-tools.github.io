@@ -231,13 +231,23 @@ details.breakdown[open] summary::after{transform:rotate(180deg)}
 .year-table tr.highlight td{background:var(--accent-soft);color:var(--accent);font-weight:800}
 .year-table td.zero{color:var(--muted);font-weight:400}
 .disclaimer{font-size:.76rem;color:var(--muted);line-height:1.55;margin:14px 0 0}
-.cta-line{margin:22px 0 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;border-color:var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
-.cta-line .cta-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0;flex:1 1 320px}
-.cta-line .cta-tag{font-size:.74rem;font-weight:800;color:var(--accent)}
-.cta-line p{margin:0;font-size:.88rem}
-.cta-line .cta-mini{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;padding:9px 15px;border-radius:11px;white-space:nowrap}
-.cta-line .cta-mini:hover{background:var(--accent-2);text-decoration:none}
-.cta-line .cta-note{flex-basis:100%;font-size:.76rem;color:var(--muted);margin:0 !important}
+.cta-line{margin:22px 0 6px;display:flex;flex-direction:column;gap:14px;padding:20px 22px;border-color:var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
+.cta-line .cta-main{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.cta-line .cta-tag{display:inline-block;font-size:.74rem;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.cta-line h2{font-size:1.16rem;line-height:1.4;margin:0;letter-spacing:-.02em}
+.cta-line p{margin:0;font-size:.9rem}
+.cta-line .cta-desc{color:var(--muted);line-height:1.62}
+.cta-line .cta-desc b{color:var(--text)}
+.cta-line .cta-offer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:2px}
+.cta-line .cta-price{display:inline-flex;align-items:baseline;gap:6px;font-size:1.08rem;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.cta-line .cta-price s{font-size:.82rem;font-weight:600;color:var(--muted)}
+.cta-line .cta-code{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--good-soft);color:var(--good);border:1px solid var(--border)}
+.cta-line .cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.cta-line .cta-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:#fff;font-weight:800;font-size:.95rem;padding:13px 20px;border-radius:13px;white-space:nowrap;box-shadow:0 10px 20px -10px rgba(37,99,235,.7)}
+.cta-line .cta-primary:hover{background:var(--accent-2);text-decoration:none}
+.cta-line .cta-secondary{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:.82rem;font-weight:700;line-height:1.35;color:var(--accent);padding:9px 13px;border:1px solid var(--accent-line);border-radius:11px;background:var(--surface);text-align:center}
+.cta-line .cta-secondary:hover{border-color:var(--accent);text-decoration:none}
+.cta-line .cta-note{font-size:.76rem;color:var(--muted);margin:0 !important;line-height:1.55}
 .xlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 0}
 .xlink{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
 .xlink:hover{border-color:var(--accent);text-decoration:none}
@@ -273,8 +283,10 @@ footer.site a{color:var(--muted)}
   .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1.5px solid var(--accent-line);border-radius:14px;padding:11px 16px;box-shadow:0 14px 30px -10px rgba(15,23,42,.4);font-size:.86rem;font-weight:700}
   .mobile-bar b{font-size:1.02rem;color:var(--accent);font-variant-numeric:tabular-nums}
   body{padding-bottom:76px}
-  .cta-line{flex-direction:column;align-items:stretch}
-  .cta-line .cta-mini{justify-content:center}
+  .cta-line{padding:17px 16px}
+  .cta-line .cta-primary{width:100%}
+  .cta-line .cta-actions{flex-direction:column;align-items:stretch}
+  .cta-line .cta-secondary{width:100%}
 }
 @media (max-width:640px){
   .intro{padding:22px 0 10px}
@@ -519,14 +531,23 @@ footer.site a{color:var(--muted)}
     <p class="hint">2026년에 번 소득은 2027년 5월 1일~31일에 신고합니다(성실신고확인대상자는 6월 30일까지). 소득세법 제55조 기본세율이며, 지방소득세는 산출 소득세의 10%입니다. 2026년 12월 개정세법에도 종합소득세 기본세율 구간 변화는 없습니다.</p>
   </section>
 
-  <!-- ===================== CTA (1줄 카드) ===================== -->
+  <!-- ===================== CTA (구매 전환 카드) ===================== -->
   <section class="cta-line card" aria-labelledby="ctaTitle">
     <div class="cta-main">
-      <span class="cta-tag">운영자 자료 · 프리랜서 세금·분기 손익</span>
-      <p id="ctaTitle">매달 3.3% 원천징수와 분기별 실수입·세금 적립을 자동으로 정리하고 싶다면 <b>2027 Freelance &amp; Side-Hustle Tax + Quarterly Profit Tracker</b>(Gumroad)를 참고해 보세요. 이 계산기는 앞으로도 무료입니다.</p>
+      <span class="cta-tag">운영자 자료 · 프리랜서 세금 다음 단계</span>
+      <h2 id="ctaTitle">3.3% 원천징수·환급액 확인 끝냈다면, 매달 수입·경비를 기록해 분기별 세금 적립을 자동화하세요</h2>
+      <p class="cta-desc">방금 계산한 종합소득세를 2027년에는 매달 미리 대비하고 싶다면, 1,000행 수입·경비 원장과 4개 분기 납부일·적립률 자동 계산이 들어 있는 <b>2027 Freelance &amp; Side-Hustle Tax + Quarterly Profit Tracker</b> 엑셀 템플릿(XLSX 8탭 · PDF 가이드 15쪽 · 연습용 CSV)을 참고해 보세요. 이 계산기는 앞으로도 무료입니다.</p>
+      <div class="cta-offer">
+        <span class="cta-price"><s>$14.99</s> → $9.99</span>
+        <span class="cta-code">한정 할인코드 TAX2027 · 2027-01-15까지</span>
+      </div>
     </div>
-    <a class="cta-mini" href="https://loyalty81.gumroad.com/l/2027-freelance-tax-tracker" target="_blank" rel="noopener sponsored">상품 보기 →</a>
-    <p class="cta-note">※ 운영자가 Gumroad에서 판매하는 유료 스프레드시트 안내입니다. 구매 여부는 자유이며 계산 결과에는 영향이 없습니다. 직장인 연말정산 자료는 <a href="https://kmong.com/gig/933999" target="_blank" rel="noopener sponsored">크몽</a>에서, 관련 글은 블로그 <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">smart-ledger.tistory.com</a>에서 볼 수 있습니다.</p>
+    <div class="cta-actions">
+      <a class="cta-primary" href="https://loyalty81.gumroad.com/l/2027-freelance-tax-tracker?code=TAX2027" target="_blank" rel="noopener sponsored">TAX2027 적용받고 $9.99에 받기 →</a>
+      <a class="cta-secondary" href="https://loyalty81.gumroad.com/l/bank-csv-pre-flight" target="_blank" rel="noopener sponsored">무료 체크리스트 받기 ($0)</a>
+      <a class="cta-secondary" href="https://kmong.com/gig/933999" target="_blank" rel="noopener sponsored">직장인·맞춤형 연말정산 절세 키트 (크몽 · 32,000원~)</a>
+    </div>
+    <p class="cta-note">※ 위 링크는 SmartLedger Tools 운영자가 Gumroad·크몽에서 판매하는 유료 디지털 상품 안내입니다. 구매 여부는 자유이며 계산 결과에는 영향이 없습니다. Gumroad 구매는 14일 환불 보장. 관련 글은 블로그 <a href="https://smart-ledger.tistory.com" target="_blank" rel="noopener">smart-ledger.tistory.com</a>에서도 볼 수 있습니다.</p>
   </section>
 
   <!-- ===================== 다른 계산기 ===================== -->
